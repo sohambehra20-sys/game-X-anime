@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Explorer | Game👾 X Anime</title>
+    <link rel="icon" type="image/png" href="images.png">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    width: 100%;
+    min-height: 100%;
+}
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top left, #25205b, transparent 40%),
+        radial-gradient(circle at bottom right, #30134b, transparent 40%),
+        #05050d;
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+}
+/* =====================================
+   2. MAIN GAME CONTAINER
+===================================== */
+
+.game-container {
+    width: min(1100px, 100%);
+    margin: auto;
+}
+
+/* =====================================
+   3. GAME HEADER
+===================================== */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px 22px;
+
+    background: #101022;
+    border: 1px solid #00eaff55;
+    border-radius: 14px 14px 0 0;
+}
+
+.game-header h1 {
+    font: 800 22px 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.game-header h1 span {
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+/* =====================================
+   4. SCORE / BEST / LIVES
+===================================== */
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.stats > div {
+    text-align: center;
+}
+
+.stats small {
+    color: #aaa9c2;
+    font: 11px 'Orbitron', sans-serif;
+}
+
+.stats h2 {
+    color: #00eaff;
+    font: 700 20px 'Orbitron', sans-serif;
+    white-space: nowrap;
+}
+
+/* =====================================
+   5. GAME AREA
+===================================== */
+
+.game-area {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    background: #08091d;
+    border-left: 1px solid #00eaff55;
+    border-right: 1px solid #00eaff55;
+}
+
+/* Original canvas ratio: 900 x 500 */
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 5;
+}
+
+/* =====================================
+   6. START / GAME OVER OVERLAYS
+===================================== */
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #050510bb;
+    backdrop-filter: blur(7px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   7. MENU BOX
+===================================== */
+
+.menu-box {
+    width: min(480px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+
+    padding: 35px 25px;
+    text-align: center;
+
+    background: linear-gradient(145deg, #15152d, #20112e);
+    border: 1px solid #00eaff88;
+    border-radius: 18px;
+
+    box-shadow: 0 0 35px #00eaff22;
+}
+
+.menu-box h2 {
+    margin-bottom: 18px;
+
+    color: #00eaff;
+    font: 800 27px 'Orbitron', sans-serif;
+
+    text-shadow: 0 0 15px #00eaff77;
+}
+
+.menu-box p {
+    margin-bottom: 20px;
+
+    color: #c5c4d9;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   8. BUTTONS
+===================================== */
+
+.menu-box button {
+    padding: 14px 25px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: linear-gradient(100deg, #00eaff, #a855f7);
+    color: #080815;
+
+    font: 800 13px 'Orbitron', sans-serif;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.menu-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px #00eaff88;
+}
+
+/* =====================================
+   9. CONTROL INSTRUCTIONS
+===================================== */
+
+.controls {
+    margin-top: 25px;
+}
+
+.controls p {
+    margin-bottom: 5px;
+
+    color: #00eaff;
+    font: 600 13px 'Orbitron', sans-serif;
+}
+
+.controls small {
+    color: #aaa9c2;
+}
+
+/* =====================================
+   10. GAME OVER TEXT
+===================================== */
+
+.menu-box h3 {
+    margin: 15px 0 22px;
+    font: 600 17px 'Orbitron', sans-serif;
+}
+
+.menu-box h3 span {
+    color: #00eaff;
+}
+
+/* =====================================
+   11. PAUSE SCREEN
+===================================== */
+
+.pause-label {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #05051099;
+
+    color: #00eaff;
+    font: 800 32px 'Orbitron', sans-serif;
+
+    text-shadow: 0 0 20px #00eaff;
+}
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    background: #101022;
+    border: 1px solid #00eaff55;
+    border-radius: 0 0 14px 14px;
+
+    color: #aaa9c2;
+    font: 10px 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   13. TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .game-header {
+        padding: 15px;
+    }
+
+    .stats {
+        gap: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 19px;
+    }
+}
+
+/* =====================================
+   14. MOBILE LANDSCAPE
+===================================== */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+    body {
+        min-height: 100dvh;
+        padding: 5px;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .game-container {
+        width: min(
+            1100px,
+            100%,
+            calc((100dvh - 90px) * 1.8)
+        );
+    }
+
+    .game-header {
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .game-header h1 {
+        font-size: clamp(11px, 2.5vw, 17px);
+        letter-spacing: 0;
+    }
+
+    .stats {
+        gap: clamp(10px, 3vw, 22px);
+    }
+
+    .stats small {
+        font-size: 8px;
+    }
+
+    .stats h2 {
+        font-size: clamp(12px, 2.5vw, 17px);
+    }
+
+    .game-area {
+        width: 100%;
+    }
+
+    .game-overlay {
+        padding: 8px;
+    }
+    .menu-box {
+        width: min(390px, 90%);
+        padding: 12px 16px;
+        border-radius: 10px;
+    }
+
+    .menu-box h2 {
+        margin-bottom: 6px;
+        font-size: clamp(14px, 3vw, 20px);
+    }
+    .menu-box p {
+        margin-bottom: 8px;
+        font-size: clamp(11px, 2vw, 14px);
+        line-height: 1.25;
+    }
+    .menu-box button {
+        padding: 8px 15px;
+        font-size: 10px;
+    }
+    .controls {
+        margin-top: 8px;
+    }
+    .controls p {
+        margin-bottom: 3px;
+        font-size: 9px;
+    }
+    .controls small {
+        font-size: 9px;
+    }
+    .menu-box h3 {
+        margin: 6px 0 10px;
+        font-size: 12px;
+    }
+    .pause-label {
+        font-size: 22px;
+    }
+
+    footer {
+        gap: 5px;
+        padding: 6px 9px;
+        font-size: 8px;
+        letter-spacing: 0;
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+
+/* =====================================
+   15. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ===== 16.DESKTOP: FIT FULL GAME WITHOUT SCROLL ===== */
+@media (min-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+    .game-container {
+        width: 100%;
+        height: 100vh;
+        min-height: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 8px;
+        padding: 10px 20px;
+    }
+    .game-header,
+    .game-footer {
+        flex-shrink: 0;
+    }
+    .game-area {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    #gameCanvas {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+}
+/* ===== REMOVE UNWANTED SCROLLING ===== */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+.menu-box {
+    max-height: none;
+    overflow: visible;
+}
+/* Mobile landscape start screen */
+@media (max-width: 767px) and (orientation: landscape) {
+    body {
+        height: 100dvh;
+        min-height: 0;
+        padding: 5px;
+        overflow: hidden;
+    }
+    .menu-box {
+        width: min(390px, 95%);
+        padding: 10px 15px;
+    }
+    .menu-box h2 {
+        margin-bottom: 5px;
+    }
+    .menu-box p {
+        margin-bottom: 7px;
+        line-height: 1.2;
+    }
+    .controls {
+        margin-top: 7px;
+    }
+}
+
+/* ===== RESPONSIVE GAME LAYOUT + TOUCH BUTTONS ===== */
+.game-container{width:min(1100px,100%);height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:10px 18px}
+.game-header{flex-shrink:0}
+.game-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#gameCanvas{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:9/5;object-fit:contain}
+.touch-controls{display:flex;justify-content:center;align-items:center;gap:18px;flex-shrink:0;padding:5px}
+.touch-controls button{width:54px;height:42px;border:1px solid #00eaff99;border-radius:10px;background:#11152c;color:#00eaff;font:700 20px 'Orbitron',sans-serif;box-shadow:0 0 12px #00eaff22;touch-action:none;user-select:none}
+.touch-controls button.active,.touch-controls button:active{background:#00eaff;color:#080815}
+footer{flex-shrink:0}
+@media(max-width:767px) and (orientation:portrait){
+ body{height:100dvh;min-height:0;padding:5px;overflow:hidden}
+ .game-container{width:100%;height:100dvh;padding:6px;gap:5px}
+ .game-header{padding:8px 10px;gap:5px;border-radius:9px}
+ .game-header h1{font-size:clamp(12px,3.5vw,17px);letter-spacing:0}
+ .stats{gap:clamp(8px,3vw,18px)}
+ .stats small{font-size:8px}
+ .stats h2{font-size:clamp(12px,3.5vw,17px)}
+ .game-area{width:100%;border:1px solid #00eaff55;border-radius:8px}
+ #gameCanvas{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:5/9}
+ .game-overlay{padding:8px}
+ .menu-box{width:min(390px,96%);padding:18px 14px}
+ .menu-box h2{font-size:clamp(17px,5vw,23px);margin-bottom:8px}
+ .menu-box p{font-size:14px;margin-bottom:10px}
+ .controls{margin-top:10px}
+ .controls p{font-size:10px}
+ .controls small{font-size:10px}
+ .touch-controls{gap:22px;padding:3px}
+ .touch-controls button{width:64px;height:46px;font-size:19px}
+ footer{padding:6px 8px;font-size:7px;letter-spacing:0;border-radius:8px}
+ footer span:nth-child(2){display:none}
+}
+@media(min-width:768px){
+ .game-container{height:100dvh}
+ .touch-controls button{width:48px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.touch-controls button{transition:none}}
+</style>
+
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="game-header">
+            <h1>SPACE <span>EXPLORER</span></h1>
+            <div class="stats">
+                <div>
+                    <small>SCORE</small>
+                    <h2 id="score">0</h2>
+                </div>
+                <div>
+                    <small>BEST</small>
+                    <h2 id="best">0</h2>
+                </div>
+                <div>
+                    <small>LIVES</small>
+                    <h2 id="lives">3</h2>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="900" height="500"></canvas>
+            <div class="game-overlay" id="startScreen">
+                <div class="menu-box">
+                    <h2>BEYOND THE GALAXY</h2>
+                    <p>
+                        Explore the universe, collect energy crystals
+                        and avoid dangerous asteroids!
+                    </p>
+                    <button id="startBtn">START EXPLORING</button>
+
+                   <div class="controls">
+    <p>KEYBOARD: W A S D / ARROW KEYS</p>
+    <p>MOUSE: MOVE YOUR CURSOR</p>
+    <small>Use either control method to fly your spaceship.</small>
+</div>
+                </div>
+            </div>
+            <div class="game-overlay hidden" id="gameOverScreen">
+                <div class="menu-box">
+                    <h2>GAME OVER</h2>
+                    <p>Your journey has ended!</p>
+                    <h3>Final Score: <span id="finalScore">0</span></h3>
+                    <button id="restartBtn">PLAY AGAIN</button>
+                </div>
+            </div>
+            <div class="pause-label hidden" id="pauseLabel">
+                GAME PAUSED
+            </div>
+        </div>
+        <div class="touch-controls" aria-label="Game controls">
+            <button type="button" id="leftBtn" aria-label="Move left">◀</button>
+            <button type="button" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+            <button type="button" id="rightBtn" aria-label="Move right">▶</button>
+        </div>
+        <footer>
+            <span>SPACE EXPLORER</span>
+            <span>← / → : MOVE · SPACE / ESC : EXIT FULL SCREEN</span>
+            <span>✦ GALAXY MISSION ✦</span>
+        </footer>
+    </div>
+
+    <script>
+        
+const canvas = document.getElementById("gameCanvas");
+const IS_PORTRAIT_GAME = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches;
+canvas.width = IS_PORTRAIT_GAME ? 500 : 900;
+canvas.height = IS_PORTRAIT_GAME ? 900 : 500;
+const ctx = canvas.getContext("2d");
+
+// HTML elements
+const scoreElement = document.getElementById("score");
+const bestElement = document.getElementById("best");
+const livesElement = document.getElementById("lives");
+const startScreen = document.getElementById("startScreen");
+const gameOverScreen = document.getElementById("gameOverScreen");
+const pauseLabel = document.getElementById("pauseLabel");
+const finalScore = document.getElementById("finalScore");
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+// Game variables
+let score = 0;
+let lives = 3;
+let crystals = 0;
+let level = 1;
+let running = false;
+let paused = false;
+let animationId = null;
+let asteroids = [];
+let energyCrystals = [];
+let stars = [];
+let asteroidTimer = 0;
+let crystalTimer = 0;
+let invulnerable = 0;
+const keys = new Set();
+let mouseControl = false;
+const mouse = {
+    x: 100,
+    y: 230
+};
+const bestKey = "spaceExplorerBest";
+let bestScore = Number(localStorage.getItem(bestKey)) || 0;
+bestElement.textContent = bestScore;
+
+// Spaceship
+const ship = {
+    x: 100,
+    y: 230,
+    width: 48,
+    height: 34,
+    speed: 5
+};
+// Create background stars
+for (let i = 0; i < 100; i++) {
+    stars.push({
+        x: Math.random() * WIDTH,
+        y: Math.random() * HEIGHT,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 1.5 + 0.5
+    });
+}
+// Update HUD
+function updateHUD() {
+    scoreElement.textContent = score;
+    bestElement.textContent = Math.max(bestScore, score);
+    livesElement.textContent = "♥ ".repeat(lives);
+}
+// Reset game
+function resetGame() {
+    score = 0;
+    lives = 3;
+    crystals = 0;
+    level = 1;
+    asteroids = [];
+    energyCrystals = [];
+    asteroidTimer = 0;
+    crystalTimer = 0;
+    invulnerable = 0;
+    ship.x = IS_PORTRAIT_GAME ? (WIDTH - ship.width) / 2 : 100;
+    ship.y = IS_PORTRAIT_GAME ? HEIGHT - 115 : HEIGHT / 2;
+
+    updateHUD();
+}
+
+// Start game: portrait on mobile, landscape on desktop
+async function startGame() {
+    try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+        }
+        if (IS_PORTRAIT_GAME && screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock("portrait");
+        }
+    } catch (error) {
+        console.log("Fullscreen or orientation lock is not supported.");
+    }
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+    resetGame();
+    startScreen.classList.add("hidden");
+    gameOverScreen.classList.add("hidden");
+    pauseLabel.classList.add("hidden");
+    running = true;
+    paused = false;
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+
+// Pause game
+function pauseGame() {
+    if (!running) return;
+    paused = !paused;
+    if (paused) {
+        pauseLabel.classList.remove("hidden");
+        if (animationId) cancelAnimationFrame(animationId);
+        animationId = null;
+    } else {
+        pauseLabel.classList.add("hidden");
+        animationId = requestAnimationFrame(gameLoop);
+    }
+}
+// End game
+function endGame() {
+    running = false;
+    paused = false;
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem(bestKey, bestScore);
+    }
+    finalScore.textContent = score;
+    updateHUD();
+    gameOverScreen.classList.remove("hidden");
+}
+
+// Create asteroid
+function createAsteroid() {
+    const radius = 15 + Math.random() * 15;
+    asteroids.push({
+        x: IS_PORTRAIT_GAME ? 35 + Math.random() * (WIDTH - 70) : WIDTH + radius,
+        y: IS_PORTRAIT_GAME ? -radius : 50 + Math.random() * (HEIGHT - 100),
+        radius: radius,
+        speed: 3 + Math.random() * 2 + level * 0.3,
+        rotation: Math.random() * 6
+    });
+}
+// Create energy crystal
+function createCrystal() {
+    energyCrystals.push({
+        x: IS_PORTRAIT_GAME ? 35 + Math.random() * (WIDTH - 70) : WIDTH + 20,
+        y: IS_PORTRAIT_GAME ? -20 : 60 + Math.random() * (HEIGHT - 120),
+        radius: 11,
+        speed: 3 + level * 0.3,
+        rotation: 0
+    });
+}
+// Collision detection
+function checkCollision(cx, cy, radius, object) {
+    const nearestX = Math.max(
+        object.x,
+        Math.min(cx, object.x + object.width)
+    );
+    const nearestY = Math.max(
+        object.y,
+        Math.min(cy, object.y + object.height)
+    );
+    const distance = Math.hypot(
+        cx - nearestX,
+        cy - nearestY
+    );
+    return distance < radius;
+}
+// Asteroid collision
+function asteroidHit() {
+    if (invulnerable > 0) return;
+    lives--;
+    invulnerable = 90;
+    updateHUD();
+    if (lives <= 0) {
+        endGame();
+    }
+}
+// Update game
+function updateGame() {
+   // Keyboard movement
+if (keys.has("ArrowUp") || keys.has("w")) {
+    ship.y -= ship.speed;
+}
+if (keys.has("ArrowDown") || keys.has("s")) {
+    ship.y += ship.speed;
+}
+if (keys.has("ArrowLeft") || keys.has("a")) {
+    ship.x -= ship.speed;
+}
+if (keys.has("ArrowRight") || keys.has("d")) {
+    ship.x += ship.speed;
+}
+// Mouse movement
+if (mouseControl) {
+    const targetX = mouse.x - ship.width / 2;
+    const targetY = mouse.y - ship.height / 2;
+    ship.x += (targetX - ship.x) * 0.12;
+    ship.y += (targetY - ship.y) * 0.12;
+}
+    // Keep spaceship inside canvas
+    ship.x = Math.max(
+        20,
+        Math.min(WIDTH - ship.width - 15, ship.x)
+    );
+    ship.y = Math.max(
+        45,
+        Math.min(HEIGHT - ship.height - 15, ship.y)
+    );
+    // Move stars
+    stars.forEach(star => {
+        if (IS_PORTRAIT_GAME) {
+            star.y += star.speed;
+            if (star.y > HEIGHT) {
+                star.y = 0;
+                star.x = Math.random() * WIDTH;
+            }
+        } else {
+            star.x -= star.speed;
+            if (star.x < 0) {
+                star.x = WIDTH;
+                star.y = Math.random() * HEIGHT;
+            }
+        }
+    });
+    // Spawn asteroids
+    asteroidTimer++;
+    if (asteroidTimer > Math.max(25, 85 - level * 5)) {
+        createAsteroid();
+        asteroidTimer = 0;
+    }
+    // Spawn crystals
+    crystalTimer++;
+    if (crystalTimer > 110) {
+        createCrystal();
+        crystalTimer = 0;
+    }
+    // Move asteroids
+    asteroids.forEach(asteroid => {
+        if (IS_PORTRAIT_GAME) asteroid.y += asteroid.speed;
+        else asteroid.x -= asteroid.speed;
+        asteroid.rotation += 0.025;
+    });
+    // Move crystals
+    energyCrystals.forEach(crystal => {
+        if (IS_PORTRAIT_GAME) crystal.y += crystal.speed;
+        else crystal.x -= crystal.speed;
+        crystal.rotation += 0.05;
+    });
+    // Remove objects outside canvas
+    asteroids = asteroids.filter(asteroid =>
+        IS_PORTRAIT_GAME ? asteroid.y - asteroid.radius < HEIGHT : asteroid.x + asteroid.radius > 0
+    );
+    energyCrystals = energyCrystals.filter(crystal =>
+        IS_PORTRAIT_GAME ? crystal.y - crystal.radius < HEIGHT : crystal.x + crystal.radius > 0
+    );
+    // Ship collision area
+    const shipBox = {
+        x: ship.x + 5,
+        y: ship.y + 5,
+        width: ship.width - 10,
+        height: ship.height - 10
+    };
+    // Check asteroid collisions
+    asteroids.forEach(asteroid => {
+        if (
+            checkCollision(
+                asteroid.x,
+                asteroid.y,
+                asteroid.radius * 0.8,
+                shipBox
+            )
+        ) {
+            asteroid.x = -100;
+            asteroidHit();
+        }
+    });
+    // Check crystal collection
+    energyCrystals.forEach(crystal => {
+        if (
+            checkCollision(
+                crystal.x,
+                crystal.y,
+                crystal.radius + 3,
+                shipBox
+            )
+        ) {
+            crystal.x = -100;
+
+            crystals++;
+            score += 100;
+
+            updateHUD();
+        }
+    });
+    if (invulnerable > 0) {
+        invulnerable--;
+    }
+
+    // Survival score
+    score++;
+    // Increase level
+    const newLevel = 1 + Math.floor(score / 700);
+
+    if (newLevel !== level) {
+        level = newLevel;
+    }
+    if (score > bestScore) {
+        bestScore = score;
+    }
+
+    updateHUD();
+}
+
+// Draw background
+function drawBackground() {
+    const gradient = ctx.createLinearGradient(
+        0, 0, WIDTH, HEIGHT
+    );
+    gradient.addColorStop(0, "#080a22");
+    gradient.addColorStop(0.5, "#171039");
+    gradient.addColorStop(1, "#09091c");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Stars
+    stars.forEach(star => {
+        ctx.fillStyle = "#d8f7ff";
+
+        ctx.globalAlpha = 0.5 + Math.random() * 0.5;
+        ctx.fillRect(
+            star.x,
+            star.y,
+            star.size,
+            star.size
+        );
+    });
+    ctx.globalAlpha = 1;
+    // Background planet
+    ctx.fillStyle = "rgba(168, 85, 247, 0.12)";
+    ctx.beginPath();
+    ctx.arc(IS_PORTRAIT_GAME ? WIDTH / 2 : 760, IS_PORTRAIT_GAME ? 170 : 160, 95, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.5)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(
+        IS_PORTRAIT_GAME ? WIDTH / 2 : 760, IS_PORTRAIT_GAME ? 170 : 160,
+        130, 30,
+        -0.3,
+        0,
+        Math.PI * 2
+    );
+    ctx.stroke();
+}
+// Draw spaceship
+function drawShip() {
+    ctx.save();
+
+    if (
+        invulnerable > 0 &&
+        Math.floor(invulnerable / 6) % 2 === 0
+    ) {
+        ctx.globalAlpha = 0.35;
+    }
+    // Engine glow
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = "#00eaff";
+    ctx.fillStyle = "#00eaff";
+    ctx.beginPath();
+    ctx.moveTo(ship.x - 16, ship.y + 17);
+    ctx.lineTo(ship.x + 8, ship.y + 10);
+    ctx.lineTo(ship.x + 8, ship.y + 24);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ship body
+    const gradient = ctx.createLinearGradient(
+        ship.x,
+        ship.y,
+        ship.x + ship.width,
+        ship.y
+    );
+    gradient.addColorStop(0, "#a855f7");
+    gradient.addColorStop(1, "#00eaff");
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(ship.x, ship.y + 17);
+    ctx.lineTo(ship.x + 20, ship.y);
+    ctx.lineTo(ship.x + 48, ship.y + 17);
+    ctx.lineTo(ship.x + 20, ship.y + 34);
+    ctx.closePath();
+    ctx.fill();
+    // Cockpit
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(
+        ship.x + 25,
+        ship.y + 17,
+        8,
+        5,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+    ctx.restore();
+}
+
+// Draw asteroid
+function drawAsteroid(asteroid) {
+    ctx.save();
+    ctx.translate(asteroid.x, asteroid.y);
+    ctx.rotate(asteroid.rotation);
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#ff35c8";
+    ctx.fillStyle = "#79627f";
+    ctx.strokeStyle = "#ff8adf";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < 9; i++) {
+        const angle = i * Math.PI * 2 / 9;
+        const radius =
+            asteroid.radius *
+            (0.8 + 0.2 * Math.sin(i * 7 + asteroid.radius));
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+}
+
+// Draw energy crystal
+function drawCrystal(crystal) {
+    ctx.save();
+    ctx.translate(crystal.x, crystal.y);
+    ctx.rotate(crystal.rotation);
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = "#ffe66d";
+    ctx.fillStyle = "#fff1a8";
+    ctx.strokeStyle = "#ffbd39";
+    ctx.lineWidth = 2;
+    ctx.fillRect(-8, -8, 16, 16);
+    ctx.strokeRect(-8, -8, 16, 16);
+    ctx.restore();
+}
+
+// Draw everything
+function drawGame() {
+    drawBackground();
+    asteroids.forEach(drawAsteroid);
+    energyCrystals.forEach(drawCrystal);
+    drawShip();
+}
+// Main game loop
+function gameLoop() {
+    if (!running || paused) return;
+    updateGame();
+    if (!running) return;
+    drawGame();
+    animationId = requestAnimationFrame(gameLoop);
+}
+// Mouse controls
+canvas.addEventListener("mousemove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+
+    mouse.x = (event.clientX - rect.left) * (WIDTH / rect.width);
+    mouse.y = (event.clientY - rect.top) * (HEIGHT / rect.height);
+
+    mouseControl = true;
+});
+canvas.addEventListener("mouseleave", () => {
+    mouseControl = false;
+});
+
+// Keyboard controls
+document.addEventListener("keydown", event => {
+    const key = event.key.length === 1
+        ? event.key.toLowerCase()
+        : event.key;
+    if (
+        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "]
+        .includes(event.key)
+    ) {
+        event.preventDefault();
+    }
+
+    keys.add(key);
+
+    if (
+        event.key === " " ||
+        event.key === "Escape"
+    ) {
+        pauseGame();
+    }
+});
+
+document.addEventListener("keyup", event => {
+    const key = event.key.length === 1
+        ? event.key.toLowerCase()
+        : event.key;
+    keys.delete(key);
+});
+
+// Pause automatically when browser loses focus
+window.addEventListener("blur", () => {
+    if (running && !paused) {
+        pauseGame();
+    }
+});
+
+// On-screen left / pause / right controls
+function holdDirection(buttonId, keyName) {
+    const button = document.getElementById(buttonId);
+    const press = event => {
+        event.preventDefault();
+        keys.add(keyName);
+        button.classList.add("active");
+    };
+    const release = event => {
+        event.preventDefault();
+        keys.delete(keyName);
+        button.classList.remove("active");
+    };
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointerleave", release);
+    button.addEventListener("pointercancel", release);
+}
+holdDirection("leftBtn", "ArrowLeft");
+holdDirection("rightBtn", "ArrowRight");
+document.getElementById("pauseBtn").addEventListener("click", pauseGame);
+
+// Buttons
+document.getElementById("startBtn")
+    .addEventListener("click", startGame);
+
+document.getElementById("restartBtn")
+    .addEventListener("click", startGame);
+
+// Initial screen background
+drawBackground();
+drawShip();
+
+/* =========================================
+   GAME X ANIME - SPACE EXPLORER TRACKER
+========================================= */
+window.gxaRecordActivitySecond = function(type, id) {
+    const STORAGE_KEY = "gxaActivityData";
+    let data = {};
+
+    try {
+        data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+        data = {};
+    }
+    data.gamesPlayed = data.gamesPlayed || [];
+    data.animeWatched = data.animeWatched || [];
+    data.dailySeconds = data.dailySeconds || {};
+    data.gameSeconds = data.gameSeconds || {};
+    data.animeSeconds = data.animeSeconds || {};
+    data.streak = Number(data.streak) || 0;
+    data.lastStreakDate = data.lastStreakDate || "";
+    const now = new Date();
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+
+    data.dailySeconds[today] =
+        (data.dailySeconds[today] || 0) + 1;
+
+    const timeKey =
+        type === "game" ? "gameSeconds" : "animeSeconds";
+
+    data[timeKey][id] = (data[timeKey][id] || 0) + 1;
+
+    // Count a game as played after 10 minutes
+    if (type === "game" && data[timeKey][id] >= 600) {
+
+        if (!data.gamesPlayed.includes(id)) {
+            data.gamesPlayed.push(id);
+        }
+    }
+    // Daily streak: 10 minutes of combined activity
+    if (
+        data.dailySeconds[today] >= 600 &&
+        data.lastStreakDate !== today
+    ) {
+        const yesterdayDate = new Date();
+        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+        const yesterday = [
+            yesterdayDate.getFullYear(),
+            String(yesterdayDate.getMonth() + 1).padStart(2, "0"),
+            String(yesterdayDate.getDate()).padStart(2, "0")
+        ].join("-");
+
+        data.streak =
+            data.lastStreakDate === yesterday
+                ? data.streak + 1
+                : 1;
+        data.lastStreakDate = today;
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+};
+// Track only active gameplay time
+setInterval(function() {
+
+    if (
+        running &&
+        !paused &&
+        document.visibilityState === "visible"
+    ) {
+        window.gxaRecordActivitySecond(
+            "game",
+            "space-explorer"
+        );
+    }
+
+}, 1000);
+
+    </script>
+
+</body>
+</html>

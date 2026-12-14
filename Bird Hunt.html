@@ -1,0 +1,4310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bird Hunt | Game👾 X Anime</title>
+<link rel="icon" type="image/png" href="images.png">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+*{
+    box-sizing:border-box;
+    user-select:none;
+}
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+body{
+    cursor:default;
+}
+#game {
+    cursor: default;
+}
+#aim {
+    display: none;
+    pointer-events: none;
+}
+
+/* ================= GAME ================= */
+#game{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:linear-gradient(
+        #48a9dc 0%,
+        #b8e7f5 48%,
+        #6ba94d 49%,
+        #285b32 100%
+    );
+}
+
+/* ================= AIM ================= */
+#aim {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    color: #ff3030;
+    font-size: 50px;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+/* ================= TARGET ================= */
+.target{
+    position:absolute;
+    width:100px;
+    height:80px;
+    z-index:20;
+}
+/* ================= DUCK ================= */
+.duck{
+    position:absolute;
+    width:90px;
+    height:70px;
+}
+.duckBody{
+    position:absolute;
+    left:18px;
+    top:30px;
+    width:55px;
+    height:35px;
+    border-radius:60%;
+    background:#a46325;
+}
+.duckHead{
+    position:absolute;
+    left:55px;
+    top:8px;
+    width:33px;
+    height:33px;
+    border-radius:50%;
+    background:#258441;
+}
+.duckHead::before{
+    content:"";
+    position:absolute;
+    right:-20px;
+    top:11px;
+    width:23px;
+    height:11px;
+    background:#f0a52d;
+    clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.duckEye{
+    position:absolute;
+    right:7px;
+    top:7px;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+}
+.duckWing{
+    position:absolute;
+    left:8px;
+    top:29px;
+    width:46px;
+    height:25px;
+    border-radius:70%;
+    background:#703e14;
+    transform:rotate(-15deg);
+}
+.duckTail{
+    position:absolute;
+    left:0;
+    top:29px;
+    width:30px;
+    height:25px;
+    background:#683b16;
+    clip-path:polygon(
+        100% 50%,
+        0 0,
+        25% 50%,
+        0 100%
+    );
+}
+
+/* ================= CROW ================= */
+.crow{
+    position:absolute;
+    width:90px;
+    height:70px;
+}
+.crowBody{
+    position:absolute;
+    left:18px;
+    top:28px;
+    width:55px;
+    height:35px;
+    border-radius:60%;
+    background:#11151a;
+}
+.crowHead{
+    position:absolute;
+    left:54px;
+    top:8px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#252a30;
+}
+.crowHead::before{
+    content:"";
+    position:absolute;
+    right:-20px;
+    top:12px;
+    width:23px;
+    height:11px;
+    background:#111;
+    clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.crowEye{
+    position:absolute;
+    right:7px;
+    top:8px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:red;
+}
+.crowWing{
+    position:absolute;
+    left:3px;
+    top:20px;
+    width:50px;
+    height:28px;
+    border-radius:80%;
+    background:#080a0d;
+    transform:rotate(-25deg);
+}
+
+/* ================= BOMB ================= */
+.bomb{
+    position:absolute;
+    width:75px;
+    height:75px;
+}
+.bombBody{
+    position:absolute;
+    left:10px;
+    top:12px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:radial-gradient(
+        circle at 30% 25%,
+        #666,
+        #111 65%
+    );
+    border:3px solid #333;
+}
+.bombWarning{
+    position:absolute;
+    left:21px;
+    top:24px;
+    width:33px;
+    height:33px;
+    border-radius:50%;
+    background:#e32129;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    font-weight:bold;
+}
+.fuse{
+    position:absolute;
+    left:47px;
+    top:0;
+    width:5px;
+    height:20px;
+    background:#704622;
+    transform:rotate(25deg);
+}
+.flame{
+    position:absolute;
+    left:44px;
+    top:-17px;
+    font-size:22px;
+}
+
+/* ================= MESSAGE ================= */
+#message{
+    position:fixed;
+    left:50%;
+    top:45%;
+    transform:translate(-50%,-50%);
+    z-index:400;
+    display:none;
+    color:#ffe500;
+    font-size:42px;
+    font-weight:bold;
+    text-shadow:3px 3px 6px black;
+}
+
+/* ================= FLASH ================= */
+#flash{
+    position:fixed;
+    inset:0;
+    background:white;
+    opacity:0;
+    z-index:250;
+    pointer-events:none;
+}
+
+/* ================= ENVIRONMENT ================= */
+#environmentName{
+    position:absolute;
+    left:50%;
+    top:70px;
+    transform:translateX(-50%);
+    z-index:90;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    text-shadow:2px 2px 5px black;
+    opacity:0;
+}
+
+/* =====================================================
+   MENUS
+===================================================== */
+.menu{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:rgba(0,0,0,.84);
+    padding:20px;
+}
+.menu.active{
+    display:flex;
+}
+.menu h1{
+    margin:5px;
+    font-size:clamp(45px,9vw,80px);
+    text-shadow:4px 4px 8px black;
+}
+.menu h2{
+    font-size:34px;
+}
+.menu p{
+    font-size:18px;
+    line-height:1.8;
+}
+.gameButton{
+    border:0;
+    margin-top:5px;
+    padding-top: 15px;
+    padding-left: 40px;
+    padding-bottom: 15px;
+    padding-right: 40px;
+    border-radius:14px;
+    background: linear-gradient(135deg,rgba(211, 10, 10, 0.983),rgb(21, 128, 227),rgb(23, 221, 12));
+    color:white;
+    border: 2px solid white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:
+        0 6px 0 #075b28,
+        0 10px 20px rgba(0,0,0,.5);
+        transition: 0.4s ease;
+}
+.gameButton:hover{
+    background: linear-gradient(135deg, rgb(17, 255, 0),rgb(153, 0, 255),red);
+    transform:scale(1.05);
+}
+.gameButton:active{
+    transform:translateY(5px);
+}
+/* ================= MOBILE ================= */
+@media(max-width:650px){
+
+    #hud{
+        font-size:10px;
+    }
+    .hudBox{
+        padding:7px 5px;
+    }
+    .menu p{
+        font-size:14px;
+    }
+    .menu h2{
+        font-size:27px;
+    }
+    .gameButton{
+        font-size:23px;
+        padding:16px 35px;
+    }
+}
+/* Soft hand-painted animation */
+#game {
+    filter: saturate(0.95) contrast(0.95);
+}
+
+.duck,
+.crow {
+    animation: birdFloat 0.8s ease-in-out infinite;
+}
+@keyframes birdFloat {
+    0% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -5px;
+    }
+    100% {
+        margin-top: 0;
+    }
+}
+.duckWing,
+.crowWing {
+    transform-origin: center;
+    animation: wingFlap 0.22s ease-in-out infinite alternate;
+}
+@keyframes wingFlap {
+    from {
+        transform: rotate(-8deg);
+    }
+    to {
+        transform: rotate(12deg);
+    }
+}
+.bomb {
+    animation: bombFloat 0.7s ease-in-out infinite;
+}
+@keyframes bombFloat {
+    0% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(3deg);
+    }
+    100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+}
+.flame {
+    animation: flameMove 0.15s infinite alternate;
+}
+@keyframes flameMove {
+    from {
+        transform: scale(0.9);
+    }
+    to {
+        transform: scale(1.15);
+    }
+}
+/* Bomb hit animation */
+.bomb-hit {
+    animation: bombExplosion 0.65s ease-out forwards !important;
+    pointer-events: none;
+}
+@keyframes bombExplosion {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    35% {
+        transform: scale(1.5);
+        opacity: 1;
+        filter: brightness(2);
+    }
+    70% {
+        transform: scale(2.5);
+        opacity: 0.7;
+        filter: brightness(3);
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+        filter: brightness(5);
+    }
+}
+.bomb-hit::after {
+    content: "💥";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 70px;
+    animation: explosionMark 0.65s ease-out forwards;
+}
+@keyframes explosionMark {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0;
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+/* Gentle HUD animation */
+.hudBox {
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+.hudBox:hover {
+    transform: translateY(-2px);
+}
+/* Soft menu appearance */
+.menu.active {
+    animation: menuAppear 0.6s ease-out;
+}
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.home-high-score {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px 25px;
+    border-radius: 12px;
+    margin: 15px auto;
+    width: fit-content;
+    border: 2px solid gold;
+}
+.rule-box {
+     border: 2px solid gold;
+     padding: 10px 10px 10px 10px;
+     border-radius: 13px;
+}
+
+/* Level Selection Container */
+#levelButtons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto;
+}
+/* Individual Level Buttons */
+#levelButtons button {
+    position: relative;
+    padding: 16px 10px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+/* Level Icon */
+#levelButtons button i {
+    margin-right: 7px;
+    font-size: 17px;
+}
+/* Hover Effect */
+#levelButtons button:hover {
+    transform: translateY(-5px) scale(1.04);
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    box-shadow: 0 9px 22px rgba(37, 99, 235, 0.5);
+}
+/* Click Effect */
+#levelButtons button:active {
+    transform: scale(0.95);
+}
+/* Back Button */
+#backToHomeButton {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#backToHomeButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+}
+/* Mobile Responsive */
+@media (max-width: 450px) {
+    #levelButtons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    #levelButtons button {
+        padding: 14px 6px;
+        font-size: 13px;
+    }
+}
+
+/* ================= SELECT LEVEL BUTTON ================= */
+#selectLevelButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto;
+    padding: 15px 35px;
+    min-width: 230px;
+    border: 2px solid #a78bfa;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed,
+        #9333ea);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow:
+        0 0 10px rgba(124, 58, 237, 0.6),
+        0 6px 18px rgba(0, 0, 0, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+/* Icon Design */
+#selectLevelButton i {
+    font-size: 21px;
+    color: #fde68a;
+    transition: transform 0.3s ease;
+}
+/* Hover Effect */
+#selectLevelButton:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed,
+        #c026d3
+    );
+    box-shadow:
+        0 0 18px rgba(147, 51, 234, 0.8),
+        0 9px 25px rgba(0, 0, 0, 0.4);
+}
+/* Icon Animation */
+#selectLevelButton:hover i {
+    transform: rotate(15deg) scale(1.15);
+}
+/* Click Effect */
+#selectLevelButton:active {
+    transform: scale(0.95);
+}
+/* Mobile Responsive */
+@media (max-width: 450px) {
+    #selectLevelButton {
+        min-width: 200px;
+        padding: 13px 25px;
+        font-size: 15px;
+    }
+}
+
+/* ================= HOME MENU LAYOUT ================= */
+.home-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+    max-width: 950px;
+    margin: 20px auto;
+}
+/* LEFT SIDE - RULES */
+.home-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.rule-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 15px 25px;
+    border: 2px solid gold;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.35);
+}
+.rule-box p {
+    margin: 5px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+/* RIGHT SIDE - BUTTONS */
+.home-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+/* Remove unnecessary margins */
+.home-high-score {
+    margin: 0 0 10px;
+}
+#selectLevelButton {
+    margin: 0;
+}
+.gameButton {
+    margin-top: 0;
+}
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 650px) {
+
+    .home-layout {
+        flex-direction: column;
+        gap: 20px;
+        margin: 10px auto;
+    }
+    .home-left,
+    .home-right {
+        width: 100%;
+    }
+    .rule-box {
+        max-width: 350px;
+    }
+    .rule-box p {
+        font-size: 14px;
+    }
+    .home-right {
+        gap: 12px;
+    }
+}
+#pauseButton {
+    position: relative;
+    z-index: 100;
+    padding: 9px 15px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: #ff9800;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: default;
+    display: none;
+}
+#pauseButton:hover {
+    background: #e68900;
+}
+/* Pause only bird and target animations */
+#game.paused .target * {
+    animation-play-state: paused !important;
+}
+#pauseMenu .gameButton {
+    margin-top: 20px;
+}
+/* =================================
+   LOADING SCREEN
+================================= */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background-image: url("enter.png");
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10000;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.loading-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loader {
+    width: 65px;
+    height: 65px;
+    border: 6px solid rgba(255,255,255,0.2);
+    border-top-color: #00ff99;
+    border-radius: 50%;
+    animation: loadingSpin 1s linear infinite;
+}
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.loading-screen h2 {
+    margin-top: 25px;
+    letter-spacing: 4px;
+}
+.loading-screen p {
+    color: #00ff99;
+}
+
+/* =================================
+   ENTER GAME SCREEN
+================================= */
+.entry-screen {
+    position: fixed;
+    inset: 0;
+    background-image: url("loading.png");
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 9999;
+    text-align: center;
+}
+.entry-screen.show {
+    display: flex;
+    animation: entryFade 0.8s ease;
+}
+@keyframes entryFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.entry-screen h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    color: #00ff99;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(0,255,153,0.6);
+}
+.entry-screen p {
+    font-size: 20px;
+    margin: 10px 0 30px;
+}
+#enterGameButton {
+    padding: 16px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #071b12;
+    background: #00ff99;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0,255,153,0.4);
+    transition: 0.3s;
+}
+#enterGameButton:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #00ff99;
+}
+/* Hide game area before entering */
+#game {
+    visibility: hidden;
+}
+/* Keep Enter Screen above everything */
+.entry-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+}
+
+/* =====================================
+   PREMIUM WELCOME MENU
+===================================== */
+#startMenu {
+    background:
+        radial-gradient(ellipse at 50% 20%,
+            rgba(25, 100, 150, 0.25),
+            transparent 55%),
+        linear-gradient(
+            135deg,
+            rgba(3, 12, 28, 0.96),
+            rgba(10, 25, 45, 0.94),
+            rgba(15, 10, 35, 0.97)
+        );
+    overflow-y: auto;
+    padding: 25px;
+}
+/* Decorative glowing background */
+#startMenu::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: -170px;
+    left: -100px;
+    border-radius: 50%;
+    background: rgba(0, 180, 255, 0.16);
+    filter: blur(80px);
+    pointer-events: none;
+}
+#startMenu::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    bottom: -180px;
+    right: -100px;
+    border-radius: 50%;
+    background: rgba(130, 40, 255, 0.18);
+    filter: blur(80px);
+    pointer-events: none;
+}
+#startMenu > * {
+    position: relative;
+    z-index: 1;
+}
+/* Main Game Title */
+#startMenu h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-shadow:
+        0 0 10px #00bfff,
+        0 0 25px rgba(0, 191, 255, 0.7),
+        3px 5px 8px #000;
+    margin-bottom: 5px;
+}
+#startMenu h1 i {
+    color: #ffd54a;
+}
+/* Subtitle */
+#startMenu h2 {
+    color: #ffd54a;
+    letter-spacing: 3px;
+    font-size: clamp(20px, 3vw, 32px);
+    text-shadow: 0 0 15px rgba(255, 213, 74, 0.5);
+    margin: 8px 0 20px;
+}
+/* Home Layout */
+#startMenu .home-layout {
+    max-width: 1000px;
+    gap: 55px;
+}
+/* Rules Glass Card */
+#startMenu .rule-box {
+    max-width: 390px;
+    padding: 22px;
+    border: 1px solid rgba(255, 215, 0, 0.8);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 20px rgba(255, 193, 7, 0.12),
+        inset 0 0 20px rgba(255, 255, 255, 0.04);
+}
+#startMenu .rule-box p {
+    color: #f1f5f9;
+    font-size: 17px;
+    line-height: 2;
+}
+#startMenu .rule-box i {
+    color: #ffd54a;
+    width: 25px;
+}
+/* High Score Card */
+#startMenu .home-high-score {
+    padding: 16px 25px;
+    border: 1px solid #ffd700;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 190, 0, 0.18),
+        rgba(0, 0, 0, 0.55)
+    );
+    color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    transition: 0.3s ease;
+}
+#startMenu .home-high-score:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 28px rgba(255, 215, 0, 0.4);
+}
+/* Select Level Button */
+#startMenu #selectLevelButton {
+    width: 250px;
+    min-height: 55px;
+    border: 1px solid #a78bfa;
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+}
+/* Start Game Button */
+#startMenu #startButton {
+    width: 250px;
+    min-height: 55px;
+    border-radius: 14px;
+    border: 1px solid #4ade80;
+    background: linear-gradient(135deg, #059669, #16a34a);
+    color: white;
+    font-size: 18px;
+    letter-spacing: 1px;
+    box-shadow:
+        0 5px 0 #065f46,
+        0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: 0.3s ease;
+}
+#startMenu #startButton:hover {
+    background: linear-gradient(135deg, #10b981, #22c55e);
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+    transform: translateY(-4px);
+}
+#startMenu #startButton:active {
+    transform: translateY(2px);
+}
+/* Mobile */
+@media (max-width: 650px) {
+    #startMenu {
+        padding: 15px;
+    }
+    #startMenu .home-layout {
+        gap: 18px;
+    }
+    #startMenu .rule-box {
+        padding: 12px;
+    }
+    #startMenu .rule-box p {
+        font-size: 14px;
+    }
+    #startMenu #startButton,
+    #startMenu #selectLevelButton {
+        width: 230px;
+    }
+}
+
+/* =================================
+   FINAL SCREEN SIZE FIX
+================================= */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+#game {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+/* Welcome Menu */
+#startMenu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+/* Keep menu layout inside screen */
+#startMenu .home-layout {
+    width: 100%;
+    max-width: 1000px;
+    flex-wrap: wrap;
+}
+/* Allow scrolling only on small screens if needed */
+@media (max-width: 650px) {
+    #startMenu {
+        overflow-y: auto;
+    }
+}
+
+/* =====================================
+   PREMIUM GAME HUD
+===================================== */
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    z-index: 100;
+}
+.hudBox {
+    padding: 12px 18px;
+    border: 1px solid rgba(0, 220, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(5, 20, 40, 0.78);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 200, 255, 0.5);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.25),
+        inset 0 0 12px rgba(0, 200, 255, 0.08);
+    transition: 0.25s ease;
+}
+.hudBox:hover {
+    transform: translateY(-3px);
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 220, 255, 0.35);
+}
+/* Pause Button */
+#pauseButton {
+    padding: 11px 17px;
+    border: 1px solid #ffd166;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: 0.25s ease;
+}
+#pauseButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(255, 180, 0, 0.5);
+}
+/* Mobile HUD */
+@media (max-width: 650px) {
+    #hud {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 6px;
+    }
+    .hudBox {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+    #pauseButton {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   PREMIUM DUCK DESIGN
+===================================== */
+.duck {
+    filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.4));
+}
+.duckBody {
+    background: linear-gradient(
+        145deg,
+        #e6a344,
+        #a65b1d 65%,
+        #713b16
+    );
+    border: 2px solid rgba(75, 40, 10, 0.4);
+}
+.duckHead {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #65d65b,
+        #258441 65%,
+        #14552b
+    );
+    border: 2px solid #176333;
+}
+.duckWing {
+    background: linear-gradient(
+        145deg,
+        #c17b32,
+        #703e14
+    );
+    border: 2px solid rgba(70, 35, 10, 0.4);
+}
+.duckEye {
+    box-shadow: 0 0 4px white;
+}
+/* =====================================
+   PREMIUM CROW DESIGN
+===================================== */
+.crow {
+    filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.55));
+}
+.crowBody {
+    background: linear-gradient(
+        145deg,
+        #454b55,
+        #11151a 65%,
+        #050609
+    );
+    border: 2px solid #080a0d;
+}
+.crowHead {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #505966,
+        #252a30 65%,
+        #101318
+    );
+    border: 2px solid #11151a;
+}
+.crowWing {
+    background: linear-gradient(
+        145deg,
+        #343a44,
+        #080a0d
+    );
+    border: 2px solid #050609;
+}
+.crowEye {
+    box-shadow: 0 0 7px red;
+}
+/* =====================================
+   PREMIUM BOMB DESIGN
+===================================== */
+.bomb {
+    filter: drop-shadow(3px 5px 7px rgba(0,0,0,0.55));
+}
+.bombBody {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #9299a3,
+        #343a40 45%,
+        #080a0d 85%
+    );
+    border: 3px solid #555d66;
+    box-shadow:
+        inset -5px -6px 10px rgba(0,0,0,0.6),
+        inset 3px 3px 7px rgba(255,255,255,0.2);
+}
+.bombWarning {
+    background: radial-gradient(
+        circle,
+        #ff5555,
+        #d00000
+    );
+    border: 2px solid #ffb0b0;
+    box-shadow: 0 0 12px rgba(255,0,0,0.7);
+}
+.fuse {
+    background: linear-gradient(
+        90deg,
+        #9b6a32,
+        #e2b56b,
+        #704622
+    );
+}
+.flame {
+    filter: drop-shadow(0 0 7px orange);
+}
+
+/* =====================================
+   SMOOTH BIRD FLYING ANIMATION
+===================================== */
+/* Natural body movement */
+.duck,
+.crow {
+    animation: birdFloat 1s ease-in-out infinite;
+    will-change: margin-top;
+}
+@keyframes birdFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -7px;
+    }
+}
+/* Faster wing flapping */
+.duckWing,
+.crowWing {
+    animation: wingFlap 0.18s ease-in-out infinite alternate;
+    transform-origin: center;
+    will-change: transform;
+}
+@keyframes wingFlap {
+    from {
+        transform: rotate(-20deg);
+    }
+    to {
+        transform: rotate(25deg);
+    }
+}
+/* Smooth bomb floating */
+.bomb {
+    animation: bombFloat 1s ease-in-out infinite;
+}
+@keyframes bombFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -8px;
+    }
+}
+
+/* =================================
+   NATURAL MOUNTAIN VALLEY
+================================= */
+#game {
+    background: linear-gradient(
+        180deg,
+        #5b9bc5 0%,
+        #a9d0df 42%,
+        #d9c9a3 65%,
+        #788b50 100%
+    );
+}
+#gameBackground {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("game.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =====================================
+   PREMIUM PAUSE MENU DESIGN
+===================================== */
+#pauseMenu {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(20, 50, 90, 0.65),
+            rgba(2, 7, 20, 0.96)
+        );
+    backdrop-filter: blur(10px);
+    padding: 20px;
+}
+
+/* Main Glass Card */
+.pause-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 30px;
+    border: 1px solid rgba(0, 220, 255, 0.6);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(15, 35, 65, 0.96),
+        rgba(10, 12, 35, 0.97)
+    );
+    box-shadow:
+        0 0 25px rgba(0, 200, 255, 0.2),
+        0 0 60px rgba(100, 50, 255, 0.15),
+        inset 0 0 25px rgba(0, 200, 255, 0.05);
+
+    animation: pauseCardAppear 0.4s ease;
+}
+@keyframes pauseCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* Pause Icon */
+.pause-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    color: #00e5ff;
+    font-size: 30px;
+    background: rgba(0, 200, 255, 0.12);
+    border: 2px solid #00d9ff;
+    box-shadow:
+        0 0 15px rgba(0, 217, 255, 0.4),
+        inset 0 0 15px rgba(0, 217, 255, 0.1);
+}
+/* Heading */
+.pause-card h1 {
+    margin: 10px 0;
+    font-size: clamp(30px, 6vw, 42px);
+    color: white;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 12px #00bfff,
+        0 0 25px rgba(0, 191, 255, 0.4);
+}
+
+/* Subtitle */
+.pause-subtitle {
+    color: #b9c9e8;
+    font-size: 16px;
+    margin: 10px 0 20px;
+}
+
+/* Divider */
+.pause-divider {
+    width: 80%;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00d9ff,
+        #a855f7,
+        transparent
+    );
+}
+/* Pause Buttons */
+.pause-option {
+    width: 100%;
+    min-height: 55px;
+    margin: 10px 0;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Resume */
+.resume-option {
+    background: linear-gradient(
+        135deg,
+        #059669,
+        #10b981
+    );
+    border-color: #6ee7b7;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+}
+.resume-option:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 20px rgba(16, 185, 129, 0.55);
+}
+/* Button Icons */
+.pause-option i {
+    font-size: 19px;
+}
+/* Click Effect */
+.pause-option:active {
+    transform: scale(0.96);
+}
+/* Footer */
+.pause-footer {
+    margin: 22px 0 0;
+    color: #7dd3fc;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+/* Mobile */
+@media (max-width: 450px) {
+    .pause-card {
+        max-width: 340px;
+        padding: 25px 20px;
+    }
+    .pause-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 25px;
+    }
+    .pause-option {
+        min-height: 50px;
+        font-size: 14px;
+    }
+}
+/* SETTINGS BUTTON */
+#settingsBackButton {
+    background: linear-gradient(200deg,rgb(236, 58, 58),rgb(222, 22, 56),rgb(223, 94, 14));
+    border: 1px solid rgb(0, 255, 234);
+}
+.settings-option {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    border-color: #7dd3fc;
+}
+.settings-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+}
+/* QUIT BUTTON */
+.quit-option {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    border-color: #fca5a5;
+}
+.quit-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+}
+/* QUIT ICON */
+.quit-icon {
+    color: #ff6b6b;
+    border-color: #ef4444;
+}
+/* SETTINGS ROW */
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 12px;
+}
+.setting-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+.setting-info i {
+    color: #00d9ff;
+    font-size: 20px;
+}
+.setting-toggle {
+    min-width: 65px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #059669;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.setting-toggle.off {
+    background: #dc2626;
+}
+/* =================================
+   PREMIUM GAME OVER MENU
+================================= */
+#gameOverMenu {
+    background: radial-gradient(
+        circle at center,
+        rgba(80, 10, 20, 0.75),
+        rgba(5, 5, 15, 0.97)
+    );
+    backdrop-filter: blur(10px);
+    padding: 20px;
+}
+.gameover-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(45, 15, 30, 0.98),
+        rgba(15, 10, 25, 0.98)
+    );
+    border: 1px solid rgba(255, 70, 90, 0.65);
+    border-radius: 25px;
+    box-shadow:
+        0 0 25px rgba(255, 50, 70, 0.2),
+        0 0 60px rgba(150, 20, 50, 0.2);
+    animation: gameoverAppear 0.45s ease;
+}
+@keyframes gameoverAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* ICON */
+.gameover-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255, 50, 70, 0.12);
+    border: 2px solid #ff465d;
+    color: #ff596d;
+    font-size: 32px;
+    box-shadow: 0 0 20px rgba(255, 50, 70, 0.3);
+}
+/* HEADING */
+.gameover-card h1 {
+    margin: 10px 0;
+    color: #ff5368;
+    font-size: clamp(30px, 6vw, 42px);
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 12px #ff263f,
+        0 0 25px rgba(255, 38, 63, 0.5);
+}
+.gameover-subtitle {
+    color: #e5bfc7;
+    font-size: 15px;
+    margin: 10px 0 20px;
+}
+/* DIVIDER */
+.gameover-divider {
+    width: 85%;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff465d,
+        #f97316,
+        transparent
+    );
+}
+/* STATISTICS */
+.gameover-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.stat-box {
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 100, 120, 0.2);
+    border-radius: 13px;
+}
+.stat-box i {
+    color: #ff7585;
+    font-size: 23px;
+}
+.stat-box span {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+.stat-box small {
+    color: #cbd5e1;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+/* BUTTONS */
+.gameover-option {
+    width: 100%;
+    min-height: 52px;
+    margin: 9px 0;
+    padding: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+/* RESTART */
+.restart-option {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #6ee7b7;
+}
+.restart-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+/* HOME */
+.gameover-home-option {
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    border-color: #c4b5fd;
+}
+.gameover-home-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+}
+/* FOOTER */
+.gameover-footer {
+    margin: 20px 0 0;
+    color: #fda4af;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+/* MOBILE */
+@media (max-width: 450px) {
+    .gameover-card {
+        max-width: 350px;
+        padding: 22px 17px;
+    }
+    .gameover-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+    .stat-box {
+        padding: 12px 5px;
+    }
+    .stat-box span {
+        font-size: 21px;
+    }
+}
+/* =====================================
+   PREMIUM LEVEL COMPLETE MENU
+===================================== */
+#levelMenu {
+    background: radial-gradient(
+        circle at center,
+        rgba(60, 45, 5, 0.75),
+        rgba(3, 10, 25, 0.97)
+    );
+    backdrop-filter: blur(10px);
+    padding: 20px;
+}
+/* MAIN CARD */
+.level-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(35, 35, 55, 0.98),
+        rgba(10, 20, 40, 0.98)
+    );
+    border: 1px solid rgba(250, 204, 21, 0.65);
+    border-radius: 25px;
+    box-shadow:
+        0 0 25px rgba(250, 204, 21, 0.2),
+        0 0 60px rgba(59, 130, 246, 0.15);
+    animation: levelCardAppear 0.45s ease;
+}
+@keyframes levelCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* TROPHY */
+.level-trophy {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(250, 204, 21, 0.12);
+    border: 2px solid #facc15;
+    color: #facc15;
+    font-size: 35px;
+    box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.4),
+        inset 0 0 15px rgba(250, 204, 21, 0.1);
+}
+/* HEADING */
+.level-card h1 {
+    color: #facc15;
+    font-size: clamp(27px, 6vw, 39px);
+    letter-spacing: 2px;
+    margin: 10px 0;
+    text-shadow:
+        0 0 12px rgba(250, 204, 21, 0.7),
+        0 0 25px rgba(250, 204, 21, 0.3);
+}
+.level-subtitle {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin: 10px 0 20px;
+}
+/* DIVIDER */
+.level-divider {
+    width: 85%;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #facc15,
+        #38bdf8,
+        transparent
+    );
+}
+/* COMPLETED LEVEL */
+.completed-level-box {
+    padding: 16px;
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    border-radius: 15px;
+}
+.completed-level-box i {
+    display: block;
+    color: #facc15;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+.completed-level-box > span {
+    color: #cbd5e1;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.completed-level-box h2 {
+    color: #facc15;
+    font-size: 26px;
+    margin: 8px 0 0;
+}
+/* STATISTICS */
+.level-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    margin-top: 18px;
+}
+.level-stat-box {
+    min-width: 0;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 13px;
+}
+.level-stat-box:last-child {
+    grid-column: 1 / -1;
+}
+.level-stat-box i {
+    color: #38bdf8;
+    font-size: 23px;
+}
+.level-stat-box small {
+    color: #cbd5e1;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.level-stat-box b {
+    color: white;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+/* NEXT LEVEL BUTTON */
+.level-option {
+    width: 100%;
+    min-height: 55px;
+    margin: 10px 0;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.next-level-option {
+    background: linear-gradient(
+        135deg,
+        #d97706,
+        #eab308
+    );
+    border-color: #fde68a;
+    box-shadow: 0 5px 15px rgba(234, 179, 8, 0.2);
+}
+.next-level-option:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 22px rgba(250, 204, 21, 0.5);
+}
+.level-option:active {
+    transform: scale(0.96);
+}
+/* FOOTER */
+.level-footer {
+    margin: 20px 0 0;
+
+    color: #facc15;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+/* MOBILE */
+@media (max-width: 450px) {
+    .level-card {
+        max-width: 350px;
+        padding: 22px 17px;
+    }
+    .level-trophy {
+        width: 65px;
+        height: 65px;
+        font-size: 28px;
+    }
+    .level-stat-box {
+        padding: 12px 5px;
+    }
+    .level-stat-box b {
+        font-size: 17px;
+    }
+    .level-option {
+        font-size: 13px;
+    }
+}
+#levelMenu {
+    background: radial-gradient(
+        circle at center,
+        rgba(60, 45, 5, 0.75),
+        rgba(3, 10, 25, 0.97)
+    );
+    backdrop-filter: blur(10px);
+    padding: 12px;
+    overflow-y: auto;
+    align-items: flex-start;
+}
+.level-card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 22px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+@media (max-height: 700px) {
+    .level-card {
+        padding: 16px;
+    }
+    .level-divider {
+        margin: 12px auto;
+    }
+    .level-stats {
+        margin-top: 10px;
+        gap: 8px;
+    }
+    .level-stat-box {
+        padding: 9px 6px;
+        gap: 5px;
+    }
+    .level-trophy {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+}
+/* WELCOME SETTINGS BUTTON */
+.welcome-settings-button {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    border: 1px solid #7dd3fc;
+    color: white;
+
+    transition: 0.3s ease;
+}
+.welcome-settings-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+     background: linear-gradient(135deg, #2563eb, #0891b2);
+}
+/* ADVANCED SETTINGS MENU */
+#advancedSettingsMenu {
+    overflow-y: auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.advanced-settings-card {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(15, 20, 40, 0.96);
+    color: white;
+    border: 2px solid #6c63ff;
+    box-shadow: 0 0 25px rgba(108, 99, 255, 0.4);
+    box-sizing: border-box;
+}
+.advanced-settings-card h1 {
+    text-align: center;
+    color: #a99cff;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+.advanced-setting-row {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+}
+.advanced-setting-row label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.advanced-setting-row label i {
+    margin-right: 8px;
+    color: #a99cff;
+}
+.advanced-setting-row span {
+    float: right;
+    color: #00e5ff;
+    font-weight: bold;
+}
+.advanced-setting-row input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #7567ff;
+}
+.advanced-setting-row select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background: #252b45;
+    color: white;
+    border: 1px solid #7567ff;
+}
+.advanced-settings-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #6255e7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.advanced-settings-card button:hover {
+    background: #8175ff;
+}
+/* LIGHT THEME */
+html[data-theme="light"] .menu {
+    background: rgba(240, 245, 255, 0.532);
+    color: #172033;
+}
+html[data-theme="light"] .menu h1 {
+    color: #172033;
+    text-shadow: none;
+}
+html[data-theme="light"] .menu p {
+    color: #26354d;
+}
+html[data-theme="light"] .hudBox {
+    background: rgba(255, 255, 255, 0.568);
+    color: #172033;
+    text-shadow: none;
+    border: 1px solid #b8c5d8;
+}
+html[data-theme="light"] .rule-box {
+    background: rgba(255, 255, 255, 0.413);
+    color: #172033;
+}
+html[data-theme="light"] .home-high-score {
+    background: rgba(255, 255, 255, 0.393);
+    color: #9a6900;
+}
+/* LOW GRAPHICS */
+body[data-graphics="low"] #game {
+    filter: none;
+}
+body[data-graphics="low"] .duck,
+body[data-graphics="low"] .crow,
+body[data-graphics="low"] .bomb,
+body[data-graphics="low"] .flame,
+body[data-graphics="low"] .duckWing,
+body[data-graphics="low"] .crowWing {
+    animation: none !important;
+}
+body[data-graphics="low"] .menu,
+body[data-graphics="low"] .hudBox,
+body[data-graphics="low"] .gameButton,
+body[data-graphics="low"] .pause-card,
+body[data-graphics="low"] .gameover-card,
+body[data-graphics="low"] .level-card {
+    box-shadow: none !important;
+    transition: none !important;
+}
+/* SETTINGS MENU HEIGHT FIX */
+#settingsMenu,
+#advancedSettingsMenu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    max-height: 100dvh;
+    display: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 20px 12px;
+    align-items: flex-start;
+}
+/* Active menu */
+#settingsMenu.active,
+#advancedSettingsMenu.active {
+    display: flex;
+    justify-content: center;
+}
+/* Settings Cards */
+#settingsMenu .pause-card,
+#advancedSettingsMenu .advanced-settings-card {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 40px);
+
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: auto;
+}
+/* Smooth Scrollbar */
+#settingsMenu,
+#advancedSettingsMenu,
+#settingsMenu .pause-card,
+#advancedSettingsMenu .advanced-settings-card {
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+<div id="loadingScreen" class="loading-screen">
+    <div class="loader"></div>
+    <h2> BIRD HUNT </h2>
+    <p>Loading Game...</p>
+</div>
+
+<!-- ENTER GAME SCREEN -->
+<div id="entryScreen" class="entry-screen">
+
+    <h1>BIRD HUNT</h1>
+    <p>Are You Ready?</p>
+
+    <button id="enterGameButton">
+        ⇾ ENTER GAME
+    </button>
+
+</div>
+
+<div id="game">
+
+   <!-- GAME BACKGROUND IMAGE -->
+<div id="gameBackground"></div>
+
+    <!-- ENVIRONMENT NAME -->
+    <div id="environmentName"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+
+        <div class="hudBox">
+            <i class="fa-solid fa-star"></i> Score:
+            <span id="score">0</span>
+        </div>
+
+        <div class="hudBox">
+            <i class="fa-solid fa-layer-group"></i> Level:
+            <span id="level">1</span>
+        </div>
+
+        <button id="pauseButton">
+    <i class="fa-solid fa-pause"></i>
+    PAUSE
+</button>
+
+        <div class="hudBox">
+            <i class="fa-solid fa-circle-xmark"></i> Failed:
+            <span id="failed">0</span> /
+            <span id="failedLimit">10</span>
+        </div>
+
+        <div class="hudBox">
+            <i class="fa-solid fa-bullseye"></i> Hits:
+            <span id="hits">0</span>
+        </div>
+
+    </div>
+
+
+    <!-- AIM -->
+    <div id="aim">
+        <div id="aimCircle"><i class="fa-solid fa-crosshairs"></i></div>
+        
+    </div>
+
+
+    <!-- MESSAGE -->
+    <div id="message"></div>
+
+
+    <!-- FLASH -->
+    <div id="flash"></div>
+
+
+   
+<!-- START MENU -->
+<div id="startMenu" class="menu active">
+
+    <h1>
+        <i class="fa-solid fa-dove"></i> BIRD HUNT
+    </h1>
+
+    <h2>
+        <i class="fa-solid fa-crosshairs"></i> READY TO HUNT?
+    </h2>
+
+    <div class="home-layout">
+
+        <!-- LEFT SIDE: RULES -->
+        <div class="home-left">
+
+            <div class="rule-box">
+                <p>
+                    <i class="fa-solid fa-dove"></i> Duck = <b>+10</b><br>
+                    <i class="fa-solid fa-crow"></i> Crow = <b>+20</b><br>
+                    <i class="fa-solid fa-bomb"></i> Bomb Bird = <b>-10</b><br>
+                    <i class="fa-solid fa-circle-xmark"></i> Miss = <b>1 Failed Shot</b><br><br>
+
+                    Failed limits:<br>
+                    <b>10 → 15 → 20 → 25 → 30</b>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE: BUTTONS -->
+        <div class="home-right">
+
+            <div class="home-high-score">
+                <i class="fa-solid fa-trophy"></i>
+                HIGH SCORE:
+                <span id="homeHighScore">0</span>
+            </div>
+
+            <button id="selectLevelButton">
+                <i class="fa-solid fa-layer-group"></i>
+                SELECT LEVEL
+            </button>
+
+            <button id="startButton" class="gameButton">
+                <i class="fa-solid fa-play"></i>
+                START GAME
+            </button>
+
+            <!-- WELCOME SCREEN SETTINGS BUTTON -->
+<button id="welcomeSettingsButton" class="gameButton welcome-settings-button">
+    <i class="fa-solid fa-gear"></i>
+    SETTINGS
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADVANCED SETTINGS MENU -->
+<div id="advancedSettingsMenu" class="menu">
+
+    <div class="advanced-settings-card">
+
+        <h1>
+            <i class="fa-solid fa-sliders"></i>
+            ADVANCED SETTINGS
+        </h1>
+
+        <!-- MUSIC VOLUME -->
+        <div class="advanced-setting-row">
+            <label for="musicVolumeSlider">
+                <i class="fa-solid fa-music"></i>
+                MUSIC VOLUME
+            </label>
+
+            <span id="musicVolumeValue">30%</span>
+
+            <input type="range" id="musicVolumeSlider"
+                   min="0" max="100" value="30">
+        </div>
+
+        <!-- GUN VOLUME -->
+        <div class="advanced-setting-row">
+            <label for="gunVolumeSlider">
+                <i class="fa-solid fa-volume-high"></i>
+                GUN VOLUME
+            </label>
+
+            <span id="gunVolumeValue">45%</span>
+
+            <input type="range" id="gunVolumeSlider"
+                   min="0" max="100" value="45">
+        </div>
+
+        <!-- SOUND EFFECTS -->
+        <div class="advanced-setting-row">
+            <label for="effectsVolumeSlider">
+                <i class="fa-solid fa-bell"></i>
+                SOUND EFFECTS
+            </label>
+
+            <span id="effectsVolumeValue">70%</span>
+
+            <input type="range" id="effectsVolumeSlider"
+                   min="0" max="100" value="70">
+        </div>
+
+        <!-- THEME -->
+        <div class="advanced-setting-row">
+            <label for="gameThemeSelect">
+                <i class="fa-solid fa-palette"></i>
+                GAME THEME
+            </label>
+
+            <select id="gameThemeSelect">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="system">System Default</option>
+            </select>
+        </div>
+
+        <!-- GRAPHICS -->
+        <div class="advanced-setting-row">
+            <label for="graphicsQualitySelect">
+                <i class="fa-solid fa-display"></i>
+                GRAPHICS QUALITY
+            </label>
+
+            <select id="graphicsQualitySelect">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+
+        <button id="saveAdvancedSettingsButton">
+            <i class="fa-solid fa-floppy-disk"></i>
+            SAVE SETTINGS
+        </button>
+
+        <button id="resetAdvancedSettingsButton">
+            <i class="fa-solid fa-rotate-left"></i>
+            RESET SETTINGS
+        </button>
+
+        <button id="advancedSettingsBackButton">
+            <i class="fa-solid fa-arrow-left"></i>
+            BACK
+        </button>
+
+    </div>
+</div>
+
+
+<!-- LEVEL SELECTION MENU -->
+<div id="levelSelectMenu" class="menu">
+
+    <h1>
+        <i class="fa-solid fa-layer-group"></i>
+        SELECT LEVEL
+    </h1>
+
+    <div id="levelButtons"></div>
+
+    <button id="backToHomeButton">
+        <i class="fa-solid fa-house"></i>
+        BACK TO HOME
+    </button>
+
+</div>
+
+
+
+    <!-- =====================================
+     PREMIUM LEVEL COMPLETE MENU
+===================================== -->
+
+<div id="levelMenu" class="menu">
+
+    <div class="level-card">
+
+        <!-- TROPHY ICON -->
+        <div class="level-trophy">
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <!-- HEADING -->
+        <h1>LEVEL COMPLETE!</h1>
+
+        <p class="level-subtitle">
+            Excellent Performance, Hunter!
+        </p>
+
+        <div class="level-divider"></div>
+
+        <!-- COMPLETED LEVEL -->
+        <div class="completed-level-box">
+
+            <i class="fa-solid fa-medal"></i>
+
+            <span>COMPLETED LEVEL</span>
+
+            <h2>
+                LEVEL <span id="completedLevel">1</span>
+            </h2>
+
+        </div>
+
+        <!-- LEVEL DETAILS -->
+        <div class="level-stats">
+
+            <div class="level-stat-box">
+                <i class="fa-solid fa-star"></i>
+                <small>LEVEL SCORE</small>
+                <b id="levelScore">0</b>
+            </div>
+
+            <div class="level-stat-box">
+                <i class="fa-solid fa-earth-americas"></i>
+                <small>NEXT ENVIRONMENT</small>
+                <b id="nextEnvironment">---</b>
+            </div>
+
+            <div class="level-stat-box">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <small>FAILED LIMIT</small>
+                <b id="nextFailed">15</b>
+            </div>
+
+        </div>
+
+        <div class="level-divider"></div>
+
+        <!-- NEXT LEVEL BUTTON -->
+        <button id="nextLevelButton" class="level-option next-level-option">
+            <i class="fa-solid fa-forward"></i>
+            <span>PLAY NEXT LEVEL</span>
+        </button>
+
+        <p class="level-footer">
+            <i class="fa-solid fa-gamepad"></i>
+            BIRD HUNT
+        </p>
+
+    </div>
+
+</div>
+
+
+    <!-- PREMIUM GAME OVER MENU -->
+<div id="gameOverMenu" class="menu">
+
+    <div class="gameover-card">
+
+        <div class="gameover-icon">
+            <i class="fa-solid fa-skull"></i>
+        </div>
+
+        <h1>GAME OVER</h1>
+
+        <p class="gameover-subtitle">
+            Better Luck Next Time!
+        </p>
+
+        <div class="gameover-divider"></div>
+
+        <!-- SCORE DETAILS -->
+        <div class="gameover-stats">
+
+            <div class="stat-box">
+                <i class="fa-solid fa-trophy"></i>
+                <span id="finalScore">0</span>
+                <small>FINAL SCORE</small>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-bullseye"></i>
+                <span id="finalHits">0</span>
+                <small>TOTAL HITS</small>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <span id="finalFailed">0</span>
+                <small>FAILED SHOTS</small>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-layer-group"></i>
+                <span id="finalLevel">1</span>
+                <small>LEVEL REACHED</small>
+            </div>
+
+        </div>
+
+        <div class="gameover-divider"></div>
+
+        <!-- RESTART BUTTON -->
+        <button id="restartButton" class="gameover-option restart-option">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>RESTART GAME</span>
+        </button>
+
+        <!-- HOME BUTTON -->
+        <button id="gameOverHomeButton" class="gameover-option gameover-home-option">
+            <i class="fa-solid fa-house"></i>
+            <span>BACK TO HOME</span>
+        </button>
+
+        <p class="gameover-footer">
+            <i class="fa-solid fa-gamepad"></i>
+            BIRD HUNT
+        </p>
+
+    </div>
+
+</div>
+
+<!-- PAUSE MENU -->
+<div id="pauseMenu" class="menu">
+
+    <div class="pause-card">
+
+        <div class="pause-icon">
+            <i class="fa-solid fa-pause"></i>
+        </div>
+
+        <h1>GAME PAUSED</h1>
+        <p class="pause-subtitle">Take a Break, Hunter!</p>
+
+        <div class="pause-divider"></div>
+
+        <button id="resumeButton" class="pause-option resume-option">
+            <i class="fa-solid fa-play"></i>
+            <span>RESUME GAME</span>
+        </button>
+
+        <button id="settingsButton" class="pause-option settings-option">
+            <i class="fa-solid fa-gear"></i>
+            <span>SETTINGS</span>
+        </button>
+
+         
+
+        <button id="quitButton" class="pause-option quit-option">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>QUIT GAME</span>
+        </button>
+
+        <p class="pause-footer">
+            <i class="fa-solid fa-gamepad"></i>
+            BIRD HUNT
+        </p>
+
+    </div>
+</div>
+
+
+<!-- SETTINGS MENU -->
+<div id="settingsMenu" class="menu">
+
+    <div class="pause-card">
+
+        <div class="pause-icon">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <h1>SETTINGS</h1>
+        <p class="pause-subtitle">Customize Your Game</p>
+
+        <div class="pause-divider"></div>
+
+       <!-- MUSIC SETTING -->
+<div class="setting-row">
+    <div class="setting-info">
+        <i class="fa-solid fa-music"></i>
+        <span>BACKGROUND MUSIC</span>
+    </div>
+
+    <button id="musicToggle" class="setting-toggle">
+        ON
+    </button>
+</div>
+
+<!-- SOUND EFFECT SETTING -->
+<div class="setting-row">
+    <div class="setting-info">
+        <i class="fa-solid fa-volume-high"></i>
+        <span>SOUND EFFECTS</span>
+    </div>
+
+    <button id="soundToggle" class="setting-toggle">
+        ON
+    </button>
+</div>
+
+        <button id="settingsBackButton" class="pause-option home-option">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>BACK TO PAUSE MENU</span>
+        </button>
+
+    </div>
+</div>
+
+
+<!-- QUIT CONFIRMATION MENU -->
+<div id="quitMenu" class="menu">
+
+    <div class="pause-card">
+
+        <div class="pause-icon quit-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+
+        <h1>QUIT GAME?</h1>
+
+        <p class="pause-subtitle">
+            Are you sure you want to leave the game?
+        </p>
+
+        <div class="pause-divider"></div>
+
+        <button id="confirmQuitButton" class="pause-option quit-option">
+            <i class="fa-solid fa-check"></i>
+            <span>YES, QUIT</span>
+        </button>
+
+        <button id="cancelQuitButton" class="pause-option resume-option">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>NO, GO BACK</span>
+        </button>
+
+    </div>
+</div>
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const game =
+    document.getElementById("game");
+
+const startMenu =
+    document.getElementById("startMenu");
+
+const levelMenu =
+    document.getElementById("levelMenu");
+
+const gameOverMenu =
+    document.getElementById("gameOverMenu");
+
+const startButton =
+    document.getElementById("startButton");
+
+const nextLevelButton =
+    document.getElementById("nextLevelButton");
+
+const restartButton =
+    document.getElementById("restartButton");
+
+const scoreText =
+    document.getElementById("score");
+
+const levelText =
+    document.getElementById("level");
+
+const failedText =
+    document.getElementById("failed");
+
+const failedLimitText =
+    document.getElementById("failedLimit");
+
+const hitsText =
+    document.getElementById("hits");
+
+const aim =
+    document.getElementById("aim");
+
+const flash =
+    document.getElementById("flash");
+
+const message =
+    document.getElementById("message");
+
+const environmentName =
+    document.getElementById("environmentName");
+
+    const selectLevelButton = document.getElementById("selectLevelButton");
+
+const levelSelectMenu = document.getElementById("levelSelectMenu");
+
+const levelButtons = document.getElementById("levelButtons");
+
+const pauseButton = document.getElementById("pauseButton");
+
+const pauseMenu = document.getElementById("pauseMenu");
+
+const resumeButton = document.getElementById("resumeButton");
+
+const pauseHomeButton = document.getElementById("pauseHomeButton");
+
+const settingsMenu = document.getElementById("settingsMenu");
+const quitMenu = document.getElementById("quitMenu");
+
+const environmentImages = {
+    "🌲 DAY HUNTING": "game.jpg",
+    "🌅 GOLDEN SUNSET": "game2.jpg",
+    "🏔️ MOUNTAIN VALLEY": "game4.jpg",
+    "🌌 EVENING HUNT": "game3.jpg"
+};
+
+const advancedSettingsMenu =
+    document.getElementById("advancedSettingsMenu");
+
+const welcomeSettingsButton =
+    document.getElementById("welcomeSettingsButton");
+
+const advancedSettingsBackButton =
+    document.getElementById("advancedSettingsBackButton");
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+let musicEnabled = true;
+let soundEffectsEnabled = true;
+let isPaused = false;
+let score = 0;
+let level = 1;
+let highestUnlockedLevel =
+    Number(localStorage.getItem("highestUnlockedLevel")) || 1;
+
+let savedLevel =
+    Number(localStorage.getItem("savedLevel")) || 1;
+
+// Saved level ko unlocked levels ke andar rakho
+level = Math.min(savedLevel, highestUnlockedLevel);
+let hits = 0;
+let failedShots = 0;
+
+let gameRunning = false;
+let levelRunning = false;
+
+let birds = [];
+
+let spawnTimer = null;
+
+let audioContext = null;
+
+let currentEnvironment = "";
+
+// Load previously saved high score
+let highScore =
+    Number(localStorage.getItem("highScore")) || 0;
+
+// Home menu high score element
+const homeHighScoreText =
+    document.getElementById("homeHighScore");
+
+const environments = [
+
+{
+ name:"🌲 GREEN FOREST",
+ sky:"linear-gradient(#48a9dc,#b8e7f5 48%,#6ba94d 49%,#285b32)",
+  sun:"#ffe65b",
+ mountain:"#54786e",
+ tree:"#51341f"
+ },
+
+ {
+ name:"🌅 GOLDEN SUNSET",
+ sky:"linear-gradient(#bd4f48,#f29b58 48%,#b96d45 49%,#503a2d)",
+ sun:"#ffd05a",
+ mountain:"#5e5157",
+ tree:"#493326"
+ },
+
+
+ {
+ name:"🌊 BLUE LAKE",
+ sky:"linear-gradient(#087fa8,#8edbea 48%,#52a2a1 49%,#245b68)",
+ sun:"#fff17a",
+ mountain:"#3e6670",
+
+ tree:"#453326"
+ },
+
+{
+ name:"🌌 EVENING HUNT",
+ sky:"linear-gradient(#171b4c,#464a8d 48%,#3f573e 49%,#172e20)",
+ sun:"#e4d77c",
+ mountain:"#30364b",
+
+ tree:"#30241e"
+ }
+
+];
+
+
+/* =====================================================
+   IMPORTANT MENU FUNCTION
+===================================================== */
+function hideAllMenus() {
+    [
+        startMenu,
+        levelSelectMenu,
+        levelMenu,
+        gameOverMenu,
+        pauseMenu,
+        settingsMenu,
+        quitMenu,
+        advancedSettingsMenu
+    ].forEach(menu => {
+        if (menu) {
+            menu.classList.remove("active");
+        }
+    });
+}
+
+/* Show exactly ONE menu */
+function showMenu(menu) {
+
+    hideAllMenus();
+
+    if (menu) {
+        menu.classList.add("active");
+    }
+
+}
+
+
+/* =====================================================
+   AUDIO
+===================================================== */
+const gameOverMusic = new Audio("chicken-on-tree-screaming.mp3");
+
+gameOverMusic.loop = true;
+gameOverMusic.volume = 0.3;
+gameOverMusic.preload = "auto";
+
+// Welcome Sound
+const welcomeSound = new Audio("sandritschka123-female-voice-welcome-498462.mp3");
+
+welcomeSound.volume = 0.7;
+welcomeSound.preload = "auto";
+
+
+// Background Music
+const bgm = new Audio("super-mario-bros-4293-31967.mp3");
+
+bgm.loop = true;
+bgm.volume = 0.3;
+bgm.preload = "auto";
+
+/*
+   Bird hit sound:
+   The uploaded duck.mp3 file is used whenever
+   a duck or crow is successfully hit.
+*/
+const birdHitSound = new Audio("duck.mp3");
+birdHitSound.preload = "auto";
+
+function initAudio(){
+
+    if (!soundEffectsEnabled) return;
+
+    if(audioContext && audioContext.state === "suspended"){
+        audioContext.resume();
+    }
+
+}
+
+function playBirdHitSound(){
+
+    if (!soundEffectsEnabled) return;
+
+    birdHitSound.currentTime = 0;
+
+    birdHitSound.play().catch(() => {
+        // Browser may block audio until the first user interaction.
+    });
+
+}
+
+function playSound(type){
+
+    if (!soundEffectsEnabled) return;
+
+
+    /*
+       Gun and bomb sounds are generated with Web Audio.
+       The old generated duck/crow hit sounds have been removed.
+    */
+
+    if(type === "birdHit"){
+        playBirdHitSound();
+        return;
+    }
+
+    if(!audioContext){
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if(audioContext.state === "suspended"){
+        audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    if(type === "gun"){
+
+        osc.type = "sawtooth";
+
+        osc.frequency.setValueAtTime(
+            150,
+            now
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            35,
+            now + .15
+        );
+
+       gain.gain.setValueAtTime(
+    .45 * (gunVolume / 100),
+    now
+);
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            now + .15
+        );
+
+    }
+
+    if(type === "bomb"){
+
+        osc.type = "square";
+
+        osc.frequency.setValueAtTime(
+            160,
+            now
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+            35,
+            now + .4
+        );
+
+       gain.gain.setValueAtTime(
+    .35 * (effectsVolume / 100),
+    now
+);
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            now + .4
+        );
+
+    }
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start(now);
+
+    osc.stop(
+        now + (
+            type === "bomb" ? .4 : .3
+        )
+    );
+
+}
+
+// =====================================
+// ADVANCED SETTINGS
+// =====================================
+
+let musicVolume = 30;
+let gunVolume = 45;
+let effectsVolume = 70;
+
+let gameTheme = "dark";
+let graphicsQuality = "medium";
+
+const musicVolumeSlider =
+    document.getElementById("musicVolumeSlider");
+
+const gunVolumeSlider =
+    document.getElementById("gunVolumeSlider");
+
+const effectsVolumeSlider =
+    document.getElementById("effectsVolumeSlider");
+
+const musicVolumeValue =
+    document.getElementById("musicVolumeValue");
+
+const gunVolumeValue =
+    document.getElementById("gunVolumeValue");
+
+const effectsVolumeValue =
+    document.getElementById("effectsVolumeValue");
+
+const gameThemeSelect =
+    document.getElementById("gameThemeSelect");
+
+const graphicsQualitySelect =
+    document.getElementById("graphicsQualitySelect");
+
+const saveAdvancedSettingsButton =
+    document.getElementById("saveAdvancedSettingsButton");
+
+const resetAdvancedSettingsButton =
+    document.getElementById("resetAdvancedSettingsButton");
+
+
+// Apply settings
+function applyAdvancedSettings() {
+
+    gameOverMusic.volume = musicVolume / 100;
+
+    bgm.volume = musicVolume / 100;
+
+    birdHitSound.volume = effectsVolume / 100;
+
+    musicVolumeSlider.value = musicVolume;
+    gunVolumeSlider.value = gunVolume;
+    effectsVolumeSlider.value = effectsVolume;
+
+    musicVolumeValue.textContent = musicVolume + "%";
+    gunVolumeValue.textContent = gunVolume + "%";
+    effectsVolumeValue.textContent = effectsVolume + "%";
+
+    gameThemeSelect.value = gameTheme;
+    graphicsQualitySelect.value = graphicsQuality;
+
+    if (gameTheme === "system") {
+
+    const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    document.documentElement.dataset.theme =
+        prefersDark ? "dark" : "light";
+
+} else {
+
+    document.documentElement.dataset.theme = gameTheme;
+
+}
+    document.body.dataset.graphics = graphicsQuality;
+}
+
+
+// Music slider
+
+musicVolumeSlider.addEventListener("input", () => {
+
+    musicVolume = Number(musicVolumeSlider.value);
+
+    bgm.volume = musicVolume / 100;
+    gameOverMusic.volume = musicVolume / 100;
+
+    musicVolumeValue.textContent = musicVolume + "%";
+
+});
+
+
+// Gun slider
+gunVolumeSlider.addEventListener("input", () => {
+
+    gunVolume = Number(gunVolumeSlider.value);
+
+    gunVolumeValue.textContent = gunVolume + "%";
+
+});
+
+
+// Sound effects slider
+effectsVolumeSlider.addEventListener("input", () => {
+
+    effectsVolume = Number(effectsVolumeSlider.value);
+
+    birdHitSound.volume = effectsVolume / 100;
+
+    effectsVolumeValue.textContent = effectsVolume + "%";
+
+});
+
+gameThemeSelect.addEventListener("change", () => {
+
+    gameTheme = gameThemeSelect.value;
+
+    if (gameTheme === "system") {
+
+        const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        ).matches;
+
+        document.documentElement.dataset.theme =
+            prefersDark ? "dark" : "light";
+
+    } else {
+
+        document.documentElement.dataset.theme = gameTheme;
+
+    }
+
+});
+
+
+// Graphics selection
+graphicsQualitySelect.addEventListener("change", () => {
+
+    graphicsQuality = graphicsQualitySelect.value;
+
+    document.body.dataset.graphics = graphicsQuality;
+
+});
+
+
+// Save settings
+saveAdvancedSettingsButton.addEventListener("click", () => {
+
+    const settings = {
+        musicVolume,
+        gunVolume,
+        effectsVolume,
+        gameTheme,
+        graphicsQuality
+    };
+
+    localStorage.setItem(
+        "birdHuntSettings",
+        JSON.stringify(settings)
+    );
+
+    alert("Settings Saved Successfully!");
+
+});
+
+
+// Reset settings
+resetAdvancedSettingsButton.addEventListener("click", () => {
+
+    musicVolume = 30;
+    gunVolume = 45;
+    effectsVolume = 70;
+
+    gameTheme = "dark";
+    graphicsQuality = "medium";
+
+    applyAdvancedSettings();
+
+    localStorage.removeItem("birdHuntSettings");
+
+});
+
+
+// Load saved settings
+function loadAdvancedSettings() {
+
+    const savedSettings =
+        localStorage.getItem("birdHuntSettings");
+
+    if (savedSettings) {
+
+        try {
+
+            const settings = JSON.parse(savedSettings);
+
+            musicVolume = Number(settings.musicVolume ?? 30);
+            gunVolume = Number(settings.gunVolume ?? 45);
+            effectsVolume = Number(settings.effectsVolume ?? 70);
+
+            gameTheme = settings.gameTheme ?? "dark";
+            graphicsQuality = settings.graphicsQuality ?? "medium";
+
+        } catch (error) {
+
+            console.warn("Could not load saved settings.");
+
+        }
+
+    }
+
+    applyAdvancedSettings();
+
+}
+
+loadAdvancedSettings();
+
+
+/* ================= AIM CONTROL ================= */
+
+game.addEventListener("mousemove", function(e) {
+
+    if (gameRunning && levelRunning && !isPaused) {
+
+        // Pause button par mouse aane par
+        if (e.target.closest("#pauseButton")) {
+
+            game.style.cursor = "default";
+            aim.style.display = "none";
+
+            return;
+        }
+
+        // Normal game area mein crosshair
+        game.style.cursor = "none";
+
+        aim.style.left = e.clientX + "px";
+        aim.style.top = e.clientY + "px";
+        aim.style.display = "block";
+
+    } else {
+
+        game.style.cursor = "default";
+        aim.style.display = "none";
+
+    }
+
+});
+
+
+/* =====================================================
+   FAILED LIMIT
+===================================================== */
+
+function getFailedLimit(){
+
+    return Math.min(
+        10 + (level - 1) * 5,
+        30
+    );
+
+}
+
+
+/* =====================================================
+   HUD
+===================================================== */
+
+function updateHUD(){
+
+    scoreText.textContent =
+        score;
+
+    levelText.textContent =
+        level;
+
+    hitsText.textContent =
+        hits;
+
+    failedText.textContent =
+        failedShots;
+
+    failedLimitText.textContent =
+        getFailedLimit();
+
+}
+
+function updateHighScore() {
+
+    // Check if current score is higher
+    if (score > highScore) {
+
+        highScore = score;
+
+        // Save new high score
+        localStorage.setItem(
+            "highScore",
+            highScore
+        );
+
+    }
+
+    // Display high score in home menu
+    homeHighScoreText.textContent = highScore;
+
+}
+/*==================
+ENVIRONMENT
+==================*/
+
+function changeEnvironment() {
+
+    let env;
+
+    do {
+        env = environments[
+            Math.floor(Math.random() * environments.length)
+        ];
+
+    } while (
+        env.name === currentEnvironment &&
+        environments.length > 1
+    );
+
+    currentEnvironment = env.name;
+
+    // Change background image
+    const backgroundImage =
+        environmentImages[env.name];
+
+    if (backgroundImage) {
+        document.getElementById("gameBackground")
+            .style.backgroundImage =
+            `url("${backgroundImage}")`;
+    }
+
+    // Show environment name
+    environmentName.textContent = env.name;
+    environmentName.style.opacity = "1";
+
+    setTimeout(() => {
+        environmentName.style.opacity = "0";
+    }, 2000);
+}
+
+
+/* =====================================================
+   CREATE DUCK
+===================================================== */
+
+function createDuck(){
+
+    const target =
+        document.createElement("div");
+
+    target.className =
+        "target";
+
+    target.innerHTML = `
+
+        <div class="duck">
+
+            <div class="duckTail"></div>
+
+            <div class="duckBody"></div>
+
+            <div class="duckWing"></div>
+
+            <div class="duckHead">
+
+                <div class="duckEye"></div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    game.appendChild(target);
+
+    addBird(
+        target,
+        "duck"
+    );
+
+}
+
+
+/* =====================================================
+   CREATE CROW
+===================================================== */
+
+function createCrow(){
+
+    const target =
+        document.createElement("div");
+
+    target.className =
+        "target";
+
+    target.innerHTML = `
+
+        <div class="crow">
+
+            <div class="crowBody"></div>
+
+            <div class="crowWing"></div>
+
+            <div class="crowHead">
+
+                <div class="crowEye"></div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    game.appendChild(target);
+
+    addBird(
+        target,
+        "crow"
+    );
+
+}
+
+
+/* =====================================================
+   CREATE BOMB
+===================================================== */
+
+function createBomb(){
+
+    const target =
+        document.createElement("div");
+
+    target.className =
+        "target";
+
+    target.innerHTML = `
+
+        <div class="bomb">
+
+            <div class="bombBody"></div>
+
+            <div class="bombWarning">!</div>
+
+            <div class="fuse"></div>
+
+            <div class="flame">🔥</div>
+
+        </div>
+
+    `;
+
+    game.appendChild(target);
+
+    addBird(
+        target,
+        "bomb"
+    );
+
+}
+
+
+/* =====================================================
+   ADD BIRD
+===================================================== */
+
+function addBird(
+    element,
+    type
+){
+
+    const bird = {
+
+        element:element,
+
+        type:type,
+
+        x:-120,
+
+        y:
+            90 +
+            Math.random() *
+            (window.innerHeight * .42),
+
+        speed:
+            2 +
+            Math.random() * 3 +
+            level * .4,
+
+        wave:
+            Math.random() * 10
+
+    };
+
+
+    element.style.left =
+        bird.x + "px";
+
+    element.style.top =
+        bird.y + "px";
+
+
+    birds.push(bird);
+
+}
+
+
+/* =====================================================
+   SPAWN
+==================================================== */
+function spawnBird(){
+    if(
+    !gameRunning ||
+    !levelRunning ||
+    isPaused
+){
+    return;
+}
+    const r =
+        Math.random();
+    const bombChance =
+        Math.min(
+            .06 + level * .015,
+            .20
+        );
+    if(r < bombChance){
+        createBomb();
+    }
+    else if(r < .32){
+        createCrow();
+    }
+    else{
+        createDuck();
+    }
+}
+
+/* =====================================================
+   SPAWNER
+===================================================== */
+function startSpawner(){
+    clearInterval(
+        spawnTimer
+    );
+    const delay =
+        Math.max(
+            400,
+            1200 - (level - 1) * 100
+        );
+    spawnTimer =
+        setInterval(
+            function(){
+                if(
+                    gameRunning &&
+                    levelRunning &&
+                    birds.length <
+                    Math.min(
+                        4 + level,
+                        10
+                    )
+                ){
+
+                    spawnBird();
+                }
+            },
+            delay
+        );
+}
+
+/* =====================================================
+   MOVE BIRDS
+===================================================== */
+function updateBirds(){
+    for(
+        let i = birds.length - 1;
+        i >= 0;
+        i--
+    ){
+        const bird =
+            birds[i];
+        bird.x +=
+            bird.speed;
+        bird.wave +=
+            .08;
+        bird.y +=
+            Math.sin(
+                bird.wave
+            ) * .7;
+        bird.element.style.left =
+            bird.x + "px";
+        bird.element.style.top =
+            bird.y + "px";
+        bird.element.style.transform =  `
+            rotate(
+                ${Math.sin(
+                    bird.wave
+                ) * 8}deg
+            )
+            `;
+        if(
+            bird.x >
+            window.innerWidth + 150
+        ){
+            bird.element.remove();
+            birds.splice(
+                i,
+                1
+            );
+        }
+    }
+}
+
+/* =====================================================
+   CLEAR BIRDS
+===================================================== */
+function clearBirds(){
+    birds.forEach(
+        bird => {
+            bird.element.remove();
+        }
+    );
+    birds = [];
+}
+
+/* =====================================================
+   PAUSE / RESUME SYSTEM
+===================================================== */
+function pauseGame(){
+    if(!gameRunning || !levelRunning || isPaused){
+        return;
+    }
+    isPaused = true;
+    bgm.pause();
+    clearInterval(spawnTimer);
+    game.classList.add("paused");
+    pauseButton.style.display = "none";
+    aim.style.display = "none";
+    showMenu(pauseMenu);
+    // Check pause menu
+    console.log("Pause clicked!");
+    console.log("Pause menu:", pauseMenu);
+    console.log("Class:", pauseMenu.className);
+    console.log("Display:", getComputedStyle(pauseMenu).display);
+    console.log("Visibility:", getComputedStyle(pauseMenu).visibility);
+    console.log("Z-index:", getComputedStyle(pauseMenu).zIndex);
+}
+
+function resumeGame(){
+    if(!isPaused){
+        return;
+    }
+    isPaused = false;
+    bgm.play().catch(() => {});
+    game.classList.remove("paused");
+    hideAllMenus();
+    pauseButton.style.display = "block";
+    startSpawner();
+}
+
+/* Pause Button */
+pauseButton.addEventListener("click", function(e){
+    e.stopPropagation();
+    pauseGame();
+});
+
+/* Resume Button */
+resumeButton.addEventListener("click", function(e){
+    e.stopPropagation();
+    resumeGame();
+});
+
+// OPEN SETTINGS
+document.getElementById("settingsButton").addEventListener("click", () => {
+    showMenu(settingsMenu);
+});
+// BACK TO PAUSE MENU FROM SETTINGS
+document.getElementById("settingsBackButton").addEventListener("click", () => {
+    showMenu(pauseMenu);
+});
+// OPEN ADVANCED SETTINGS FROM WELCOME SCREEN
+welcomeSettingsButton.addEventListener("click", () => {
+    showMenu(advancedSettingsMenu);
+});
+
+// BACK TO WELCOME SCREEN FROM ADVANCED SETTINGS
+advancedSettingsBackButton.addEventListener("click", () => {
+    showMenu(startMenu);
+});
+// MUSIC ON / OFF
+musicToggle.addEventListener("click", () => {
+    musicEnabled = !musicEnabled;
+    bgm.muted = !musicEnabled;
+    gameOverMusic.muted = !musicEnabled;
+    musicToggle.textContent =
+        musicEnabled ? "ON" : "OFF";
+    musicToggle.classList.toggle(
+        "off",
+        !musicEnabled
+    );
+});
+
+// SOUND EFFECTS ON / OFF
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.addEventListener("click", () => {
+    soundEffectsEnabled = !soundEffectsEnabled;
+    soundToggle.textContent = soundEffectsEnabled ? "ON" : "OFF";
+    soundToggle.classList.toggle("off", !soundEffectsEnabled);
+});
+// OPEN QUIT CONFIRMATION
+document.getElementById("quitButton").addEventListener("click", () => {
+    showMenu(quitMenu);
+});
+// CANCEL QUIT
+document.getElementById("cancelQuitButton").addEventListener("click", () => {
+    showMenu(pauseMenu);
+});
+// CONFIRM QUIT
+document.getElementById("confirmQuitButton").addEventListener("click", () => {
+    isPaused = false;
+    gameRunning = false;
+    levelRunning = false;
+    clearInterval(spawnTimer);
+    clearBirds();
+    bgm.pause();
+    game.classList.remove("paused");
+    pauseButton.style.display = "none";
+    aim.style.display = "none";
+    showMenu(startMenu);
+});
+
+/* =====================================================
+   START GAME
+===================================================== */
+    function startGame(selectedLevel = level) {
+    level = selectedLevel;
+    localStorage.setItem("savedLevel", String(level));
+    // Iske baad tumhara existing startGame code rahega
+    initAudio();
+    gameOverMusic.pause();
+gameOverMusic.currentTime = 0;
+   
+bgm.currentTime = 0;
+bgm.play().catch(error => {
+    console.log("BGM Error:", error);
+});
+    clearInterval(
+        spawnTimer
+    );
+    clearBirds();
+    score = 0;
+    hits = 0;
+    failedShots = 0;
+    gameRunning = true;
+    levelRunning = true;
+    isPaused = false;
+game.classList.remove("paused");
+pauseButton.style.display = "block";
+    aim.style.display = "block";
+
+    updateHUD();
+    changeEnvironment();
+    hideAllMenus();
+
+    for(
+        let i = 0;
+        i < 4;
+        i++
+    ){
+        setTimeout(
+            spawnBird,
+            i * 300
+        );
+    }
+    startSpawner();
+}
+
+/* =====================================================
+   NEXT LEVEL
+===================================================== */
+function nextLevel(){
+    initAudio();
+    clearInterval(
+        spawnTimer
+    );
+    clearBirds();
+    level++;
+    failedShots = 0;
+    gameRunning = true;
+    levelRunning = true;
+    isPaused = false;
+    // Resume Background Music
+bgm.play().catch(error => {
+    console.log("BGM Error:", error);
+});
+gameOverMusic.pause();
+gameOverMusic.currentTime = 0;
+game.classList.remove("paused");
+pauseButton.style.display = "block";
+
+    updateHUD();
+    changeEnvironment();
+    hideAllMenus();
+
+    for(
+        let i = 0;
+        i < 5;
+        i++
+    ){
+        setTimeout(
+            spawnBird,
+            i * 300
+        );
+    }
+    startSpawner();
+}
+
+/* =====================================================
+   LEVEL COMPLETE
+===================================================== */
+function completeLevel(){
+    if(
+        !gameRunning ||
+        !levelRunning
+    ){
+        return;
+    }
+    levelRunning = false;
+    isPaused = false;
+    bgm.pause();
+bgm.currentTime = 0;
+game.classList.remove("paused");
+pauseButton.style.display = "none";
+    clearInterval(
+        spawnTimer
+    );
+    clearBirds();
+    document.getElementById(
+        "completedLevel"
+    ).textContent =
+        level;
+    document.getElementById(
+        "levelScore"
+    ).textContent =
+        score;
+    const next =
+        level + 1;
+    document.getElementById(
+        "nextFailed"
+    ).textContent =
+        Math.min(
+            10 + (next - 1) * 5,
+            30
+        );
+    document.getElementById(
+        "nextEnvironment"
+    ).textContent =
+        environments[
+            level % environments.length
+        ].name;
+    document.getElementById(
+        "nextLevelButton"
+    ).textContent =
+        "▶ PLAY LEVEL " + next;
+    showMenu(
+        levelMenu
+    );
+    // Next level unlock karo
+highestUnlockedLevel = Math.max(
+    highestUnlockedLevel,
+    level + 1
+);
+// Progress save karo
+localStorage.setItem(
+    "highestUnlockedLevel",
+    String(highestUnlockedLevel)
+);
+// Next game ke liye level save karo
+localStorage.setItem(
+    "savedLevel",
+    String(level + 1)
+);
+aim.style.display = "none";
+}
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+function gameOver(){
+    gameRunning = false;
+    levelRunning = false;
+    isPaused = false;
+    // Stop normal background music
+    bgm.pause();
+    bgm.currentTime = 0;
+    // Play Game Over music
+    if (musicEnabled) {
+        gameOverMusic.currentTime = 0;
+        gameOverMusic.play().catch(error => {
+            console.log("Game Over music error:", error);
+        });
+    }
+    game.classList.remove("paused");
+    pauseButton.style.display = "none";
+    aim.style.display = "none";
+    clearInterval(spawnTimer);
+    clearBirds();
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalHits").textContent = hits;
+    document.getElementById("finalFailed").textContent = failedShots;
+    document.getElementById("finalLevel").textContent = level;
+    showMenu(gameOverMenu);
+}
+
+/* =====================================================
+   RESTART
+===================================================== */
+function restartGame(){
+    /*
+       STOP OLD GAME
+    */
+    gameRunning = false;
+    levelRunning = false;
+    gameOverMusic.pause();
+gameOverMusic.currentTime = 0;
+    clearInterval(
+        spawnTimer
+    );
+    clearBirds();
+    /*
+       RESET GAME DATA
+    */
+    score = 0;
+    hits = 0;
+    failedShots = 0;
+
+    updateHUD();
+
+    startGame();
+}
+
+/* =====================================================
+   SHOOT
+===================================================== */
+function shoot(event){
+    if(
+        !gameRunning ||
+        !levelRunning
+    ){
+        return;
+    }
+    if(
+        event.target.closest(".menu")
+    ){
+        return;
+    }
+    if(event.target.closest("button")){
+    return;
+}
+if(isPaused){
+    return;
+}
+
+    initAudio();
+playBirdHitSound();
+
+    flash.style.opacity =
+        ".7";
+    setTimeout(
+        () => {
+            flash.style.opacity =
+                "0";
+        },
+        50
+    );
+    const x =
+        event.clientX;
+    const y =
+        event.clientY;
+    let hit = null;
+    let hitIndex = -1;
+    for(
+        let i = birds.length - 1;
+        i >= 0;
+        i--
+    ){
+        const bird =
+            birds[i];
+        const rect =
+            bird.element
+            .getBoundingClientRect();
+        if(
+            x >= rect.left - 10 &&
+            x <= rect.right + 10 &&
+            y >= rect.top - 10 &&
+            y <= rect.bottom + 10
+        ){
+            hit = bird;
+            hitIndex = i;
+            break;
+        }
+    }
+
+    /* ================= HIT ================= */
+    if(hit){
+        if(
+            hit.type === "duck"
+        ){
+            score += 5;
+            hits++;
+            showMessage(
+                "🦆 +10"
+            );
+        }
+        else if(
+            hit.type === "crow"
+        ){
+            score += 10;
+            hits++;
+            playSound("birdHit");
+            showMessage(
+                "🐦 +20"
+            );
+        }
+       else if(
+    hit.type === "bomb"
+){
+    playSound("bomb");
+    showMessage(
+        "💣 BOMB BIRD! GAME OVER!"
+    );
+    gameRunning = false;
+    levelRunning = false;
+    clearInterval(
+        spawnTimer
+    );
+    hit.element.classList.add(
+        "bomb-hit"
+    );
+    setTimeout(
+        function(){
+            hit.element.remove();
+            birds.splice(
+                hitIndex,
+                1
+            );
+            gameOver();
+        },
+        650
+    );
+    return;
+
+}
+       hit.element.remove();
+birds.splice(
+    hitIndex,
+    1
+);
+// Save and update high score
+updateHighScore();
+updateHUD();
+
+        if(
+            score >= level * 150
+        ){
+            completeLevel();
+        }
+        return;
+    }
+
+    /* ================= MISS ================= */
+    failedShots++;
+
+    updateHUD();
+    showMessage(
+        "MISS ❌"
+    );
+    if(
+        failedShots >=
+        getFailedLimit()
+    ){
+        gameOver();
+    }
+}
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+function showMessage(text){
+    message.textContent =
+        text;
+    message.style.display =
+        "block";
+    setTimeout(
+        () => {
+            message.style.display =
+                "none";
+        },
+        500
+    );
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+startButton.addEventListener("click", function(e) {
+    e.stopPropagation();
+    startGame();
+});
+
+nextLevelButton.addEventListener(
+    "click",
+    function(e){
+        e.stopPropagation();
+        nextLevel();
+    }
+);
+
+restartButton.addEventListener(
+    "click",
+    function(e){
+        e.stopPropagation();
+        restartGame();
+    }
+);
+const gameOverHomeButton =
+    document.getElementById("gameOverHomeButton");
+gameOverHomeButton.addEventListener("click", () => {
+    gameRunning = false;
+    levelRunning = false;
+    isPaused = false;
+    clearInterval(spawnTimer);
+    clearBirds();
+    bgm.pause();
+    bgm.currentTime = 0;
+    gameOverMusic.pause();
+    gameOverMusic.currentTime = 0;
+    game.classList.remove("paused");
+    pauseButton.style.display = "none";
+    aim.style.display = "none";
+    showMenu(startMenu);
+});
+
+/* =====================================================
+   SHOOT EVENT
+===================================================== */
+game.addEventListener(
+    "pointerdown",
+    shoot
+);
+function gameLoop(){
+    if(
+    gameRunning &&
+    levelRunning &&
+    !isPaused
+){
+    updateBirds();
+}
+    requestAnimationFrame(
+        gameLoop
+    );
+}
+
+// Select Level Button
+selectLevelButton.addEventListener("click", function () {
+    // Clear previous level buttons
+    levelButtons.innerHTML = "";
+    // Create unlocked level buttons
+    for (let i = 1; i <= highestUnlockedLevel; i++) {
+        const button = document.createElement("button");
+        button.innerHTML = `
+            <i class="fa-solid fa-lock-open"></i>
+            LEVEL ${i}
+        `;
+        button.addEventListener("click", function () {
+            startGame(i);
+        });
+        levelButtons.appendChild(button);
+    }
+    // Open Level Selection Menu
+    showMenu(levelSelectMenu);
+});
+
+// BACK TO HOME BUTTON
+const backToHomeButton =
+    document.getElementById("backToHomeButton");
+backToHomeButton.addEventListener("click", function () {
+    gameRunning = false;
+    levelRunning = false;
+    clearInterval(spawnTimer);
+    clearBirds();
+    showMenu(startMenu);
+});
+
+// WELCOME SCREEN SOUND
+let welcomeSoundStarted = false;
+function playWelcomeSound() {
+    if (welcomeSoundStarted) return;
+    welcomeSoundStarted = true;
+    welcomeSound.currentTime = 0;
+    welcomeSound.play().then(() => {
+        console.log("Welcome Sound Playing!");
+    }).catch(error => {
+        console.error("Welcome Sound Error:", error);
+        welcomeSoundStarted = false;
+    });
+    document.removeEventListener("click", playWelcomeSound);
+    document.removeEventListener("keydown", playWelcomeSound);
+    document.removeEventListener("touchstart", playWelcomeSound);
+}
+// Try autoplay when page loads
+window.addEventListener("load", function () {
+    welcomeSound.play().then(() => {
+        welcomeSoundStarted = true;
+        console.log("Welcome Sound Playing!");
+    }).catch(error => {
+        console.log("Autoplay blocked. Waiting for interaction.");
+
+        document.addEventListener("click", playWelcomeSound);
+        document.addEventListener("keydown", playWelcomeSound);
+        document.addEventListener("touchstart", playWelcomeSound);
+    });
+});
+
+// ==========================================
+// LOADING AND ENTER GAME SYSTEM
+// ==========================================
+const loadingScreen = document.getElementById("loadingScreen");
+const entryScreen = document.getElementById("entryScreen");
+const enterGameButton = document.getElementById("enterGameButton");
+// Wait until page and resources are loaded
+window.addEventListener("load", function () {
+    loadingScreen.classList.add("hide");
+    setTimeout(function () {
+        loadingScreen.style.display = "none";
+        entryScreen.classList.add("show");
+    }, 600);
+
+});
+enterGameButton.addEventListener("click", function () {
+    entryScreen.classList.remove("show");
+    // Show game area
+    game.style.visibility = "visible";
+    // Open Welcome Menu
+    showMenu(startMenu);
+    // Play Welcome Sound
+    welcomeSound.currentTime = 0;
+    welcomeSound.play().catch(error => {
+        console.log("Welcome Sound Error:", error);
+    });
+});
+    
+updateHUD();
+updateHighScore();
+/* =========================================
+   GAME X ANIME - SHARED ACTIVITY TRACKER
+========================================= */
+window.gxaRecordActivitySecond = function(type, id) {
+    const STORAGE_KEY = "gxaActivityData";
+
+    let data = {};
+    try {
+        data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+        data = {};
+    }
+    data.gamesPlayed = data.gamesPlayed || [];
+    data.animeWatched = data.animeWatched || [];
+    data.dailySeconds = data.dailySeconds || {};
+    data.gameSeconds = data.gameSeconds || {};
+    data.animeSeconds = data.animeSeconds || {};
+    data.streak = Number(data.streak) || 0;
+    data.lastStreakDate = data.lastStreakDate || "";
+    // Local date: YYYY-MM-DD
+    const now = new Date();
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+    // Add one second to daily activity
+    data.dailySeconds[today] =
+        (data.dailySeconds[today] || 0) + 1;
+    // Add one second to selected game/anime
+    const timeKey = type === "game"
+        ? "gameSeconds"
+        : "animeSeconds";
+    data[timeKey][id] =
+        (data[timeKey][id] || 0) + 1;
+    // Count a game/anime only after 10 active minutes
+    if (data[timeKey][id] >= 600) {
+        const completedList = type === "game"
+            ? data.gamesPlayed
+            : data.animeWatched;
+
+        if (!completedList.includes(id)) {
+            completedList.push(id);
+        }
+    }
+    // Update daily streak after 10 total active minutes
+    if (
+        data.dailySeconds[today] >= 600 &&
+        data.lastStreakDate !== today
+    ) {
+        const yesterdayDate = new Date();
+        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+        const yesterday = [
+            yesterdayDate.getFullYear(),
+            String(yesterdayDate.getMonth() + 1).padStart(2, "0"),
+            String(yesterdayDate.getDate()).padStart(2, "0")
+        ].join("-");
+        data.streak = data.lastStreakDate === yesterday
+            ? data.streak + 1
+            : 1;
+        data.lastStreakDate = today;
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+};
+/* =========================================
+   BIRD HUNT ACTIVE PLAY TIME
+========================================= */
+setInterval(function() {
+    if (
+        gameRunning &&
+        levelRunning &&
+        !isPaused &&
+        document.visibilityState === "visible"
+    ) {
+        window.gxaRecordActivitySecond("game", "bird-hunt");
+    }
+}, 1000);
+
+hideAllMenus();
+gameLoop();
+
+</script>
+
+</body>
+</html>

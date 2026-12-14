@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Player | Game👾 X Anime</title>
+                                                     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;500;600;700&family=Exo+2:wght@400;500;
+600;700;800&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Oxanium:wght@400;500;600;700;800&family=Rajdhani:wght@400;
+500;600;700&family=Teko:wght@400;500;600;700&display=swap"
+ rel="stylesheet">
+    <link rel="icon" type="image/png" href="images.png">
+                                                       <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Existing common CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Player CSS -->
+   <style>
+    
+/* =================================
+   GAME X ANIME - OFFLINE PLAYER
+================================= */
+
+:root {
+    --player-cyan: #00eaff;
+    --player-purple: #a855f7;
+    --player-pink: #ff35c8;
+    --player-dark: #070711;
+    --player-card: #111121;
+    --player-white: #f5f5ff;
+    --player-muted: #a1a1b5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.brand {
+
+    text-decoration: none;
+    font-size: 22px;
+    color: white;
+    font-family: 'Michroma',monospace;
+    text-shadow: 0 0 22px gold;
+    letter-spacing: 0;
+    font-weight: 900;
+}
+
+.brand-icon {
+    text-shadow: 0 0 12px rgba(225, 0, 255, 0.904);
+    font-size: 30px;
+}
+
+.brand b {
+     font-size: 23px;
+     text-shadow: 0 0 70px rgb(0, 255, 213);
+     color: #00ffea;
+}
+
+.anime-player-body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 10%, #172044 0, transparent 35%),
+        radial-gradient(circle at 90% 50%, #25113d 0, transparent 35%),
+        var(--player-dark);
+    color: var(--player-white);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+
+.player-header {
+    min-height: 75px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(7, 7, 17, 0.9);
+    border-bottom: 1px solid rgba(0, 234, 255, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 234, 255, 0.08);
+}
+
+.player-logo {
+    color: var(--player-white);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.player-logo span {
+    color: var(--player-cyan);
+}
+
+.back-anime-link {
+    color: var(--player-cyan);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    font-family: 'Oxanium',sans-serif;
+}
+
+.back-anime-link:hover {
+    color: var(--player-pink);
+}
+
+/* MAIN PAGE */
+
+.player-page {
+    width: min(1100px, 92%);
+    margin: 45px auto;
+}
+
+.player-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro-label {
+    color: var(--player-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.player-intro h1 {
+    margin: 10px 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 5vw, 45px);
+    letter-spacing: 2px;
+}
+
+.player-intro h1 span,
+.episode-heading h2 span {
+    color: var(--player-cyan);
+    text-shadow: 0 0 15px rgba(0, 234, 255, 0.45);
+}
+
+.player-intro p {
+    color: var(--player-muted);
+    font-size: 13px;
+}
+
+/* PLAYER CARD */
+
+.player-card {
+    overflow: hidden;
+    background: var(--player-card);
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    border-radius: 15px;
+    box-shadow:
+        0 0 25px rgba(0, 234, 255, 0.08),
+        0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.player-topbar {
+    min-height: 45px;
+    padding: 10px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.player-status,
+.player-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.player-status {
+    color: var(--player-cyan);
+}
+
+.player-brand {
+    color: var(--player-muted);
+}
+
+.status-dot {
+    
+     display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00ffd5;
+    border-radius: 50%;
+    
+    margin-right: 8px;
+    box-shadow: 0 0 10px #00ff8c;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .25; }
+}
+
+/* VIDEO SCREEN */
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    isolation: isolate;
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #000;
+}
+
+/* CENTER PLAY BUTTON */
+
+.center-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    width: 75px;
+    height: 75px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--player-cyan);
+    border-radius: 50%;
+    color: var(--player-cyan);
+    background: rgba(7, 7, 17, 0.8);
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.35);
+    transition: 0.25s;
+}
+
+.center-play-btn:hover {
+    color: #000;
+    background: var(--player-cyan);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.center-play-btn.hidden {
+    display: none;
+}
+
+/* LOADING */
+
+.video-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--player-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.video-loading.show {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 234, 255, 0.2);
+    border-top-color: var(--player-cyan);
+    border-radius: 50%;
+    animation: playerSpin 0.8s linear infinite;
+}
+
+@keyframes playerSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* VIDEO ERROR */
+
+.video-error {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: rgba(5, 5, 12, 0.96);
+}
+
+.video-error[hidden] {
+    display: none;
+}
+
+.video-error i {
+    color: var(--player-pink);
+    font-size: 35px;
+}
+
+.video-error h3 {
+    color: var(--player-white);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+}
+
+.video-error p {
+    color: var(--player-muted);
+    font-size: 12px;
+}
+
+/* CUSTOM CONTROLS */
+
+.video-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    padding: 28px 15px 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.92)
+    );
+    transition: opacity 0.25s;
+}
+
+.video-wrapper.controls-hidden .video-controls {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.seek-container {
+    position: relative;
+    margin-bottom: 9px;
+}
+
+.seek-bar {
+    width: 100%;
+    height: 5px;
+    display: block;
+    margin: 0;
+    appearance: none;
+    border-radius: 10px;
+    background: #555;
+    cursor: pointer;
+    accent-color: var(--player-cyan);
+}
+
+.seek-bar::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+    appearance: none;
+    border-radius: 50%;
+    background: var(--player-cyan);
+    box-shadow: 0 0 10px var(--player-cyan);
+}
+
+.seek-bar::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: var(--player-cyan);
+    box-shadow: 0 0 10px var(--player-cyan);
+}
+
+.seek-tooltip {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    display: none;
+    padding: 4px 7px;
+    border-radius: 4px;
+    color: white;
+    background: #222;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+.controls-row,
+.control-group {
+    display: flex;
+    align-items: center;
+}
+
+.controls-row {
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.control-group {
+    gap: 11px;
+}
+
+.control-btn {
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: none;
+    color: white;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.control-btn:hover {
+    color: var(--player-cyan);
+    transform: scale(1.12);
+}
+
+.volume-bar {
+    width: 75px;
+    height: 4px;
+    accent-color: var(--player-cyan);
+    cursor: pointer;
+}
+
+.video-time {
+    color: white;
+    font-size: 11px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.speed-select {
+    padding: 5px 7px;
+    border: 1px solid rgba(0, 234, 255, 0.35);
+    border-radius: 5px;
+    color: var(--player-cyan);
+    background: #111121;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.speed-select option {
+    color: white;
+    background: #111121;
+}
+
+.control-btn.active {
+    color: var(--player-cyan);
+}
+
+/* VIDEO INFORMATION */
+
+.video-information {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.info-label {
+    color: var(--player-purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.video-information h2 {
+    margin: 5px 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+}
+
+.video-information p {
+    margin: 4px 0 0;
+    color: var(--player-muted);
+    font-size: 12px;
+}
+
+.episode-counter {
+    padding: 8px 12px;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    border-radius: 7px;
+    color: var(--player-cyan);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* EPISODE SECTION */
+
+.episode-section {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 13px;
+    background: rgba(17, 17, 33, 0.9);
+}
+
+.episode-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.episode-heading h2 {
+    margin: 8px 0 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+}
+
+.episode-heading > span {
+    color: var(--player-muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.episode-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.episode-item {
+    min-width: 0;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+    color: var(--player-white);
+    background: #17172a;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.episode-item:hover {
+    border-color: var(--player-cyan);
+    background: #1b2335;
+    transform: translateY(-2px);
+}
+
+.episode-item.active {
+    border-color: var(--player-cyan);
+    background: rgba(0, 234, 255, 0.1);
+    box-shadow: inset 3px 0 var(--player-cyan);
+}
+
+.episode-number {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--player-cyan);
+    background: rgba(0, 234, 255, 0.1);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+}
+
+.episode-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.episode-text strong {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.episode-text small {
+    display: block;
+    margin-top: 4px;
+    color: var(--player-muted);
+    font-size: 10px;
+}
+
+.episode-play-icon {
+    color: var(--player-cyan);
+}
+
+.empty-episode-message {
+    grid-column: 1 / -1;
+    padding: 35px 10px;
+    color: var(--player-muted);
+    text-align: center;
+}
+
+.empty-episode-message i {
+    color: var(--player-purple);
+    font-size: 30px;
+}
+
+.empty-episode-message p {
+    font-size: 12px;
+}
+
+/* KEYBOARD SHORTCUTS */
+
+.keyboard-info {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid rgba(0, 234, 255, 0.15);
+    border-radius: 10px;
+    background: rgba(17, 17, 33, 0.65);
+}
+
+.keyboard-info h3 {
+    margin: 0 0 15px;
+    color: var(--player-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.shortcut-grid span {
+    color: var(--player-muted);
+    font-size: 11px;
+}
+
+kbd {
+    min-width: 25px;
+    padding: 3px 6px;
+    display: inline-block;
+    border: 1px solid #45455c;
+    border-radius: 4px;
+    color: var(--player-white);
+    background: #202033;
+    text-align: center;
+}
+
+/* THEATER MODE */
+
+.player-page.theater-mode {
+    width: min(1450px, 96%);
+}
+
+.theater-mode .video-wrapper {
+    aspect-ratio: 21 / 9;
+}
+
+/* FOOTER */
+
+.player-footer {
+    margin-top: 50px;
+    padding: 22px;
+    border-top: 1px solid rgba(0, 234, 255, 0.15);
+    color: var(--player-muted);
+    background: #090914;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .player-header {
+        min-height: 65px;
+        padding: 12px 4%;
+    }
+    
+    .player-logo {
+        font-size: 16px;
+    }
+
+    .back-anime-link {
+        font-size: 10px;
+    }
+
+    .player-page {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .player-topbar {
+        padding: 9px 11px;
+    }
+
+    .player-status,
+    .player-brand {
+        font-size: 8px;
+    }
+
+    .center-play-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 19px;
+    }
+
+    .video-controls {
+        padding: 20px 9px 8px;
+    }
+
+    .control-group {
+        gap: 5px;
+    }
+
+    .control-btn {
+        width: 24px;
+        height: 25px;
+        font-size: 12px;
+    }
+
+    .volume-bar {
+        width: 45px;
+    }
+
+    .video-time {
+        font-size: 9px;
+    }
+
+    .speed-select {
+        padding: 4px;
+        font-size: 9px;
+    }
+
+    .video-information {
+        padding: 15px;
+    }
+
+    .video-information h2 {
+        font-size: 14px;
+    }
+
+    .episode-section {
+        padding: 15px;
+    }
+
+    .episode-list {
+        grid-template-columns: 1fr;
+    }
+
+    .shortcut-grid {
+        display: none;
+    }
+
+    .keyboard-info {
+        display: none;
+    }
+}
+
+.speed-dropdown {
+    position: relative;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+}
+
+.speed-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 7px 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: white;
+    background: #171724;
+}
+
+.speed-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.speed-options {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    z-index: 20;
+    min-width: 115px;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #171724;
+}
+
+.speed-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.speed-options label:hover {
+    background: #30304a;
+}
+
+.speed-options input {
+    accent-color: #9b5cff;
+}
+/* Episode panel overlay inside the video */
+#episodePanel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 75px;
+    z-index: 10;
+    width: min(360px, 85%);
+    margin: 0;
+    padding: 16px;
+    overflow-y: auto;
+    display: none;
+    background: rgba(12, 12, 25, 0.96);
+    border: 1px solid var(--player-cyan);
+    border-radius: 10px;
+}
+
+#episodePanel.episodes-open {
+    display: block;
+}
+
+/* Keep the episode cards in one column inside the overlay */
+#episodePanel .episode-list {
+    grid-template-columns: 1fr;
+}
+
+/* =================================
+   PLAYER SETTINGS PANEL
+================================= */
+
+.settings-panel {
+    position: absolute;
+    right: 15px;
+    bottom: 75px;
+    z-index: 25;
+    width: 230px;
+    padding: 15px;
+    display: none;
+    border: 1px solid var(--player-cyan);
+    border-radius: 10px;
+    background: rgba(12, 12, 25, 0.97);
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.18);
+}
+
+.settings-panel.open {
+    display: block;
+}
+
+.settings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: var(--player-cyan);
+    font-family: "Orbitron", sans-serif;
+    font-size: 11px;
+}
+
+#closeSettingsBtn {
+    border: 0;
+    color: white;
+    background: transparent;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.setting-label {
+    display: block;
+    margin: 12px 0 6px;
+    color: var(--player-muted);
+    font-size: 11px;
+}
+
+/* MODERN SETTINGS DROPDOWNS */
+.setting-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 11px 42px 11px 13px;
+
+    color: #f4f7ff;
+    background:
+        linear-gradient(45deg, transparent 50%, #00eaff 50%) calc(100% - 19px) 50% / 6px 6px no-repeat,
+        linear-gradient(135deg, #00eaff 50%, transparent 50%) calc(100% - 14px) 50% / 6px 6px no-repeat,
+        linear-gradient(180deg, #202238, #151625);
+
+    border: 1px solid rgba(0, 234, 255, 0.28);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.setting-select:hover {
+    border-color: rgba(0, 234, 255, 0.7);
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.1);
+}
+
+.setting-select:focus {
+    outline: none;
+    border-color: #00eaff;
+    box-shadow: 0 0 0 3px rgba(0, 234, 255, 0.13);
+}
+
+/* Dropdown options */
+.setting-select option {
+    color: #f4f7ff;
+    background: #171724;
+    padding: 10px;
+}
+
+@media (max-width: 380px) {
+    .settings-panel {
+        right: 8px;
+        bottom: 65px;
+        width: 210px;
+    }
+}
+
+
+/* Custom neon popup menus */
+.setting-group {
+    position: relative;
+    margin-top: 14px;
+}
+
+.setting-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    color: #f4f7ff;
+    background: linear-gradient(135deg, #202238, #151625);
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.setting-trigger:hover,
+.setting-trigger[aria-expanded="true"] {
+    border-color: #00eaff;
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.15);
+}
+
+.setting-trigger i {
+    color: #00eaff;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.setting-trigger[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.setting-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 40;
+    display: none;
+    max-height: 300px;
+    padding: 6px;
+    overflow-y: auto;
+    background: rgba(12, 12, 25, 0.98);
+    border: 1px solid rgba(0, 234, 255, 0.45);
+    border-radius: 10px;
+    box-shadow:
+        0 0 18px rgba(0, 234, 255, 0.14),
+        0 8px 25px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+}
+
+.setting-menu.open {
+    display: block;
+    animation: settingMenuIn 0.16s ease-out;
+}
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 9px 10px;
+    color: #d8deef;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+.setting-option::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border: 1px solid #68718a;
+    border-radius: 50%;
+    transition: 0.15s ease;
+}
+
+.setting-option:hover {
+    color: #fff;
+    background: rgba(0, 234, 255, 0.08);
+    border-color: rgba(0, 234, 255, 0.18);
+}
+
+.setting-option.active {
+    color: #00eaff;
+    background: rgba(0, 234, 255, 0.1);
+    border-color: rgba(0, 234, 255, 0.25);
+}
+
+.setting-option.active::before {
+    background: #00eaff;
+    border-color: #00eaff;
+    box-shadow: 0 0 8px #00eaff;
+}
+
+@keyframes settingMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* EPISODE PANEL CLOSE BUTTON */
+
+.close-episode-btn {
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(0, 255, 157);
+      background: rgba(12, 12, 25, 0.96);
+      border: 2px solid rgb(56, 255, 159);
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.close-episode-btn:hover {
+    color: rgb(255, 0, 0);
+    border: 2px solid rgb(255, 62, 62);
+    box-shadow: 0 0 15px rgba(255, 73, 108, 0.6);
+}
+
+
+/* =====================================
+   MOBILE PLAYER 
+===================================== */
+
+@media (max-width: 650px) {
+
+    /* Page spacing */
+    .player-page {
+        width: 100%;
+        margin: 15px auto;
+    }
+
+    #theaterBtn {
+        display: none;
+    }
+
+    .player-intro {
+        margin: 20px 12px;
+    }
+
+    .player-intro p {
+        font-size: 11px;
+    }
+
+    /* Player card */
+    .player-card {
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+    }
+
+    .player-topbar {
+        min-height: 38px;
+        padding: 8px 12px;
+    }
+
+    /* Wide video screen */
+    .video-wrapper {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 0;
+    }
+
+    .video-wrapper video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Center play button */
+    .center-play-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 17px;
+    }
+
+    /* Video controls */
+    .video-controls {
+        padding: 22px 10px 9px;
+    }
+
+    .controls-row {
+        flex-wrap: wrap;
+        row-gap: 7px;
+    }
+
+    .control-group {
+        gap: 7px;
+    }
+
+    .control-btn {
+        width: 28px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .video-time {
+        font-size: 9px;
+    }
+
+    /* Video information */
+    .video-information {
+        padding: 14px 12px;
+    }
+
+    .video-information h2 {
+        font-size: 14px;
+    }
+
+    .video-information p {
+        font-size: 10px;
+    }
+
+    .episode-counter {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    /* Episode list */
+    .episode-section {
+        padding: 14px;
+    }
+
+    .episode-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Header */
+    .player-header {
+        min-height: 58px;
+        padding: 10px 4%;
+    }
+
+    .player-header .brand {
+        font-size: 15px;
+    }
+
+    .back-anime-link {
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================
+   MOBILE SLIDE-IN PANELS
+===================================== */
+
+@media (max-width: 650px) {
+    /* Common panel animation */
+    #episodePanel,
+    .settings-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+        height: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 14px 0 0 14px;
+        transform: translateX(105%);
+        transition: transform 0.3s ease;
+        display: block;
+        visibility: hidden;
+        pointer-events: none;
+        overflow-y: auto;
+        z-index: 30;
+    }
+    /* Episode panel */
+    #episodePanel {
+        width: min(88%, 340px);
+        padding: 16px;
+        background: rgba(10, 10, 25, 0.98);
+        border: 1px solid var(--player-cyan);
+    }
+
+    #episodePanel.episodes-open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+    /* Settings panel */
+    .settings-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+        width: min(82%, 300px);
+        height: 100%;
+        max-height: 100%;
+        padding: 18px;
+        overflow-y: auto;
+        transform: translateX(105%);
+        transition: transform 0.3s ease;
+        display: block;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 30;
+        border-radius: 14px 0 0 14px;
+    }
+    .settings-panel.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+    /* Keep panel content above the video controls */
+    #episodePanel .episode-list {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-heading {
+        font-size: 12px;
+    }
+     /* Setting groups full width */
+    .settings-panel .setting-group {
+        width: 100%;
+        margin-bottom: 22px;
+    }
+    /* Playback Speed and Quality boxes */
+    .settings-panel .setting-trigger {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+    }
+    /* Dropdown option container */
+    .settings-panel .setting-menu {
+        width: 100%;
+        min-width: 100%;
+        box-sizing: border-box;
+    }
+    /* Individual options */
+    .settings-panel .setting-option {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 14px;
+        display: block;
+        text-align: left;
+        font-size: 13px;
+    }
+}
+/* MOBILE SETTINGS DROPDOWN FIX */
+
+@media (max-width: 650px) {
+    /* Settings panel scrolling */
+    .settings-panel {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    /* Dropdown menu mobile layout */
+    .settings-panel .setting-menu {
+        position: static;
+        width: 100%;
+        min-width: 100%;
+        max-height: 160px;
+        margin-top: 8px;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+    /* Open menu */
+    .settings-panel .setting-menu.open {
+        display: block;
+    }
+    /* Individual options */
+    .settings-panel .setting-option {
+        min-height: 42px;
+        width: 100%;
+        padding: 10px 12px;
+    }
+}
+
+/* MOBILE SETTINGS SUBMENU */
+
+.settings-back-btn {
+    display: none;
+}
+
+@media (max-width: 650px) {
+
+    .settings-back-btn {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        display: none;
+        text-align: left;
+        color: var(--player-cyan);
+        background: transparent;
+        border: 1px solid rgba(0, 234, 255, 0.3);
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    /* Submenu active */
+    .settings-panel.mobile-subview .settings-back-btn {
+        display: block;
+    }
+
+    /* Hide heading in submenu */
+    .settings-panel.mobile-subview .settings-heading {
+        display: none;
+    }
+
+  /* Hide all setting groups */
+.settings-panel.mobile-subview .setting-group {
+    display: none;
+}
+
+/* Show only selected Speed group */
+.settings-panel.mobile-subview.show-speed-menu
+.setting-group:has(#speedMenu) {
+    display: block;
+}
+
+/* Show only selected Quality group */
+.settings-panel.mobile-subview.show-quality-menu
+.setting-group:has(#qualityMenu) {
+    display: block;
+}
+
+/* Hide the selected menu's trigger button */
+.settings-panel.mobile-subview.show-speed-menu #speedMenuBtn,
+.settings-panel.mobile-subview.show-quality-menu #qualityMenuBtn {
+    display: none;
+}
+
+/* Expand selected menu to fill the panel */
+.settings-panel.mobile-subview.show-speed-menu #speedMenu,
+.settings-panel.mobile-subview.show-quality-menu #qualityMenu {
+    position: static;
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    max-height: none;
+    overflow: visible;
+    margin-top: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+}
+   </style>
+
+</head>
+
+<body class="anime-player-body">
+
+    <!-- NAVBAR -->
+    <header class="player-header">
+
+        <a href="index.html" class="brand">
+        <span class="brand-icon">👾</span>
+        G <b>X</b> A
+    </a>
+
+        <a href="index.html#animeCollection" class="back-anime-link">
+            ↩ <span>BACK TO ANIME ZONE</span>
+        </a>
+    </header>
+
+    <main class="player-page">
+
+        <!-- PAGE HEADING -->
+        <section class="player-intro">
+            <span class="intro-label">GXA ENTERTAINMENT SYSTEM</span>
+            <h1>ANIME <span>PLAYER</span></h1>
+            <p>Your anime experience, your way.</p>
+        </section>
+
+        <!-- VIDEO PLAYER -->
+        <section class="player-card">
+
+            <div class="player-topbar">
+                <div class="player-status">
+                    <span class="status-dot"></span>
+                    ONLINE VIDEO PLAYER
+                </div>
+
+                <span class="player-brand">GXA PLAYER</span>
+            </div>
+
+            <!-- VIDEO SCREEN -->
+            <div class="video-wrapper" id="videoWrapper">
+                <video
+                    id="animeVideo"
+                    preload="metadata"
+                    playsinline>
+                    Your browser does not support HTML5 video.
+                </video>
+
+                <!-- Center play button -->
+                <button
+                    class="center-play-btn"
+                    id="centerPlayBtn"
+                    aria-label="Play video">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+
+                <!-- Loading indicator -->
+                <div class="video-loading" id="videoLoading">
+                    <div class="loading-spinner"></div>
+                    <span>LOADING VIDEO...</span>
+                </div>
+
+                <!-- Video error -->
+                <div class="video-error" id="videoError" hidden>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>VIDEO NOT AVAILABLE</h3>
+                    <p id="videoErrorMessage">
+                        Check the video file path.
+                    </p>
+                </div>
+
+                <!-- Custom controls -->
+                <div class="video-controls" id="videoControls">
+
+                    <!-- Seek bar -->
+                    <div class="seek-container">
+                        <span class="seek-tooltip" id="seekTooltip">00:00</span>
+
+                        <input
+                            type="range"
+                            id="seekBar"
+                            class="seek-bar"
+                            min="0"
+                            max="1000"
+                            value="0"
+                            step="1"
+                            aria-label="Seek video">
+                    </div>
+
+                    <div class="controls-row">
+
+                        <!-- Left controls -->
+                        <div class="control-group">
+
+                            <button id="playPauseBtn"
+                                    class="control-btn"
+                                    aria-label="Play or pause">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+
+                            <button id="previousBtn"
+                                    class="control-btn"
+                                    aria-label="Previous episode">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+
+                            <button id="nextBtn"
+                                    class="control-btn"
+                                    aria-label="Next episode">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+
+                            <button id="muteBtn"
+                                    class="control-btn"
+                                    aria-label="Mute">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+
+                            <input
+                                type="range"
+                                id="volumeBar"
+                                class="volume-bar"
+                                min="0"
+                                max="1"
+                                step="0.05"
+                                value="1"
+                                aria-label="Volume">
+
+                            <span class="video-time">
+                                <span id="currentTime">00:00</span>
+                                /
+                                <span id="duration">00:00</span>
+                            </span>
+
+                        </div>
+
+                        <!-- Right controls -->
+                        <div class="control-group">
+
+                            <!-- Settings button -->
+<button
+    id="settingsBtn"
+    class="control-btn"
+    type="button"
+    aria-label="Player settings"
+    title="Settings">
+    <i class="fa-solid fa-gear"></i>
+</button>
+
+
+   <button id="episodeBtn" class="control-btn" type="button" aria-label="Episodes">
+    <i class="fa-solid fa-list"></i>
+</button>
+
+                            <button id="theaterBtn"
+                                    class="control-btn"
+                                    aria-label="Theater mode"
+                                    title="Theater mode">
+                                <i class="fa-solid fa-tv"></i>
+                            </button>
+
+                            <button id="fullscreenBtn"
+                                    class="control-btn"
+                                    aria-label="Fullscreen"
+                                    title="Fullscreen">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+ 
+                    </div>
+                   
+                </div>
+
+                <!-- Settings panel -->
+<div class="settings-panel" id="settingsPanel">
+
+    <button id="settingsBackBtn" class="settings-back-btn" type="button">
+    <i class="fa-solid fa-arrow-left"></i> BACK
+</button>
+
+    <div class="settings-heading">
+        <span>PLAYER SETTINGS</span>
+        <button
+            id="closeSettingsBtn"
+            type="button"
+            aria-label="Close settings">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+   <!-- Playback Speed -->
+<div class="setting-group">
+    <span class="setting-label">Playback Speed</span>
+
+    <button class="setting-trigger" id="speedMenuBtn" type="button">
+        <span id="speedValue">1x</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+
+    <div class="setting-menu" id="speedMenu">
+        <button class="setting-option" data-speed="0.5">0.5x</button>
+        <button class="setting-option" data-speed="0.75">0.75x</button>
+        <button class="setting-option active" data-speed="1">1x</button>
+        <button class="setting-option" data-speed="1.25">1.25x</button>
+        <button class="setting-option" data-speed="1.5">1.5x</button>
+        <button class="setting-option" data-speed="1.75">1.75x</button>
+        <button class="setting-option" data-speed="2">2x</button>
+    </div>
+</div>
+
+<!-- Video Quality -->
+<div class="setting-group">
+    <span class="setting-label">Video Quality</span>
+
+    <button class="setting-trigger" id="qualityMenuBtn" type="button">
+        <span id="qualityValue">Auto</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+
+    <div class="setting-menu" id="qualityMenu">
+        <button class="setting-option active" data-quality="auto">Auto</button>
+        <button class="setting-option" data-quality="360">360p</button>
+        <button class="setting-option" data-quality="480">480p</button>
+        <button class="setting-option" data-quality="720">720p</button>
+        <button class="setting-option" data-quality="1080">1080p</button>
+    </div>
+</div>
+
+</div>
+                 <!-- EPISODE LIST BELOW VIDEO -->
+        <section class="episode-section" id="episodePanel">
+            <div class="episode-heading">
+
+                <div>
+                    <span class="intro-label">YOUR COLLECTION</span>
+                    <h2>EPISODE <span>LIST</span></h2>
+                </div>
+
+                <span id="totalEpisodes">0 VIDEOS</span>
+                <button
+    type="button"
+    id="closeEpisodeBtn"
+    class="close-episode-btn"
+    aria-label="Close episode list">
+    <i class="fa-solid fa-xmark"></i>
+</button>
+            </div>
+
+            <div id="episodeList" class="episode-list">
+
+                <div class="empty-episode-message">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>No episodes available.</p>
+                </div>
+
+            </div>
+
+        </section>
+            </div>
+
+            <!-- VIDEO INFORMATION -->
+            <div class="video-information">
+
+                <div>
+                    <span class="info-label">NOW PLAYING</span>
+                    <h2 id="animeTitle">Select an Anime</h2>
+                    <p id="episodeTitle">No episode selected</p>
+                </div>
+
+                <span class="episode-counter" id="episodeCounter">
+                    0 / 0
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- KEYBOARD SHORTCUTS -->
+        <section class="keyboard-info">
+            <h3><i class="fa-solid fa-keyboard"></i> KEYBOARD SHORTCUTS</h3>
+
+            <div class="shortcut-grid">
+                <span><kbd>Space</kbd> Play / Pause</span>
+                <span><kbd>←</kbd> Back 5 seconds</span>
+                <span><kbd>→</kbd> Forward 5 seconds</span>
+                <span><kbd>↑</kbd> Volume up</span>
+                <span><kbd>↓</kbd> Volume down</span>
+                <span><kbd>F</kbd> Fullscreen</span>
+                <span><kbd>M</kbd> Mute / Unmute</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="player-footer">
+        SK's 👾 GAME X ANIME. © ALL RIGHTS RESERVED
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <script>
+        
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =================================
+    // 1. GET HTML ELEMENTS
+    // =================================
+    const video = document.getElementById("animeVideo");
+    const wrapper = document.getElementById("videoWrapper");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const centerPlayBtn = document.getElementById("centerPlayBtn");
+    const previousBtn = document.getElementById("previousBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const volumeBar = document.getElementById("volumeBar");
+    const seekBar = document.getElementById("seekBar");
+    const seekTooltip = document.getElementById("seekTooltip");
+    const currentTimeText = document.getElementById("currentTime");
+    const durationText = document.getElementById("duration");
+    const settingsBtn = document.getElementById("settingsBtn");
+const settingsPanel = document.getElementById("settingsPanel");
+const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+const playbackSpeed = document.getElementById("playbackSpeed");
+const videoQuality = document.getElementById("videoQuality");
+   const episodeBtn = document.getElementById("episodeBtn");
+    const theaterBtn = document.getElementById("theaterBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const animeTitle = document.getElementById("animeTitle");
+    const episodeTitle = document.getElementById("episodeTitle");
+    const episodeCounter = document.getElementById("episodeCounter");
+    const totalEpisodes = document.getElementById("totalEpisodes");
+    const episodeList = document.getElementById("episodeList");
+    const videoLoading = document.getElementById("videoLoading");
+    const videoError = document.getElementById("videoError");
+    const videoErrorMessage = document.getElementById("videoErrorMessage");
+
+    // Check required elements
+    if (
+        !video || !wrapper || !playPauseBtn ||
+        !centerPlayBtn || !episodeList || !seekBar
+    ) {
+        console.error("Error");
+        return;
+    }
+
+    // =================================
+    // 2. ANIME VIDEO COLLECTION
+    // =================================
+    const animeLibrary = [
+        {
+            name: "Naruto",
+            slug: "naruto",
+            episodes: [
+                {
+                 title: "Episode 01 - Enter Naruto Uzumaki",
+                file: "https://stream.mux.com/RxfsTMhxbPu1K6JgebC1V4KdK49R1a00rocBuA6lRiPk.m3u8",
+                },
+               
+            ]
+        },
+        {
+            name: "One Piece",
+            slug: "one-piece",
+            episodes: [
+                {
+                    title: "Episode 01 - I'm Luffy1 The Man Who Will Become the Pirate King",
+                     file: "https://stream.mux.com/QLwNaHiUgaX4VN7KjP00rNKYRDlRk3d00aEdwR5N6NtMQ.m3u8",
+                },
+               
+            ]
+        },
+
+        {
+            name: "Demon Slayer",
+            slug: "demon-slayer",
+            episodes: [
+                {
+                    title: "Episode 01 - Cruelty",
+                   file: "https://stream.mux.com/qt6ZyvXG9RBI9fW3DtiXVCndjniwiSeFai600702xIqMA.m3u8",
+                },
+                
+            ]
+        },
+
+        {
+            name: "Death Note",
+            slug: "death-note",
+            episodes: [
+                {
+                    title: "Episode 01 - Rebirth",
+                    file: "https://stream.mux.com/vM6GDZJnzLfrSQD9iRoOrwSKeYOfWTI00rxPZcyePhFs.m3u8",
+                },
+                 
+            ]
+        },
+
+        {
+            name: "Jujutsu Kaisen",
+            slug: "jujutsu-kaisen",
+            episodes: [
+                {
+                    title: "Episode 01 - Ryomen Sukuna",
+                    file: "https://stream.mux.com/BVBOdf02Ky1Mu3m85QBpQWh2wMsBh02DjSMQN3mpURheM.m3u8",                
+                },
+               
+            ]
+        },
+
+        {
+            name: "Attack On Titan",
+            slug: "attack-on-titan",
+            episodes: [
+                {
+                    title: "Episode 01 - To You, in 2,000 Years: The Fall of Shiganshina, Part 1",
+                    file: "https://stream.mux.com/QFSotmTT3FoNRwputCqWmTYJVXUg85Ged9Ms3MQiALk.m3u8", 
+                },
+            ]
+        }
+    ];
+
+    // =================================
+    // 3. PLAYER VARIABLES
+    // =================================
+    let currentAnimeIndex = 0;
+    let currentEpisodeIndex = 0;
+    let isSeeking = false;
+    let isDraggingVolume = false;
+    let controlsTimer = null;
+    let lastSavedSecond = -1;
+
+    // =================================
+    // 4. TIME FORMAT
+    // =================================
+    function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) {
+            return "00:00";
+        }
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = Math.floor(seconds % 60);
+        const pad = number => String(number).padStart(2, "0");
+        if (hrs > 0) {
+            return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+        }
+        return `${pad(mins)}:${pad(secs)}`;
+    }
+
+    // =================================
+    // 5. PLAY / PAUSE
+    // =================================
+    function updatePlayButtons() {
+        const paused = video.paused;
+        playPauseBtn.innerHTML = paused
+            ? '<i class="fa-solid fa-play"></i>'
+            : '<i class="fa-solid fa-pause"></i>';
+        centerPlayBtn.innerHTML = paused
+            ? '<i class="fa-solid fa-play"></i>'
+            : '<i class="fa-solid fa-pause"></i>';
+        centerPlayBtn.classList.toggle("hidden", !paused);
+    }
+    async function togglePlay() {
+        if (!video.src || video.readyState === 0) {
+            return;
+        }
+        if (video.paused) {
+            try {
+                await video.play();
+            } catch (error) {
+                console.error("Video playback failed:", error);
+                showVideoError("Unable to play this video file.");
+            }
+        } else {
+            video.pause();
+        }
+        updatePlayButtons();
+    }
+    playPauseBtn.addEventListener("click", togglePlay);
+    centerPlayBtn.addEventListener("click", togglePlay);
+
+// =============================================
+// MOBILE SINGLE TAP / DOUBLE TAP
+// =============================================
+let tapTimer = null;
+let lastTapTime = 0;
+const DOUBLE_TAP_DELAY = 280;
+wrapper.addEventListener("pointerup", function (event) {
+    // Only handle touch input
+    if (event.pointerType !== "touch") return;
+    // Ignore taps on controls, buttons and panels
+    if (event.target.closest(
+        ".video-controls, button, input, #episodePanel, #settingsPanel"
+    )) {
+        return;
+    }
+    const currentTime = Date.now();
+    const timeSinceLastTap = currentTime - lastTapTime;
+    if (timeSinceLastTap < DOUBLE_TAP_DELAY) {
+        // DOUBLE TAP: Toggle fullscreen
+        clearTimeout(tapTimer);
+        tapTimer = null;
+        lastTapTime = 0;
+
+        fullscreenBtn.click();
+    } else {
+        // SINGLE TAP: Wait briefly to check for second tap
+        lastTapTime = currentTime;
+        tapTimer = setTimeout(function () {
+            if (video.paused) {
+                video.play().catch(error => {
+                    console.warn("Video playback failed:", error);
+                });
+            } else {
+                video.pause();
+            }
+            tapTimer = null;
+        }, DOUBLE_TAP_DELAY);
+    }
+});
+
+    // =================================
+// VIDEO SINGLE CLICK / DOUBLE CLICK
+// =================================
+let videoClickTimer = null;
+
+video.addEventListener("click", function () {
+
+    if (videoClickTimer) {
+        clearTimeout(videoClickTimer);
+    }
+
+    videoClickTimer = setTimeout(() => {
+        togglePlay();
+        videoClickTimer = null;
+    }, 250);
+
+});
+
+video.addEventListener("dblclick", function () {
+
+    clearTimeout(videoClickTimer);
+    videoClickTimer = null;
+
+    toggleFullscreen();
+});
+  
+    // =================================
+    // 6. LOAD ANIME
+    // =================================
+    function loadAnime(index) {
+
+        if (!Number.isInteger(index) ||
+            index < 0 ||
+            index >= animeLibrary.length) {
+            index = 0;
+        }
+
+        currentAnimeIndex = index;
+        currentEpisodeIndex = 0;
+
+        const anime = animeLibrary[index];
+
+        animeTitle.textContent = anime.name;
+
+        totalEpisodes.textContent =
+            `${anime.episodes.length} VIDEOS`;
+
+        episodeList.innerHTML = "";
+
+        if (anime.episodes.length === 0) {
+
+            episodeList.innerHTML = `
+                <div class="empty-episode-message">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>No episodes added for ${anime.name} yet.</p>
+                </div>
+            `;
+
+            resetPlayer();
+            updateEpisodeCounter();
+
+            return;
+        }
+
+        renderEpisodes();
+
+        loadEpisode(0);
+    }
+
+    // =================================
+    // 7. DISPLAY EPISODE LIST
+    // =================================
+    function renderEpisodes() {
+
+        const anime = animeLibrary[currentAnimeIndex];
+
+        episodeList.innerHTML = "";
+
+        anime.episodes.forEach((episode, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "episode-item";
+
+            button.innerHTML = `
+                <span class="episode-number">
+                    ${String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span class="episode-text">
+                    <strong></strong>
+                    <small>Episode ${index + 1}</small>
+                </span>
+
+                <i class="fa-solid fa-play episode-play-icon"></i>
+            `;
+
+            button.querySelector("strong").textContent =
+                episode.title;
+
+            button.addEventListener("click", function () {
+                loadEpisode(index);
+            });
+
+            episodeList.appendChild(button);
+        });
+
+        updateEpisodeCounter();
+    }
+
+    // =================================
+    // 8. LOAD VIDEO EPISODE
+    // =================================
+    function loadEpisode(index) {
+
+        const anime = animeLibrary[currentAnimeIndex];
+
+        if (!anime || !anime.episodes[index]) {
+            return;
+        }
+
+        currentEpisodeIndex = index;
+
+        const episode = anime.episodes[index];
+
+        video.pause();
+
+        // Every newly opened episode starts paused with the center Play button visible.
+        updatePlayButtons();
+        centerPlayBtn.classList.remove("hidden");
+        centerPlayBtn.setAttribute("aria-label", "Play video");
+
+        videoError.hidden = true;
+        videoLoading.classList.add("show");
+
+        video.removeAttribute("src");
+
+        // Remove previous subtitle tracks
+        video.querySelectorAll("track").forEach(track => {
+            track.remove();
+        });
+
+        // Reset player
+        video.currentTime = 0;
+        seekBar.value = 0;
+
+        currentTimeText.textContent = "00:00";
+        durationText.textContent = "00:00";
+
+        episodeTitle.textContent = episode.title;
+
+        lastSavedSecond = -1;
+// Destroy previous HLS instance
+if (hls) {
+    hls.destroy();
+    hls = null;
+}
+
+// Load Mux HLS stream
+if (window.Hls && Hls.isSupported()) {
+
+    hls = new Hls();
+
+    hls.loadSource(episode.file);
+    hls.attachMedia(video);
+
+    hls.on(Hls.Events.ERROR, function (event, data) {
+        if (data.fatal) {
+            console.error("HLS Error:", data);
+            videoLoading.classList.remove("show");
+            videoError.hidden = false;
+            document.getElementById("videoErrorMessage").textContent =
+                "Video stream could not be loaded. Check the Playback ID and stream.";
+        }
+    });
+
+} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+    video.src = episode.file;
+    video.load();
+
+} else {
+
+    videoError.hidden = false;
+    videoLoading.classList.remove("show");
+    document.getElementById("videoErrorMessage").textContent =
+        "HLS playback is not supported in this browser.";
+}
+
+        updateEpisodeCounter();
+        updateEpisodeButtons();
+    }
+    let hls = null;
+    // =================================
+    // 9. EPISODE COUNTER
+    // =================================
+    function updateEpisodeCounter() {
+
+        const anime = animeLibrary[currentAnimeIndex];
+
+        episodeCounter.textContent =
+            `${anime.episodes.length ? currentEpisodeIndex + 1 : 0} / ${anime.episodes.length}`;
+
+    }
+
+    function updateEpisodeButtons() {
+
+        const buttons = episodeList.querySelectorAll(".episode-item");
+
+        buttons.forEach((button, index) => {
+
+            button.classList.toggle(
+                "active",
+                index === currentEpisodeIndex
+            );
+        });
+    }
+
+    // =================================
+    // 10. NEXT / PREVIOUS EPISODE
+    // =================================
+    function nextEpisode() {
+
+        const anime = animeLibrary[currentAnimeIndex];
+
+        if (currentEpisodeIndex < anime.episodes.length - 1) {
+            loadEpisode(currentEpisodeIndex + 1);
+        }
+    }
+
+    function previousEpisode() {
+
+        if (video.currentTime > 5) {
+            video.currentTime = 0;
+            return;
+        }
+
+        if (currentEpisodeIndex > 0) {
+            loadEpisode(currentEpisodeIndex - 1);
+        }
+    }
+
+    nextBtn.addEventListener("click", nextEpisode);
+    previousBtn.addEventListener("click", previousEpisode);
+
+    // =================================
+    // 11. VIDEO EVENTS
+    // =================================
+    video.addEventListener("loadedmetadata", function () {
+
+        videoLoading.classList.remove("show");
+        videoError.hidden = true;
+
+        durationText.textContent = formatTime(video.duration);
+
+        // Keep the center Play button visible after the new episode finishes loading.
+        updatePlayButtons();
+
+        // Restore saved playback position
+        const savedTime = getSavedProgress();
+
+        if (
+            savedTime > 5 &&
+            Number.isFinite(video.duration) &&
+            savedTime < video.duration - 5
+        ) {
+            video.currentTime = savedTime;
+        }
+
+        updateEpisodeCounter();
+    });
+
+    video.addEventListener("waiting", function () {
+        if (!video.paused) {
+            videoLoading.classList.add("show");
+        }
+    });
+
+    video.addEventListener("playing", function () {
+
+        videoLoading.classList.remove("show");
+        videoError.hidden = true;
+
+        updatePlayButtons();
+    });
+
+    video.addEventListener("pause", updatePlayButtons);
+
+    video.addEventListener("ended", function () {
+
+        saveProgress(0);
+        nextEpisode();
+    });
+
+    video.addEventListener("error", function () {
+
+        videoLoading.classList.remove("show");
+
+        showVideoError(
+            "Video file not found or its format is not supported. Check the file path and format."
+        );
+    });
+
+    // =================================
+    // 12. VIDEO ERROR
+    // =================================
+    function showVideoError(message) {
+
+        videoErrorMessage.textContent = message;
+        videoError.hidden = false;
+
+        videoLoading.classList.remove("show");
+    }
+
+    // =================================
+    // 13. SEEK BAR
+    // =================================
+    function updateSeekBar() {
+
+        if (!Number.isFinite(video.duration) ||
+            video.duration <= 0) {
+            return;
+        }
+
+        if (!isSeeking) {
+
+            seekBar.value =
+                (video.currentTime / video.duration) * 1000;
+        }
+
+        currentTimeText.textContent =
+            formatTime(video.currentTime);
+
+        durationText.textContent =
+            formatTime(video.duration);
+    }
+
+    video.addEventListener("timeupdate", function () {
+
+        updateSeekBar();
+
+        // Save progress approximately every 5 seconds
+        const second = Math.floor(video.currentTime);
+
+        if (second >= 0 && second % 5 === 0 &&
+            second !== lastSavedSecond) {
+
+            saveProgress(video.currentTime);
+            lastSavedSecond = second;
+        }
+    });
+
+    seekBar.addEventListener("input", function () {
+
+        isSeeking = true;
+
+        if (Number.isFinite(video.duration)) {
+
+            const time =
+                (Number(seekBar.value) / 1000) * video.duration;
+
+            currentTimeText.textContent = formatTime(time);
+        }
+    });
+
+    function finishSeeking() {
+
+        if (Number.isFinite(video.duration)) {
+
+            video.currentTime =
+                (Number(seekBar.value) / 1000) * video.duration;
+        }
+
+        isSeeking = false;
+    }
+
+    seekBar.addEventListener("change", finishSeeking);
+
+    // =================================
+    // 14. SEEK TOOLTIP
+    // =================================
+    seekBar.addEventListener("mousemove", function (event) {
+
+        if (!Number.isFinite(video.duration) ||
+            video.duration <= 0) {
+            return;
+        }
+
+        const rect = seekBar.getBoundingClientRect();
+
+        const percent = Math.max(
+            0,
+            Math.min(1, (event.clientX - rect.left) / rect.width)
+        );
+
+        const time = percent * video.duration;
+
+        seekTooltip.textContent = formatTime(time);
+        seekTooltip.style.left = `${percent * 100}%`;
+        seekTooltip.style.display = "block";
+    });
+
+    seekBar.addEventListener("mouseleave", function () {
+        seekTooltip.style.display = "none";
+    });
+
+    // =================================
+    // 15. VOLUME / MUTE
+    // =================================
+    function updateVolumeIcon() {
+
+        if (video.muted || video.volume === 0) {
+
+            muteBtn.innerHTML =
+                '<i class="fa-solid fa-volume-xmark"></i>';
+
+        } else if (video.volume < 0.5) {
+
+            muteBtn.innerHTML =
+                '<i class="fa-solid fa-volume-low"></i>';
+
+        } else {
+
+            muteBtn.innerHTML =
+                '<i class="fa-solid fa-volume-high"></i>';
+        }
+    }
+
+    muteBtn.addEventListener("click", function () {
+
+        video.muted = !video.muted;
+        updateVolumeIcon();
+    });
+
+    volumeBar.addEventListener("input", function () {
+
+        video.volume = Number(volumeBar.value);
+        video.muted = video.volume === 0;
+
+        updateVolumeIcon();
+    });
+
+ // =================================
+// SETTINGS & EPISODE PANEL CONTROL
+// =================================
+const episodePanel = document.getElementById("episodePanel");
+const closeEpisodeBtn = document.getElementById("closeEpisodeBtn");
+
+// Episode List Open / Close
+episodeBtn.addEventListener("click", function () {
+
+    const shouldOpen =
+        !episodePanel.classList.contains("episodes-open");
+
+    settingsPanel.classList.remove("open");
+
+    episodePanel.classList.toggle("episodes-open", shouldOpen);
+});
+
+// Episode List Close Button
+closeEpisodeBtn.addEventListener("click", function () {
+
+    episodePanel.classList.remove("episodes-open");
+});
+
+// Settings Open / Close
+settingsBtn.addEventListener("click", function () {
+
+    const shouldOpen =
+        !settingsPanel.classList.contains("open");
+
+    episodePanel.classList.remove("episodes-open");
+
+    settingsPanel.classList.toggle("open", shouldOpen);
+});
+
+// Settings Close Button
+closeSettingsBtn.addEventListener("click", function () {
+
+    settingsPanel.classList.remove("open");
+});
+
+// =================================
+// CLOSE PANELS ON OUTSIDE CLICK
+// =================================
+document.addEventListener("click", function (event) {
+
+    const clickedInsideEpisode =
+        episodePanel.contains(event.target);
+
+    const clickedInsideSettings =
+        settingsPanel.contains(event.target);
+
+    const clickedEpisodeButton =
+        episodeBtn.contains(event.target);
+
+    const clickedSettingsButton =
+        settingsBtn.contains(event.target);
+
+    // Close both panels if clicked outside
+    if (
+        !clickedInsideEpisode &&
+        !clickedInsideSettings &&
+        !clickedEpisodeButton &&
+        !clickedSettingsButton
+    ) {
+
+        episodePanel.classList.remove("episodes-open");
+        settingsPanel.classList.remove("open");
+    }
+});
+
+// =============================================
+// CUSTOM NEON SETTINGS MENUS
+// =============================================
+const speedMenuBtn = document.getElementById("speedMenuBtn");
+const speedMenu = document.getElementById("speedMenu");
+const speedValue = document.getElementById("speedValue");
+
+const qualityMenuBtn = document.getElementById("qualityMenuBtn");
+const qualityMenu = document.getElementById("qualityMenu");
+const qualityValue = document.getElementById("qualityValue");
+
+function closeSettingMenus() {
+    speedMenu.classList.remove("open");
+    qualityMenu.classList.remove("open");
+
+    speedMenuBtn.setAttribute("aria-expanded", "false");
+    qualityMenuBtn.setAttribute("aria-expanded", "false");
+}
+
+speedMenuBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const shouldOpen = !speedMenu.classList.contains("open");
+    closeSettingMenus();
+
+    if (shouldOpen) {
+        speedMenu.classList.add("open");
+        speedMenuBtn.setAttribute("aria-expanded", "true");
+    }
+});
+
+qualityMenuBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const shouldOpen = !qualityMenu.classList.contains("open");
+    closeSettingMenus();
+
+    if (shouldOpen) {
+        qualityMenu.classList.add("open");
+        qualityMenuBtn.setAttribute("aria-expanded", "true");
+    }
+});
+
+// Playback speed selection
+speedMenu.querySelectorAll("[data-speed]").forEach((option) => {
+    option.addEventListener("click", () => {
+        const speed = Number(option.dataset.speed);
+
+        video.playbackRate = speed;
+        speedValue.textContent = `${speed}x`;
+
+        speedMenu.querySelectorAll(".setting-option").forEach((item) => {
+            item.classList.toggle("active", item === option);
+        });
+
+        closeSettingMenus();
+    });
+});
+
+// Quality selection — actual source switching needs separate quality files
+qualityMenu.querySelectorAll("[data-quality]").forEach((option) => {
+    option.addEventListener("click", () => {
+        qualityValue.textContent =
+            option.dataset.quality === "auto"
+                ? "Auto"
+                : `${option.dataset.quality}p`;
+
+        qualityMenu.querySelectorAll(".setting-option").forEach((item) => {
+            item.classList.toggle("active", item === option);
+        });
+
+        closeSettingMenus();
+    });
+});
+
+// Close popup when clicking elsewhere
+document.addEventListener("click", (event) => {
+    if (
+        !speedMenu.contains(event.target) &&
+        !speedMenuBtn.contains(event.target) &&
+        !qualityMenu.contains(event.target) &&
+        !qualityMenuBtn.contains(event.target)
+    ) {
+        closeSettingMenus();
+    }
+});
+
+// MOBILE SETTINGS SUBMENU
+
+const settingsBackBtn = document.getElementById("settingsBackBtn");
+
+function openMobileSettingsMenu(type) {
+
+    if (window.innerWidth > 650) return;
+
+    settingsPanel.classList.add("mobile-subview");
+
+    settingsPanel.classList.remove(
+        "show-speed-menu",
+        "show-quality-menu"
+    );
+
+    if (type === "speed") {
+        settingsPanel.classList.add("show-speed-menu");
+    }
+
+    if (type === "quality") {
+        settingsPanel.classList.add("show-quality-menu");
+    }
+}
+
+function closeMobileSettingsMenu() {
+    settingsPanel.classList.remove(
+        "mobile-subview",
+        "show-speed-menu",
+        "show-quality-menu"
+    );
+}
+
+speedMenuBtn.addEventListener("click", function () {
+    openMobileSettingsMenu("speed");
+});
+
+qualityMenuBtn.addEventListener("click", function () {
+    openMobileSettingsMenu("quality");
+});
+
+settingsBackBtn.addEventListener("click", function () {
+    closeMobileSettingsMenu();
+});
+
+    // =================================
+    // 18. THEATER MODE
+    // =================================
+    theaterBtn.addEventListener("click", function () {
+
+        document
+            .querySelector(".player-page")
+            .classList.toggle("theater-mode");
+
+        theaterBtn.classList.toggle("active");
+    });
+
+// =================================
+// FULLSCREEN
+// =================================
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
+
+            if (!wrapper.requestFullscreen) {
+                throw new Error("Fullscreen is not supported by this browser.");
+            }
+
+            await wrapper.requestFullscreen();
+
+            // Mobile orientation lock
+            if (screen.orientation?.lock) {
+                await screen.orientation.lock("landscape").catch(() => {});
+            }
+
+        } else {
+            await document.exitFullscreen();
+
+            // Unlock mobile orientation
+            if (screen.orientation?.unlock) {
+                screen.orientation.unlock();
+            }
+        }
+
+    } catch (error) {
+        console.error("Fullscreen error:", error);
+    }
+}
+
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+document.addEventListener("fullscreenchange", function () {
+
+    const isFullscreen = document.fullscreenElement === wrapper;
+
+    fullscreenBtn.innerHTML = isFullscreen
+        ? '<i class="fa-solid fa-compress"></i>'
+        : '<i class="fa-solid fa-expand"></i>';
+
+});
+    // =================================
+    // 20. SAVE VIDEO PROGRESS
+    // =================================
+
+    function getProgressKey() {
+        const anime = animeLibrary[currentAnimeIndex];
+
+        return `gxa-progress-${anime.slug}-${currentEpisodeIndex}`;
+    }
+
+    function saveProgress(time) {
+
+        try {
+
+            localStorage.setItem(
+                getProgressKey(),
+                String(time)
+            );
+
+        } catch (error) {
+
+            console.warn("Could not save video progress:", error);
+        }
+    }
+
+    function getSavedProgress() {
+
+        try {
+
+            return Number(
+                localStorage.getItem(getProgressKey())
+            ) || 0;
+
+        } catch (error) {
+
+            return 0;
+        }
+    }
+    // Save progress when leaving the page
+    window.addEventListener("pagehide", function () {
+
+        if (video.currentTime > 0) {
+            saveProgress(video.currentTime);
+        }
+    });
+
+    // =================================
+    // 21. KEYBOARD SHORTCUTS
+    // =================================
+    document.addEventListener("keydown", function (event) {
+
+        const tag = document.activeElement.tagName;
+
+        if (
+            ["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag) ||
+            event.ctrlKey ||
+            event.altKey ||
+            event.metaKey
+        ) {
+            return;
+        }
+
+        switch (event.code) {
+
+            case "Space":
+                event.preventDefault();
+                togglePlay();
+                break;
+
+            case "ArrowRight":
+                event.preventDefault();
+                video.currentTime = Math.min(
+                    video.duration || 0,
+                    video.currentTime + 5
+                );
+                break;
+
+            case "ArrowLeft":
+                event.preventDefault();
+                video.currentTime = Math.max(
+                    0,
+                    video.currentTime - 5
+                );
+                break;
+
+            case "ArrowUp":
+                event.preventDefault();
+                video.volume = Math.min(1, video.volume + 0.05);
+                video.muted = false;
+                volumeBar.value = video.volume;
+                updateVolumeIcon();
+                break;
+
+            case "ArrowDown":
+                event.preventDefault();
+                video.volume = Math.max(0, video.volume - 0.05);
+                volumeBar.value = video.volume;
+                updateVolumeIcon();
+                break;
+
+            case "KeyF":
+                fullscreenBtn.click();
+                break;
+
+            case "KeyM":
+                muteBtn.click();
+                break;
+        }
+    });
+
+    // =================================
+    // 22. AUTO HIDE CONTROLS
+    // =================================
+    function showControls() {
+
+        wrapper.classList.remove("controls-hidden");
+
+        clearTimeout(controlsTimer);
+
+        if (!video.paused) {
+
+            controlsTimer = setTimeout(function () {
+
+                wrapper.classList.add("controls-hidden");
+
+            }, 3000);
+        }
+    }
+
+    wrapper.addEventListener("mousemove", showControls);
+    wrapper.addEventListener("touchstart", showControls);
+    wrapper.addEventListener("mouseleave", function () {
+
+        if (!video.paused) {
+            wrapper.classList.add("controls-hidden");
+        }
+    });
+
+    video.addEventListener("play", showControls);
+    video.addEventListener("pause", showControls);
+
+
+    // =================================
+    // 23. RESET PLAYER
+    // =================================
+    function resetPlayer() {
+
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+
+        videoError.hidden = true;
+        videoLoading.classList.remove("show");
+
+        animeTitle.textContent =
+            animeLibrary[currentAnimeIndex].name;
+
+        episodeTitle.textContent = "No episode selected";
+
+        currentTimeText.textContent = "00:00";
+        durationText.textContent = "00:00";
+
+        seekBar.value = 0;
+
+        updatePlayButtons();
+    }
+
+    // =================================
+    // 24. OPEN SELECTED ANIME
+    // =================================
+    const params = new URLSearchParams(window.location.search);
+    const requestedAnime = params.get("anime");
+
+    let selectedIndex = 0;
+
+    if (requestedAnime !== null) {
+
+        const numericIndex = Number(requestedAnime);
+
+        if (
+            requestedAnime.trim() !== "" &&
+            Number.isInteger(numericIndex) &&
+            numericIndex >= 0 &&
+            numericIndex < animeLibrary.length
+        ) {
+            selectedIndex = numericIndex;
+        } 
+        else {
+            const slugIndex = animeLibrary.findIndex(
+                anime => anime.slug === requestedAnime
+            );
+
+            if (slugIndex !== -1) {
+                selectedIndex = slugIndex;
+            }
+        }
+    }
+
+    // =================================
+    // GAME X ANIME - SHARED ACTIVITY TRACKER
+    // =================================
+    (function setupGXAAnimeActivityTracker() {
+        const STORAGE_KEY = "gxaActivityData";
+
+        function getLocalDate() {
+            const d = new Date();
+            return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+        }
+
+        function loadActivityData() {
+            const empty = { gamesPlayed: [], animeWatched: [], dailySeconds: {}, gameSeconds: {}, animeSeconds: {}, streak: 0, lastStreakDate: "" };
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                if (!saved || typeof saved !== "object") return empty;
+                return {
+                    ...empty, ...saved,
+                    gamesPlayed: Array.isArray(saved.gamesPlayed) ? saved.gamesPlayed : [],
+                    animeWatched: Array.isArray(saved.animeWatched) ? saved.animeWatched : [],
+                    dailySeconds: saved.dailySeconds && typeof saved.dailySeconds === "object" ? saved.dailySeconds : {},
+                    gameSeconds: saved.gameSeconds && typeof saved.gameSeconds === "object" ? saved.gameSeconds : {},
+                    animeSeconds: saved.animeSeconds && typeof saved.animeSeconds === "object" ? saved.animeSeconds : {}
+                };
+            } catch (error) { return empty; }
+        }
+
+        // Reuse the same shared recorder already used by the games.
+        if (typeof window.gxaRecordActivitySecond !== "function") {
+            window.gxaRecordActivitySecond = function (type, id) {
+                if ((type !== "game" && type !== "anime") || typeof id !== "string" || !id) return;
+                const data = loadActivityData();
+                const today = getLocalDate();
+                const bucket = type === "game" ? "gameSeconds" : "animeSeconds";
+                data[bucket][id] = (Number(data[bucket][id]) || 0) + 1;
+                data.dailySeconds[today] = (Number(data.dailySeconds[today]) || 0) + 1;
+                if (type === "game" && data[bucket][id] >= 600 && !data.gamesPlayed.includes(id)) data.gamesPlayed.push(id);
+                if (type === "anime" && data[bucket][id] >= 600 && !data.animeWatched.includes(id)) data.animeWatched.push(id);
+                if (data.dailySeconds[today] >= 600 && data.lastStreakDate !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    const yesterdayKey = [yesterday.getFullYear(), String(yesterday.getMonth() + 1).padStart(2, "0"), String(yesterday.getDate()).padStart(2, "0")].join("-");
+                    data.streak = data.lastStreakDate === yesterdayKey ? (Number(data.streak) || 0) + 1 : 1;
+                    data.lastStreakDate = today;
+                }
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (error) { console.warn("GXA activity could not be saved:", error); }
+            };
+        }
+
+        // Count only real playback while the tab is visible and the video is ready.
+        setInterval(function () {
+            const anime = animeLibrary[currentAnimeIndex];
+            if (anime && video && !video.paused && !video.ended && !video.seeking && video.readyState >= 2 && document.visibilityState === "visible") {
+                window.gxaRecordActivitySecond("anime", anime.slug);
+            }
+        }, 1000);
+
+        // Save the current playback position when leaving the page.
+        window.addEventListener("pagehide", function () {
+            if (video && video.currentTime > 0) saveProgress(video.currentTime);
+        });
+    })();
+
+    loadAnime(selectedIndex);
+
+    updatePlayButtons();
+    updateVolumeIcon();
+
+});
+
+    </script>
+
+</body>
+
+</html>

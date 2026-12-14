@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070711">
+<title>Cyber World | Game👾 X Anime</title>
+<link rel="icon" type="image/png" href="images.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--cyan:#00eaff;--purple:#a855f7;--pink:#ff35c8;--dark:#070711;--muted:#aeb2ce}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--dark);scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+body{color:#f5f5ff;font-family:Rajdhani,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}
+button{font:inherit}
+.app{width:100%;height:100vh;height:100dvh;min-height:0;padding:clamp(5px,1.2vh,12px) clamp(7px,1.5vw,18px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(4px,0.8vh,9px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#20134b 0%,#0c0b20 48%,#05050d 100%)}
+.header{text-align:center;min-height:0}
+.header h1{font:800 clamp(17px,3.2vh,29px) Orbitron,sans-serif;letter-spacing:clamp(2px,.7vw,6px);color:var(--cyan);text-shadow:0 0 12px #00eaff,0 0 28px #a855f7}
+.header p{font-size:clamp(9px,1.5vh,13px);font-weight:700;letter-spacing:clamp(1px,.35vw,4px);color:var(--pink)}
+.hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,10px);min-height:0}
+.hud-box{min-width:0;text-align:center;padding:clamp(3px,.7vh,7px) 2px;background:#111121e8;border:1px solid #00eaff55;border-radius:8px;box-shadow:0 0 10px #00eaff12}
+.hud-box span{display:block;color:var(--muted);font-size:clamp(8px,1.35vh,12px);font-weight:700;letter-spacing:1px}
+.hud-box strong{display:block;color:var(--cyan);font:700 clamp(12px,2.3vh,20px) Orbitron,sans-serif;margin-top:2px;white-space:nowrap}
+.game-area{position:relative;min-height:0;min-width:0;overflow:hidden;border:1px solid var(--cyan);border-radius:clamp(7px,1.4vh,14px);background:#080b20;box-shadow:0 0 14px #00eaff38,0 0 32px #a855f722;display:flex;align-items:center;justify-content:center}
+#gameCanvas{display:block;width:100%;height:100%;object-fit:contain;background:#080b20;touch-action:none}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(7px,2vw,18px);background:#03030fdc;backdrop-filter:blur(5px);z-index:5;overflow:auto}
+.overlay.active{display:flex}
+.menu-box{width:min(420px,94%);max-height:100%;overflow:auto;padding:clamp(13px,3vh,28px) clamp(12px,3vw,24px);text-align:center;background:linear-gradient(145deg,#17132d,#0b1024);border:1px solid var(--cyan);border-radius:14px;box-shadow:0 0 24px #00eaff30}
+.menu-box h2{font:800 clamp(19px,3.4vh,30px) Orbitron,sans-serif;color:var(--cyan);text-shadow:0 0 12px var(--cyan);margin-bottom:7px}
+.menu-box h3{font:700 clamp(10px,1.7vh,14px) Orbitron,sans-serif;color:var(--pink);letter-spacing:1px;margin-bottom:10px}
+.menu-box p{color:#c4c6dc;font-size:clamp(12px,1.9vh,16px);margin:5px 0}
+.menu-box button{display:block;width:min(230px,100%);margin:clamp(9px,1.8vh,16px) auto 0;padding:clamp(8px,1.5vh,12px) 14px;border:0;border-radius:7px;background:linear-gradient(90deg,var(--cyan),#65ffdc);color:#050510;font:800 clamp(10px,1.7vh,13px) Orbitron,sans-serif;letter-spacing:1px;cursor:pointer}
+.menu-box button.secondary{background:linear-gradient(90deg,var(--purple),var(--pink));color:white}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:0}
+.move-controls{display:flex;gap:clamp(7px,2vw,14px)}
+.control-btn{min-width:clamp(46px,8vh,66px);height:clamp(37px,7vh,58px);padding:4px 12px;border:1px solid var(--cyan);border-radius:10px;background:#111121;color:var(--cyan);font:800 clamp(13px,2vh,17px) Orbitron,sans-serif;box-shadow:0 0 10px #00eaff22;touch-action:none;user-select:none;-webkit-user-select:none}
+.control-btn:active,.control-btn.pressed{background:var(--cyan);color:#050510}
+#jumpBtn{min-width:clamp(75px,14vw,110px);background:linear-gradient(90deg,var(--purple),var(--pink));border:0;color:white}
+#pauseBtn{min-width:clamp(48px,8vh,68px);border-color:var(--pink);color:var(--pink)}
+.footer{text-align:center;color:var(--muted);font-size:clamp(8px,1.35vh,12px);letter-spacing:.5px;line-height:1.2}
+@media (max-width:600px){.app{padding:5px 6px;gap:4px}.header p{letter-spacing:1.5px}.hud{gap:4px}.hud-box{border-radius:6px}.controls{gap:6px}.control-btn{border-radius:8px}}
+@media (max-height:440px){.app{padding:3px 7px;gap:3px}.header h1{font-size:16px}.header p{display:none}.hud-box{padding:2px}.hud-box span{font-size:8px}.hud-box strong{font-size:12px;margin-top:0}.control-btn{height:32px;min-width:42px}.footer{font-size:8px}.menu-box{padding:8px}.menu-box button{margin-top:6px;padding:7px}}
+@media (min-width:900px){.app{max-width:1500px;margin:auto}.controls{justify-content:center;gap:28px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="header"><h1>CYBER WORLD</h1><p>NEON PLATFORMER ADVENTURE</p></header>
+<section class="hud" aria-label="Game statistics">
+<div class="hud-box"><span>SCORE</span><strong id="score">0</strong></div>
+<div class="hud-box"><span>COINS</span><strong id="coins">0</strong></div>
+<div class="hud-box"><span>LIVES</span><strong id="lives">3</strong></div>
+<div class="hud-box"><span>LEVEL</span><strong id="level">1</strong></div>
+<div class="hud-box"><span>BEST</span><strong id="best">0</strong></div>
+</section>
+<section class="game-area" id="gameArea">
+<canvas id="gameCanvas" width="1000" height="600" aria-label="Cyber World platform game">Your browser does not support canvas.</canvas>
+<div class="overlay active" id="startScreen"><div class="menu-box"><h2>CYBER WORLD</h2><h3>PLATFORMER ADVENTURE</h3><p>Jump across neon platforms.</p><p>Collect coins, avoid bots and reach the portal.</p><button id="startBtn">START GAME</button></div></div>
+<div class="overlay" id="pauseScreen"><div class="menu-box"><h2>GAME PAUSED</h2><p>Take a break, runner.</p><button id="resumeBtn">RESUME</button><button class="secondary" id="pauseRestartBtn">RESTART</button></div></div>
+<div class="overlay" id="gameOverScreen"><div class="menu-box"><h2>GAME OVER</h2><p>Your score: <strong id="finalScore">0</strong></p><button id="restartBtn">PLAY AGAIN</button></div></div>
+<div class="overlay" id="levelCompleteScreen"><div class="menu-box"><h2>LEVEL COMPLETE!</h2><p>Portal reached. Ready for the next zone?</p><button id="nextLevelBtn">NEXT LEVEL</button></div></div>
+</section>
+<section class="controls" aria-label="Touch controls">
+<div class="move-controls"><button class="control-btn" id="leftBtn" aria-label="Move left">◀</button><button class="control-btn" id="rightBtn" aria-label="Move right">▶</button></div>
+<button class="control-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+<button class="control-btn" id="jumpBtn">JUMP</button>
+</section>
+<footer class="footer">MOVE: A / D OR ← / → &nbsp; • &nbsp; JUMP: SPACE / ↑ &nbsp; • &nbsp; PAUSE: ESC / Ⅱ</footer>
+</main>
+<script>
+"use strict";
+const canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+const ui={score:$("score"),coins:$("coins"),lives:$("lives"),level:$("level"),best:$("best"),final:$("finalScore")};
+const screens={start:$("startScreen"),pause:$("pauseScreen"),over:$("gameOverScreen"),complete:$("levelCompleteScreen")};
+const W=canvas.width,H=canvas.height;
+const STORAGE_KEY="cyberPlatformerBest";
+let best=0;try{best=Number(localStorage.getItem(STORAGE_KEY))||0}catch(e){}
+let score=0,coins=0,lives=3,level=1,worldWidth=3800,cameraX=0;
+let platforms=[],items=[],enemies=[],particles=[];
+let running=false,paused=false,raf=0,lastTime=0,elapsed=0;
+const input={left:false,right:false,jump:false};
+const player={x:75,y:400,w:34,h:48,vx:0,vy:0,speed:310,gravity:1750,jump:-650,onGround:false,invuln:0,facing:1};
+ui.best.textContent=best;
+function showScreen(name){Object.entries(screens).forEach(([key,el])=>el.classList.toggle("active",key===name))}
+function updateHUD(){ui.score.textContent=score;ui.coins.textContent=coins;ui.lives.textContent=lives;ui.level.textContent=level;ui.best.textContent=best}
+function saveBest(){if(score>best){best=score;try{localStorage.setItem(STORAGE_KEY,String(best))}catch(e){} }updateHUD()}
+function makePlatform(x,y,w,h=H-y){platforms.push({x,y,w,h})}
+function generateWorld(){
+ platforms=[];items=[];enemies=[];particles=[];cameraX=0;worldWidth=3600+level*500;
+ makePlatform(0,500,540,100);
+ let x=540,previousY=500;
+ while(x<worldWidth-550){
+  const gap=65+Math.random()*45,w=175+Math.random()*130;
+  x+=gap;
+  const y=Math.max(335,Math.min(455,previousY+(Math.random()-.5)*95));
+  makePlatform(x,y,w);
+  for(let i=0;i<3;i++)items.push({x:x+42+i*42,y:y-35-Math.sin(i)*8,r:11,t:Math.random()*6,collected:false});
+  if(Math.random()>.42){const fx=x+25+Math.random()*55,fy=Math.max(235,y-105-Math.random()*35),fw=105+Math.random()*55;makePlatform(fx,fy,fw,15);items.push({x:fx+fw/2,y:fy-27,r:10,t:0,collected:false})}
+  if(Math.random()>.42&&w>205)enemies.push({x:x+35,y:y-30,w:30,h:30,min:x+8,max:x+w-38,v:65+level*7,dir:1,alive:true});
+  x+=w;previousY=y;
+ }
+ makePlatform(worldWidth-520,500,520,100);
+ for(let i=0;i<7;i++)items.push({x:worldWidth-420+i*43,y:455,r:11,t:0,collected:false});
+}
+function resetPlayer(){player.x=75;player.y=390;player.vx=0;player.vy=0;player.onGround=false;player.invuln=0;player.facing=1;cameraX=0}
+function startGame(newRun=true){if(raf)cancelAnimationFrame(raf);if(newRun){score=0;coins=0;lives=3;level=1}generateWorld();resetPlayer();updateHUD();running=true;paused=false;elapsed=0;lastTime=0;input.jump=false;showScreen(null);raf=requestAnimationFrame(loop)}
+function restart(){startGame(true)}
+function pauseGame(){if(!running||paused)return;paused=true;running=false;if(raf)cancelAnimationFrame(raf);showScreen("pause")}
+function resumeGame(){if(!paused)return;paused=false;running=true;lastTime=0;showScreen(null);raf=requestAnimationFrame(loop)}
+function finishLevel(){if(!running)return;running=false;if(raf)cancelAnimationFrame(raf);saveBest();showScreen("complete")}
+function gameOver(){running=false;paused=false;if(raf)cancelAnimationFrame(raf);saveBest();ui.final.textContent=score;showScreen("over")}
+function hitPlayer(){if(player.invuln>0||!running)return;lives--;updateHUD();if(lives<=0){gameOver();return}player.x=Math.max(40,player.x-100);player.y=300;player.vx=0;player.vy=0;player.invuln=1.7}
+function rectHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function addBurst(x,y,color){for(let i=0;i<10;i++)particles.push({x,y,vx:(Math.random()-.5)*230,vy:(Math.random()-.5)*230,life:.45+Math.random()*.35,max:.8,color})}
+function update(dt){
+ elapsed+=dt;if(player.invuln>0)player.invuln=Math.max(0,player.invuln-dt);
+ player.vx=(input.right?1:0)-(input.left?1:0);player.vx*=player.speed;if(player.vx)player.facing=Math.sign(player.vx);
+ player.x=Math.max(0,Math.min(worldWidth-player.w,player.x+player.vx*dt));
+ if(input.jump&&player.onGround){player.vy=player.jump;player.onGround=false}input.jump=false;
+ const oldBottom=player.y+player.h;player.vy=Math.min(950,player.vy+player.gravity*dt);player.y+=player.vy*dt;player.onGround=false;
+ if(player.vy>=0){for(const p of platforms){const overlap=player.x+player.w>p.x&&player.x<p.x+p.w;const crossed=oldBottom<=p.y+4&&player.y+player.h>=p.y;if(overlap&&crossed){player.y=p.y-player.h;player.vy=0;player.onGround=true}}}
+ if(player.y>H+120){hitPlayer();if(running){player.y=280;player.vy=0}}
+ for(const c of items){if(c.collected)continue;c.t+=dt*4;const dx=player.x+player.w/2-c.x,dy=player.y+player.h/2-c.y;if(dx*dx+dy*dy<29*29){c.collected=true;coins++;score+=10;addBurst(c.x,c.y,"#ffe45e");updateHUD()}}
+ for(const e of enemies){if(!e.alive)continue;e.x+=e.v*e.dir*dt;if(e.x<e.min){e.x=e.min;e.dir=1}if(e.x>e.max){e.x=e.max;e.dir=-1}
+  if(rectHit(player,e)){const wasAbove=oldBottom<=e.y+9&&player.vy>0;if(wasAbove){e.alive=false;player.vy=-360;score+=25;addBurst(e.x+e.w/2,e.y,"#ff35c8");updateHUD()}else hitPlayer()}}
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.vx*=.98;p.vy*=.98}particles=particles.filter(p=>p.life>0);
+ cameraX=Math.max(0,Math.min(worldWidth-W,player.x-W*.35));
+ if(player.x+player.w>=worldWidth-175)finishLevel();
+}
+function drawBackground(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#080b2a");g.addColorStop(.58,"#171044");g.addColorStop(1,"#35145a");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let i=0;i<75;i++){const x=((i*173-cameraX*.13)%W+W)%W,y=(i*79)%300;ctx.fillStyle="rgba(255,255,255,.65)";ctx.fillRect(x,y,2,2)}
+ for(let i=0;i<18;i++){const bx=i*100-(cameraX*.32%100),bh=100+(i*37%140);ctx.fillStyle="#10132f";ctx.fillRect(bx,500-bh,76,bh);for(let j=0;j<4;j++){ctx.fillStyle=j%2?"#a855f7":"#00eaff";ctx.fillRect(bx+12+(j%2)*28,390-j*24,8,12)}}
+ ctx.save();ctx.fillStyle="#a855f7";ctx.shadowColor="#a855f7";ctx.shadowBlur=32;ctx.beginPath();ctx.arc(790,112,38,0,Math.PI*2);ctx.fill();ctx.restore();
+}
+function drawPlatforms(){for(const p of platforms){const x=p.x-cameraX;if(x+p.w<0||x>W)continue;ctx.fillStyle="#171b43";ctx.fillRect(x,p.y,p.w,p.h);ctx.save();ctx.fillStyle="#00eaff";ctx.shadowColor="#00eaff";ctx.shadowBlur=12;ctx.fillRect(x,p.y,p.w,5);ctx.restore();ctx.strokeStyle="#a855f780";ctx.lineWidth=2;ctx.strokeRect(x,p.y+7,p.w,Math.min(10,p.h-7))}}
+function drawCoins(){for(const c of items){if(c.collected)continue;const x=c.x-cameraX;if(x<-20||x>W+20)continue;ctx.save();ctx.translate(x,c.y+Math.sin(c.t)*3);ctx.scale(Math.max(.2,Math.abs(Math.cos(c.t))),1);ctx.fillStyle="#ffe45e";ctx.shadowColor="#ffe45e";ctx.shadowBlur=16;ctx.beginPath();ctx.ellipse(0,0,c.r*.65,c.r,0,0,Math.PI*2);ctx.fill();ctx.restore()}}
+function drawEnemies(){for(const e of enemies){if(!e.alive)continue;const x=e.x-cameraX;ctx.save();ctx.fillStyle="#ff35c8";ctx.shadowColor="#ff35c8";ctx.shadowBlur=15;ctx.beginPath();ctx.roundRect(x,e.y,e.w,e.h,8);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#fff";ctx.fillRect(x+6,e.y+8,6,6);ctx.fillRect(x+19,e.y+8,6,6);ctx.fillStyle="#10152e";ctx.fillRect(x+8,e.y+10,3,3);ctx.fillRect(x+21,e.y+10,3,3);ctx.restore()}}
+function drawPlayer(){const x=player.x-cameraX;ctx.save();if(player.invuln>0&&Math.floor(elapsed*13)%2===0)ctx.globalAlpha=.35;ctx.fillStyle="#00eaff";ctx.shadowColor="#00eaff";ctx.shadowBlur=20;ctx.beginPath();ctx.roundRect(x,player.y,player.w,player.h,8);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#10213c";ctx.fillRect(x+5,player.y+9,player.w-10,18);ctx.fillStyle="#fff";const eye=player.facing===1?0:-3;ctx.fillRect(x+10+eye,player.y+14,5,6);ctx.fillRect(x+21+eye,player.y+14,5,6);ctx.fillStyle="#a855f7";ctx.fillRect(x+4,player.y+42,10,6);ctx.fillRect(x+20,player.y+42,10,6);ctx.restore()}
+function drawFinish(){const x=worldWidth-180-cameraX;ctx.save();ctx.fillStyle="#d9faff";ctx.shadowColor="#00eaff";ctx.shadowBlur=18;ctx.fillRect(x,330,9,170);ctx.fillStyle="#ff35c8";ctx.beginPath();ctx.moveTo(x+9,330);ctx.lineTo(x+85,355+Math.sin(elapsed*3)*5);ctx.lineTo(x+9,380);ctx.fill();ctx.fillStyle="#00eaff";ctx.fillRect(x-14,495,38,7);ctx.restore()}
+function drawParticles(){for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x-cameraX,p.y,3.5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
+function render(){ctx.clearRect(0,0,W,H);drawBackground();drawPlatforms();drawCoins();drawFinish();drawEnemies();drawParticles();if(running||paused)drawPlayer()}
+function loop(time){if(!running)return;const dt=Math.min((time-lastTime)/1000||0,0.033);lastTime=time;update(dt);render();if(running)raf=requestAnimationFrame(loop)}
+function bindHold(button,key){const el=$(button);const down=e=>{e.preventDefault();input[key]=true;el.classList.add("pressed");try{el.setPointerCapture(e.pointerId)}catch(err){}};const up=e=>{e.preventDefault();input[key]=false;el.classList.remove("pressed")};el.addEventListener("pointerdown",down);["pointerup","pointercancel","lostpointercapture","pointerleave"].forEach(type=>el.addEventListener(type,up))}
+bindHold("leftBtn","left");bindHold("rightBtn","right");
+$("jumpBtn").addEventListener("pointerdown",e=>{e.preventDefault();input.jump=true;$("jumpBtn").classList.add("pressed")});
+["pointerup","pointercancel","pointerleave"].forEach(t=>$("jumpBtn").addEventListener(t,()=> $("jumpBtn").classList.remove("pressed")));
+$("startBtn").addEventListener("click",()=>startGame(true));$("restartBtn").addEventListener("click",()=>startGame(true));$("pauseRestartBtn").addEventListener("click",()=>startGame(true));$("resumeBtn").addEventListener("click",resumeGame);$("nextLevelBtn").addEventListener("click",()=>{level++;generateWorld();resetPlayer();updateHUD();running=true;paused=false;lastTime=0;showScreen(null);raf=requestAnimationFrame(loop)});$("pauseBtn").addEventListener("click",()=>paused?resumeGame():pauseGame());
+window.addEventListener("keydown",e=>{const keys=["ArrowLeft","ArrowRight","ArrowUp","Space","KeyA","KeyD","Escape"];if(keys.includes(e.code))e.preventDefault();if(e.code==="ArrowLeft"||e.code==="KeyA")input.left=true;if(e.code==="ArrowRight"||e.code==="KeyD")input.right=true;if((e.code==="Space"||e.code==="ArrowUp")&&!e.repeat)input.jump=true;if(e.code==="Escape"){if(running)pauseGame();else if(paused)resumeGame()}},{passive:false});
+window.addEventListener("keyup",e=>{if(e.code==="ArrowLeft"||e.code==="KeyA")input.left=false;if(e.code==="ArrowRight"||e.code==="KeyD")input.right=false});
+window.addEventListener("blur",()=>{input.left=false;input.right=false;if(running)pauseGame()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)pauseGame()});
+
+// =====================================
+// GAME X ANIME - SHARED ACTIVITY TRACKER
+// =====================================
+(function setupGXAActivityTracker(){
+ const STORAGE_KEY="gxaActivityData";
+ const GAME_ID="cyber-world";
+ function getLocalDate(){
+  const d=new Date();
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+ }
+ function loadActivityData(){
+  const empty={gamesPlayed:[],animeWatched:[],dailySeconds:{},gameSeconds:{},animeSeconds:{},streak:0,lastStreakDate:""};
+  try{
+   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+   if(!saved||typeof saved!=="object")return empty;
+   return {
+    ...empty,...saved,
+    gamesPlayed:Array.isArray(saved.gamesPlayed)?saved.gamesPlayed:[],
+    animeWatched:Array.isArray(saved.animeWatched)?saved.animeWatched:[],
+    dailySeconds:saved.dailySeconds&&typeof saved.dailySeconds==="object"?saved.dailySeconds:{},
+    gameSeconds:saved.gameSeconds&&typeof saved.gameSeconds==="object"?saved.gameSeconds:{},
+    animeSeconds:saved.animeSeconds&&typeof saved.animeSeconds==="object"?saved.animeSeconds:{}
+   };
+  }catch(error){return empty}
+ }
+ // Keep the shared API compatible with Bird Hunt and Space Explorer.
+ if(typeof window.gxaRecordActivitySecond!=="function"){
+  window.gxaRecordActivitySecond=function(type,id){
+   if(type!=="game"&&type!=="anime")return;
+   if(typeof id!=="string"||!id)return;
+   const data=loadActivityData(),today=getLocalDate();
+   const bucket=type==="game"?"gameSeconds":"animeSeconds";
+   data[bucket][id]=(Number(data[bucket][id])||0)+1;
+   data.dailySeconds[today]=(Number(data.dailySeconds[today])||0)+1;
+   if(type==="game"&&data[bucket][id]>=600&&!data.gamesPlayed.includes(id))data.gamesPlayed.push(id);
+   if(type==="anime"&&data[bucket][id]>=600&&!data.animeWatched.includes(id))data.animeWatched.push(id);
+   if(data.dailySeconds[today]>=600&&data.lastStreakDate!==today){
+    const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+    const yesterdayKey=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,"0"),String(yesterday.getDate()).padStart(2,"0")].join("-");
+    data.streak=data.lastStreakDate===yesterdayKey?(Number(data.streak)||0)+1:1;
+    data.lastStreakDate=today;
+   }
+   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(error){}
+  };
+ }
+ // Count only while the game is actively running in a visible tab.
+ setInterval(function(){
+  if(running&&!paused&&document.visibilityState==="visible"){
+   window.gxaRecordActivitySecond("game",GAME_ID);
+  }
+ },1000);
+})();
+
+generateWorld();render();updateHUD();
+</script>
+</body>
+</html>

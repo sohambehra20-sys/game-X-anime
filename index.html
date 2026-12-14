@@ -1,0 +1,4383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Game👾 X Anime</title>
+            <link rel="icon" type="image/png" href="images.png">
+     <link
+ rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;500;600;700&family=Exo+2:wght@400;500;
+600;700;800&family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Oxanium:wght@400;500;600;700;800&family=Rajdhani:wght@400;
+500;600;700&family=Teko:wght@400;500;600;700&display=swap"
+ rel="stylesheet">
+
+<style>
+/* =====================================
+   GAME X ANIME - CYBERPUNK HUD LOADER
+===================================== */
+#cyberLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #03030a;
+    color: white;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+#cyberLoader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* GRID BACKGROUND */
+.cyber-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,.12) 1px, transparent 1px);
+    background-size: 45px 45px;
+    transform: perspective(500px) rotateX(55deg) scale(2);
+    transform-origin: center bottom;
+    animation: gridMove 5s linear infinite;
+    mask-image: linear-gradient(to top, black, transparent 85%);
+}
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 45px; }
+}
+/* MAIN CONTENT */
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 500px);
+    text-align: center;
+    font-family: 'Chakra Petch',sans-serif;
+}
+/* HUD TOP */
+.hud-top {
+    color: #ff00d4;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px #ff00d4;
+}
+/* LOADER RING */
+.loader-ring {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 30px;
+    border: 3px solid transparent;
+    border-top-color: #00f7ff;
+    border-right-color: #ff00d4;
+    border-bottom-color: #00f7ff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow:
+        0 0 15px #00f7ff,
+        inset 0 0 15px rgba(0,255,255,.2);
+    animation: ringSpin 3s linear infinite;
+}
+.ring-inner {
+    width: 95px;
+    height: 95px;
+    border: 2px dashed #ff00d4;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 15px #ff00d4;
+    animation: ringSpin 5s linear infinite reverse;
+}
+.ring-inner span {
+    color: #fff;
+    font-size: 25px;
+    font-weight: 900;
+    text-shadow: 0 0 12px #00f7ff;
+}
+@keyframes ringSpin {
+    to { transform: rotate(360deg); }
+}
+/* GLITCH TITLE */
+.glitch-title {
+    position: relative;
+    font-size: clamp(27px, 6vw, 48px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 0 10px #00f7ff;
+}
+.glitch-title::before,
+.glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+}
+.glitch-title::before {
+    color: #00f7ff;
+    animation: glitchOne 2s infinite;
+}
+.glitch-title::after {
+    color: #ff00d4;
+    animation: glitchTwo 2s infinite;
+}
+@keyframes glitchOne {
+    0%, 90%, 100% {
+        clip-path: inset(0 0 100% 0);
+    }
+    92% {
+        clip-path: inset(15% 0 65% 0);
+        transform: translateX(-4px);
+    }
+    96% {
+        clip-path: inset(65% 0 15% 0);
+        transform: translateX(4px);
+    }
+}
+@keyframes glitchTwo {
+    0%, 88%, 100% {
+        clip-path: inset(100% 0 0 0);
+    }
+    91% {
+        clip-path: inset(40% 0 40% 0);
+        transform: translateX(4px);
+    }
+    95% {
+        clip-path: inset(75% 0 5% 0);
+        transform: translateX(-4px);
+    }
+}
+/* SUBTITLE */
+.loader-subtitle {
+    color: #00f7ff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin: 15px 0 35px;
+}
+/* PROGRESS BAR */
+.loading-bar {
+    width: 100%;
+    height: 7px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(0,255,255,.5);
+    overflow: hidden;
+}
+#loadingProgress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f7ff, #ff00d4);
+    box-shadow: 0 0 15px #00f7ff;
+    transition: width .1s linear;
+}
+/* LOADING INFO */
+.loading-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #00f7ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+/* STATUS */
+.hud-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #00ff9d;
+}
+/* BOTTOM */
+.loader-bottom {
+    position: absolute;
+    bottom: 25px;
+    color: rgba(255,255,255,.45);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+.loader-bottom span {
+    color: #ff00d4;
+}
+.particle-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+.cyber-particle {
+    position: absolute;
+    bottom: -15px;
+    width: 1.5px;
+    height: 1.5px;
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    opacity: 0;
+}
+.cyber-particle.red {
+    background: #ff3860;
+    box-shadow:
+        0 0 8px #ff1744,
+        0 0 18px #ff1744;
+}
+.cyber-particle.green {
+    background: #5bffa5;
+    box-shadow:
+        0 0 8px #00ff73,
+        0 0 18px #00ff73;
+}
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) translateX(0) scale(.5);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50vh) translateX(25px) scale(1.2);
+        opacity: .8;
+    }
+    85% {
+        opacity: .7;
+    }
+    100% {
+        transform: translateY(-110vh) translateX(-20px) scale(.4);
+        opacity: 0;
+    }
+}
+         @keyframes pageLoad {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+             background:
+        radial-gradient(circle at 20% 30%, #bcaaff67 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, #ff9edd65 0%, transparent 35%),
+        linear-gradient(135deg, #14143d, #160843, #0b0b48);
+    border-bottom: 1px solid rgba(0, 234, 255, 0.497);
+     transition:
+                background-image 0.5s ease,
+                color 0.5s ease;
+            animation: pageLoad 1s ease-in;
+} 
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+        .gxa-header {
+            background: linear-gradient(135deg,rgb(43, 66, 69),rgb(41, 22, 54),rgb(50, 49, 32));
+            backdrop-filter: blur(5px);
+            margin: 0;
+            text-align: center;
+            color: rgb(243, 243, 243);
+            font-family: 'Audiowide',sans-serif;
+            padding: 25px;
+            font-size: 50px; }
+
+/* MAIN NAVIGATION */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+/* GLASS NAVIGATION */
+.nav-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(700px, 95%);
+    padding: 6px;
+    border-radius: 50px;
+    background: rgba(127, 155, 255, 0.444);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(236, 238, 238, 0.15);
+    box-shadow:
+        0 0 25px rgba(132, 255, 195, 0.59),
+        inset 0 1px 2px rgba(255, 255, 255, 0.12);
+}
+.nav-glider {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 0;
+    height: calc(100% - 12px);
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        rgba(91, 239, 255, 0.539),
+        rgba(109, 247, 157, 0.588)
+    );
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 255, 234, 0.644);
+    transition: transform 0.4s ease, width 0.4s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+/* NAVIGATION LINKS */
+.nav-menu a {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 13px 5px;
+    border-radius: 50px;
+    transition: color 0.3s;
+}
+/* ACTIVE LINK */
+.nav-menu a.active {
+    color: #ffffff;
+}
+/* HOVER */
+.nav-menu a:hover {
+    color: #00ddff;
+}
+
+        section {
+            padding: 50px 15px;
+            min-height: 250px;
+            text-align: center;}
+        p {
+            text-align: center;
+            color: #11c1d8;
+            font-size: 25px; }
+
+        h2 {
+            text-align: center;
+            color: #c000ff; }
+
+        #home {
+            min-height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .home-content {
+            max-width: 800px;
+            width: 90%;
+            margin: auto;
+            padding: 40px;
+            background: transparent;
+            border: 2px solid rgba(255, 242, 102, 0.876);
+            border-radius: 0;
+            box-shadow:
+                0 10px 30px rgba(255, 148, 33, 0.694);
+            backdrop-filter: blur(5px);
+        }
+        #home-image {
+            width: 400px;
+            height: 200px;
+            object-fit: cover ;
+            border-radius: 0;
+            border: 2px solid rgb(0, 255, 123);
+            box-shadow: 0 0 55px rgb(0, 179, 255);
+            margin-bottom: 20px;
+            transition: opacity 0.5s;
+        }
+        .cyber-title {
+            font-size: 40px;
+            color: white;
+            text-shadow: 0 0 12px rgba(0, 255, 128, 0.865);
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        .cyber-title span {
+            color: #00e5ff;
+        }
+        .cyber-title strong {
+            color: #00ffa6;
+            text-shadow: 5px 0 12px rgba(0, 255, 242, 0.856);
+        }  
+.gxa-logo {
+    font-size: 70px;
+    text-shadow: 0 0 12px rgba(255, 0, 255, 0.841);
+}
+.gxa {
+    font-size: 50px;
+    color:#00ff99dd;
+    text-shadow: 0 5px 10px rgba(0, 255, 217, 0.742);
+}
+.hero-tag {
+    color: rgb(0, 255, 170);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00ff8c;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #00ff8c;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    50% { opacity: .25; }
+}    
+/* DESCRIPTION */
+#home p {
+    color: #cfcfcf;
+    font-size: 20px;
+    line-height: 1.9;
+    max-width: 600px;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 40px;
+    margin-left: 12%;
+    font-family: 'Teko',sans-serif;
+}
+        /* HOME BUTTONS */
+        #home a {
+            padding: 12px 25px;
+            position: relative;
+            margin: 5px;
+            text-decoration: none;
+            border: none;
+            border-radius: 0;
+            background: linear-gradient(135deg, rgb(32, 21, 39), rgb(9, 25, 52));
+            color: white;
+            border: 2px solid rgb(0, 221, 241);
+            font-size: 18px;
+            font-family: 'Orbitron',sans-serif;
+            letter-spacing: 1px;
+            font-weight: bold;
+            cursor: pointer;
+            transition:
+                transform 03s,
+                background-color 0.3s;
+        }
+        #home a:hover {
+            background: linear-gradient(135deg,rgb(80, 255, 191),rgb(81, 177, 255));
+            color: #0022ff;
+            transform: scale(1.3); }
+
+
+/* MAIN SECTION */
+.anime-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 25px;
+    box-shadow: 0 0 12px rgb(0, 255, 166);
+    border: 3px solid rgba(84, 255, 133, 0.71);
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+.section-heading h2 {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 13px 0;
+    font-family: 'Audiowide',monospace;
+}
+.span-head {
+    color: rgb(0, 255, 157);
+    text-shadow: 0 0 12px rgb(0, 208, 255);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 13px 0;
+font-family: 'Audiowide',monospace;
+}
+.section-heading p {
+    color: rgb(181, 176, 176);
+    font-size: 15px;
+    font-family: 'Chakra Petch','Michroma';
+}
+/* SEARCH */
+.anime-search {
+    max-width: 550px;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid rgba(0, 179, 255, 0.585);
+    border-radius: 0;
+    background: linear-gradient(135deg,rgba(13, 7, 33, 0.859),rgba(26, 45, 41, 0.658));
+    color: white;
+}
+.anime-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+}
+.anime-search input::placeholder {
+    color: rgb(214, 210, 210);
+}
+/* FILTER BUTTONS */
+.genre-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 40px;
+}
+.genre-btn {
+    padding: 10px 20px;
+    border: 1px solid rgba(0, 234, 255, .35);
+    border-radius: 6px;
+    background: linear-gradient(123deg,rgb(16, 15, 15),rgb(25, 25, 29));
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+.genre-btn:hover,
+.genre-btn.active {
+    background:  rgba(0, 255, 179, 0.889);
+    color: #070711;
+    box-shadow: 0 0 15px rgba(0, 255, 195, 0.35);
+}
+/* ANIME CARDS */
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.anime-card {
+    overflow: hidden;
+    background: rgb(29, 17, 32);
+    border: 1px solid rgb(132, 0, 255);
+    box-shadow: 0 0 12px gold;
+    border-radius: 12px;
+    transition: .3s;
+}
+.anime-card:hover {
+    transform: translateY(-7px);
+    border-color: rgb(0, 255, 187);
+    box-shadow: 0 8px 28px rgba(0, 234, 255, .12);
+}
+.anime-cover {
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+}
+.anime-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .55));
+}
+.anime-cover h3 {
+    z-index: 1;
+    font-size: 22px;
+    text-shadow: 0 0 12px black;
+    text-align: center;
+}
+.anime-cover i {
+    z-index: 1;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+.anime-number {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 2;
+    font-size: 20px;
+    color: white;
+}
+.cover-one {
+    background: linear-gradient(135deg, #f97316, #991b1b, #17102e);
+}
+.cover-two {
+    background: linear-gradient(135deg, #0e7490, #1d4ed8, #17102e);
+}
+.cover-three {
+    background: linear-gradient(135deg, #dc2626, #7e22ce, #17102e);
+}
+.cover-four {
+    background: linear-gradient(135deg, #334155, #111827, #7e22ce);
+}
+.cover-five {
+   
+    background: linear-gradient(135deg, rgb(65, 23, 23),rgb(224, 54, 54),rgb(132, 74, 198));
+}
+.cover-six {
+    background: linear-gradient(135deg, #747336, #4a2507, #642727);
+}
+.anime-info {
+    padding: 20px;
+}
+.anime-category {
+    font-size: 10px;
+    color: rgb(255, 0, 179);
+    letter-spacing: 1.5px;
+}
+.anime-info h3 {
+    color: white;
+    font-size: 21px;
+    margin: 10px 0;
+    font-family: cursive;
+}
+.anime-info p {
+    min-height: 48px;
+    color: rgb(167, 167, 167);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+    font-family: 'Michroma',monospace;
+}
+.anime-details {
+    width: 100%;
+    margin-top: 15px;
+    padding: 11px;
+    border: 1px solid rgba(0, 255, 153, 0.579);
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+.anime-details:hover {
+    background:  rgb(13, 234, 145);
+    box-shadow: 0 0 15px rgba(168, 85, 247, .4);
+}
+.no-anime {
+    display: none;
+    text-align: center;
+    color: grey;
+    padding: 35px;
+}
+.no-anime i {
+    color: rgb(223, 18, 168);
+    margin-right: 8px;
+}
+/* MODAL */
+.anime-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .8);
+    backdrop-filter: blur(8px);
+}
+.anime-modal.active {
+    display: flex;
+}
+.anime-modal-box {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    padding: 35px;
+    border: 1px solid rgb(0, 255, 145);
+    border-radius: 12px;
+    background: #111121;
+    box-shadow: 0 0 30px rgba(0, 234, 255, .15);
+}
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+.section-tag {
+
+    color:  rgb(0, 255, 162);
+    font-family: 'Audiowide',sans-serif;
+    font-size: 20px;
+    font-weight: bolder;
+}
+.anime-modal-box h2 {
+    color: rgb(0, 255, 162);
+    font-family: 'Audiowide', sans-serif;
+    text-align: left;
+    font-size: 30px;
+    margin: 18px 0;
+    word-spacing: 0.5;
+}
+.anime-modal-box p {
+    color: rgb(168, 168, 168);
+    line-height: 1.8;
+    font-size: 16px;
+    font-family: cursive;
+}
+.modal-genre {
+    margin: 20px 0;
+    color: white;
+    font-size: 18px;
+    font-family: 'Orbitron',sans-serif;
+}
+.modal-genre span {
+    color: rgb(0, 255, 170);
+    font-size: 18px;
+    font-family: 'Oxanium',sans-serif;
+}
+.primary-btn {
+ background: linear-gradient(135deg, rgb(0, 243, 130),rgba(0, 238, 255, 0.765),rgb(123, 165, 50));
+ border-radius: 10px;
+ border: 2px solid rgb(0, 255, 234);
+ height: 40px;
+ width: 90px;
+ padding: 10px 10px;
+ color: white;
+ font-size: 13px;
+ font-family: 'Michroma',monospace;
+}
+/*=====================
+CYBERPUNK WATCH BUTTON
+====================*/
+.watch-video-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 180px;
+    padding: 12px 17px;
+    margin-top: 10px;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    background: linear-gradient(
+        120deg,
+        rgba(0, 234, 255, 0.13),
+        rgba(168, 85, 247, 0.18)
+    );
+    color: #00eaff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 0 8px rgba(0, 234, 255, 0.25),
+        inset 0 0 10px rgba(0, 234, 255, 0.05);
+    transition: all 0.3s ease;
+}
+/* Play Icon */
+
+.watch-video-btn i:first-child {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+/* Arrow Icon */
+.watch-video-btn .btn-arrow {
+    font-size: 11px;
+    color: #a855f7;
+    transition: transform 0.3s ease;
+}
+/* Hover Effect */
+.watch-video-btn:hover {
+    color: #070711;
+    background: linear-gradient(
+        100deg,
+        #00ffa6,
+        #3fd9ed
+    );
+    border-color: #00eaff;
+    box-shadow:
+        0 0 10px #00ffbf,
+        0 0 22px rgba(85, 225, 247, 0.55);
+    transform: translateY(3px);
+}
+.watch-video-btn:hover i {
+    color: #070711;
+}
+.watch-video-btn:hover i:first-child {
+    transform: scale(1.2);
+}
+.watch-video-btn:hover .btn-arrow {
+    transform: translate(3px, -3px);
+}
+/* Click Effect */
+.watch-video-btn:active {
+    transform: scale(0.96);
+}
+/* Keyboard Accessibility */
+.watch-video-btn:focus-visible {
+    outline: 2px solid #ff35c8;
+    outline-offset: 4px;
+}
+.anime-cover {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+    border-radius: 15px;
+}
+/* Anime Poster Image */
+.anime-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s ease;
+}
+/* Image Hover Effect */
+.anime-card:hover .anime-cover img {
+    transform: scale(1.08);
+}
+/* Text above image */
+.anime-cover .anime-number,
+.anime-cover i,
+.anime-cover h3 {
+    z-index: 2;
+}
+       
+       footer {
+    padding: 30px 8% 25px;
+    text-align: center;
+    background: #05050d;
+    border-top: 1px solid #00ffae81;
+    white-space: nowrap;
+    align-items: center;
+}
+footer p {
+    color: white;
+    font-size: 25px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    font-family: 'Audiowide',monospace;
+}
+footer a {
+    text-decoration: none;
+    color: white;
+}
+footer span {
+    font-size: 30px;
+     filter: drop-shadow(0 0 10px rgba(229, 0, 229, 0.75));
+}
+footer b {
+filter: drop-shadow(0 2px 10px rgb(0, 255, 191));
+    color: #00ff73;
+}
+  .footer-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ff8070, transparent);
+    margin-bottom: 22px;
+}
+ footer small {
+    color: #77778d;
+    font-size: 13px;
+    font-family: 'Rajdhani', monospace;
+        }
+/* ==========================================
+   GAME X ANIME - LIGHT NEON GREEN CYBERPUNK
+========================================== */
+:root {
+    --ai-neon: #baffc9;
+    --ai-bright: #8cffaa;
+    --ai-soft: #dcffe5;
+    --ai-bg: #07130c;
+    --ai-panel: #0b1c12;
+    --ai-border: rgba(186, 255, 201, 0.35);
+    --ai-glow: rgba(140, 255, 170, 0.35);
+}
+/* FLOATING AI BUTTON */
+#ai-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 20%;
+    width: 55px;
+    height: 55px;
+    border: 2px solid var(--ai-neon);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #142d1d, #07130c);
+    color: var(--ai-neon);
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 9999;
+    text-shadow: 0 0 10px var(--ai-neon);
+    box-shadow:
+        0 0 10px var(--ai-glow),
+        0 0 25px rgba(140, 255, 170, 0.16);
+    transition: 0.3s ease;
+    
+}
+#ai-toggle:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 15px var(--ai-neon),
+        0 0 35px var(--ai-glow);
+}
+/* TAB BUTTONS */
+.ai-tab {
+    position: relative;
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(220, 255, 229, 0.65);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+.ai-tab:hover,
+.ai-tab.active {
+    color: var(--ai-neon);
+    text-shadow: 0 0 10px var(--ai-neon);
+}
+.ai-tab:hover {
+    transform: scale(1.1);
+}
+/* CHAT WINDOW */
+#ai-chat {
+    display: none;
+    position: fixed;
+    right: 25px;
+    bottom: 105px;
+    width: 350px;
+    height: 450px;
+    max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 130px);
+    background: linear-gradient(145deg, #0c1d13, #050e09);
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 9999;
+    border: 1px solid var(--ai-border);
+    box-shadow:
+        0 0 12px rgba(140, 255, 170, 0.2),
+        0 0 35px rgba(140, 255, 170, 0.12),
+        inset 0 0 20px rgba(186, 255, 201, 0.035);
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    backdrop-filter: blur(15px);
+}
+#ai-chat.open {
+    display: flex;
+}
+/* CHAT HEADER */
+.ai-header {
+    background: linear-gradient(135deg, #173d27, #102a1b);
+    color: var(--ai-soft);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--ai-border);
+    text-shadow: 0 0 8px rgba(186, 255, 201, 0.3);
+}
+.ai-header button {
+    background: transparent;
+    color: var(--ai-neon);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+/* HEADER TAB GROUP */
+.ai-header-tabs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 4px;
+    border-radius: 30px;
+    background: rgba(186, 255, 201, 0.07);
+    border: 1px solid var(--ai-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+/* MOVING CIRCLE */
+.ai-header-circle {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(186, 255, 201, 0.2);
+    border: 1px solid var(--ai-neon);
+    box-shadow:
+        0 0 8px var(--ai-glow),
+        0 0 17px rgba(140, 255, 170, 0.25);
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+    pointer-events: none;
+}
+/* HEADER ICON BUTTONS */
+.ai-header-tab {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    color: rgba(220, 255, 229, 0.8);
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+.ai-header-tab:hover {
+    color: var(--ai-neon);
+    transform: scale(1.08);
+    text-shadow: 0 0 8px var(--ai-neon);
+}
+.ai-header-tab:active {
+    transform: scale(0.9);
+}
+/* CHAT MESSAGES */
+#ai-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at top right,
+            rgba(140, 255, 170, 0.07), transparent 45%),
+        #08140d;
+    scrollbar-width: thin;
+    scrollbar-color: #83e99e #0b1c12;
+}
+/* MESSAGE BUBBLES */
+.ai-message {
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(186, 255, 201, 0.18);
+    box-shadow: 0 0 9px rgba(140, 255, 170, 0.05);
+}
+.ai-message.bot {
+    background: rgba(186, 255, 201, 0.08);
+    color: #eaffef;
+    border-left: 3px solid var(--ai-neon);
+}
+.ai-message.user {
+    background: rgba(140, 255, 170, 0.16);
+    color: var(--ai-soft);
+    margin-left: auto;
+    border-right: 3px solid var(--ai-neon);
+}
+/* INPUT AREA */
+.ai-input-area {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+    border-top: 1px solid var(--ai-border);
+    background: #0b1b11;
+}
+
+#ai-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background: #07130c;
+    color: var(--ai-soft);
+    border: 1px solid var(--ai-border);
+    border-radius: 20px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#ai-input::placeholder {
+    color: rgba(220, 255, 229, 0.5);
+}
+#ai-input:focus {
+    border-color: var(--ai-neon);
+    box-shadow: 0 0 12px rgba(140, 255, 170, 0.2);
+}
+/* SEND BUTTON */
+#ai-send {
+    width: 45px;
+    border: 1px solid var(--ai-neon);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #caffd5, #85f5a0);
+    color: #092012;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#ai-send:hover {
+    box-shadow: 0 0 16px var(--ai-glow);
+    transform: scale(1.08);
+}
+
+#ai-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* CLEAR AND EXPORT */
+#ai-clear,
+#ai-export,
+#ai-sound {
+    background: transparent;
+    border: none;
+    color: var(--ai-neon);
+    font-size: 17px;
+    cursor: pointer;
+    padding: 8px;
+    transition: 0.3s ease;
+}
+
+#ai-clear:hover,
+#ai-export:hover,
+#ai-sound:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--ai-neon);
+    transform: scale(1.1);
+}
+
+/* SPEAK BUTTON */
+#ai-speak {
+    background: rgba(186, 255, 201, 0.1);
+    color: var(--ai-neon);
+    border: 1px solid var(--ai-border);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#ai-speak:hover,
+#ai-speak.active {
+    background: var(--ai-neon);
+    color: #07130c;
+    box-shadow: 0 0 12px var(--ai-glow);
+    transform: scale(1.08);
+}
+/* SUGGESTED QUESTIONS */
+#ai-suggestions {
+    padding: 10px;
+    background: #0b1b11;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    border-top: 1px solid rgba(186, 255, 201, 0.12);
+}
+#ai-suggestions p {
+    width: 100%;
+    margin: 0 0 3px;
+    font-size: 12px;
+    color: #c5f5d0;
+}
+.ai-suggestion {
+    background: rgba(186, 255, 201, 0.07);
+    border: 1px solid rgba(186, 255, 201, 0.4);
+    color: var(--ai-neon);
+    padding: 7px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.ai-suggestion:hover {
+    background: var(--ai-neon);
+    color: #07130c;
+    box-shadow: 0 0 12px var(--ai-glow);
+}
+/* VOICE INPUT */
+#ai-voice {
+    width: 45px;
+    min-width: 45px;
+    border: 1px solid var(--ai-border);
+    border-radius: 50%;
+    background: rgba(186, 255, 201, 0.1);
+    color: var(--ai-neon);
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#ai-voice:hover {
+    background: var(--ai-neon);
+    color: #07130c;
+    transform: scale(1.08);
+}
+
+#ai-voice.listening {
+    background: #baffc9;
+    color: #07130c;
+    animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+    50% {
+        transform: scale(1.12);
+        opacity: 0.7;
+        box-shadow: 0 0 18px var(--ai-neon);
+    }
+}
+/* TYPING INDICATOR */
+.ai-typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+}
+.ai-typing span {
+    width: 7px;
+    height: 7px;
+    background: var(--ai-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--ai-neon);
+    animation: typingBounce 1s infinite ease-in-out;
+}
+.ai-typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.ai-typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+/* DARK MODE COMPATIBILITY */
+body.dark-mode #ai-chat {
+    background: linear-gradient(145deg, #0c1d13, #050e09);
+}
+body.dark-mode #ai-suggestions {
+    background: #0b1b11;
+}
+body.dark-mode #ai-suggestions p {
+    color: #c5f5d0;
+}
+
+body.dark-mode .ai-suggestion {
+    background: rgba(186, 255, 201, 0.07);
+    color: var(--ai-neon);
+    border-color: var(--ai-border);
+}
+
+/* FOCUS ACCESSIBILITY */
+#ai-chat button:focus-visible,
+#ai-chat input:focus-visible {
+    outline: 2px solid var(--ai-neon);
+    outline-offset: 3px;
+}
+
+ @media (max-width: 600px) {
+            .gxa-header {
+                font-size: 22px;
+                padding: 20px;
+            }
+            .gxa{
+                font-size: 25px;
+            }
+            .gxa-logo {
+                font-size: 25px;
+            }
+            nav a {
+                display: block;
+                margin: 8px;
+            }
+  
+/* MOBILE HOME BUTTONS */
+#home a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 12px 18px;
+    box-sizing: border-box;
+}
+/* BUTTON ICON */
+#home a i {
+    flex-shrink: 0;
+    margin: 0;
+}
+    .home-content,
+    .about-content,
+    .contact-content {
+    width: auto;
+     margin: 10px;
+     padding: 20px;
+            }
+            .hero-title {
+                font-size: 32px;
+            }
+            #home-image {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+            #home p {
+                font-size: 20px;
+                text-align: center;
+                margin-right: 10px;
+            }
+
+            .ai-tab-menu {
+        right: 10px;
+        bottom: 15px;
+        width: min(300px, calc(100vw - 20px));
+    }
+    #ai-chat {
+        right: 15px;
+        bottom: 85px;
+        width: calc(100vw - 30px);
+        height: min(450px, calc(100vh - 110px));
+    }
+    #ai-toggle {
+        right: 18px;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .anime-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 550px) {
+    .anime-grid {
+        grid-template-columns: 1fr;
+    }
+    .anime-cover {
+        height: 210px;
+    }
+    .anime-section {
+        padding: 50px 16px;
+    }
+    .genre-filters {
+        gap: 8px;
+    }
+    .genre-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+    .anime-modal-box {
+        padding: 28px 20px;
+    }
+}
+/* Mobile */
+@media (max-width: 480px) {
+
+    .watch-video-btn {
+        min-width: 155px;
+        padding: 11px 13px;
+        font-size: 10px;
+        gap: 8px;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 480px) {
+    .loader-ring {
+        width: 115px;
+        height: 115px;
+    }
+    .ring-inner {
+        width: 75px;
+        height: 75px;
+    }
+    .glitch-title {
+        letter-spacing: 2px;
+    }
+    .loader-subtitle {
+        letter-spacing: 3px;
+    }
+    .hud-status {
+        font-size: 8px;
+    }
+}
+
+.section {
+    text-align: justify;
+     max-width: 1200px;
+    margin: auto;
+    padding: 70px 25px;
+    border: 2px solid rgba(255, 120, 120, 0.895);
+    margin-top: 4%;
+    margin-bottom: 4%;
+    box-shadow: 0 5px 15px rgb(255, 41, 112);
+}
+/* CATEGORY FILTERS */
+.game-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+.filter-btn {
+    background: #111121;
+    border: 1px solid #c1ffec20;
+    color: rgb(203, 203, 203);
+    border-radius: 5px;
+    padding: 11px 18px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: rgb(0, 255, 145);
+    border-color: rgb(65, 255, 138);
+    color: #070711;
+    box-shadow: 0 0 18px #00ff8860;
+}
+/* GAME GRID */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    color: white;
+}
+.game-item {
+    background:linear-gradient(135deg,rgb(21, 21, 21),rgb(23, 23, 23),rgb(23, 23, 23));
+    border: 1px solid #ffffff75;
+    overflow: hidden;
+    transition: .3s;
+    animation: cardAppear .5s ease both;
+}
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.game-item:hover {
+    transform: translateY(-8px);
+    border-color: rgb(199, 255, 239);
+    box-shadow: 0 10px 30px #00eaff20;
+}
+.game-item.hidden {
+    display: none;
+}
+/* GAME COVER */
+.game-cover {
+    height: 205px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+.game-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #ffffff12, transparent 70%);
+}
+.game-emoji {
+    font-size: 85px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px #ffffff60);
+    transition: .4s;
+}
+.game-item:hover .game-emoji {
+    transform: scale(1.2) rotate(-8deg);
+}
+.bird-cover {
+    background: linear-gradient(135deg, #075b80, #182047, #40215e);
+}
+.space-cover {
+    background: linear-gradient(135deg, #171d52, #452071, #101020);
+}
+.cyber-cover {
+    background: linear-gradient(135deg, #064c53, #23144c, #111020);
+}
+.shadow-cover {
+    background: linear-gradient(135deg, #36104f, #17152e, #641b43);
+}
+.game-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    background: #080814bb;
+    z-index: 2;
+}
+.available {
+    color: #00ff99;
+    border: 1px solid #00ff9960;
+}
+.upcoming {
+    color: #ffca55;
+    border: 1px solid #ffca5560;
+}
+.game-type {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    padding: 6px 10px;
+    color: white;
+    background: #080814bb;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+/* GAME DETAILS */
+.game-details {
+    padding: 22px;
+}
+.game-category {
+    color: rgb(0, 255, 153);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.game-details h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    margin: 12px 0;
+}
+.game-details p {
+    font-size: 12px;
+    color: rgb(201, 201, 201);
+    text-align: justify;
+    line-height: 1.8;
+    min-height: 44px;
+}
+.game-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: 1px solid #00eaff70;
+    background: transparent;
+    color: rgb(26, 255, 159);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+.game-btn:hover {
+    background: rgb(33, 255, 163);
+    color: #070711;
+    box-shadow: 0 0 18px #00eaff60;
+}
+.game-btn i {
+    margin-left: 8px;
+}
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 550px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    .game-filters {
+        gap: 8px;
+    }
+    .filter-btn {
+        padding: 10px 12px;
+        font-size: 9px;
+    }
+}
+
+/* COMPACT MOBILE CHATBOT */
+@media (max-width: 600px) {
+    #ai-chat {
+        width: min(320px, calc(100vw - 28px));
+        height: min(420px, calc(100dvh - 120px));
+        max-width: none;
+        max-height: none;
+        right: 14px;
+        bottom: 80px;
+        border-radius: 13px;
+    }
+}
+
+/* =====================================================
+   GAME X ANIME - PROFILE
+   Profile | Edit Profile | Avatar | Achievements | Reset
+===================================================== */
+/* =========================
+   1. PROFILE PANEL
+========================= */
+#profilePanel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px 16px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    color: #eaffea;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(57,255,20,.14), transparent 55%),
+        radial-gradient(ellipse at bottom, rgba(0,255,100,.07), transparent 60%),
+        rgba(0, 5, 2, .97);
+    backdrop-filter: blur(12px);
+}
+#profilePanel.open {
+    display: flex;
+}
+/* =========================
+   2. PROFILE HEADER
+========================= */
+.profile-header {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+.profile-header h2 {
+    margin: 0;
+    color: #00f67b;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 8px rgba(20, 255, 204, 0.8),
+        0 0 20px rgba(57,255,20,.35);
+}
+#profileClose,
+#closeEditProfile {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #14c0ff;
+    border-radius: 8px;
+    background: rgba(57,255,20,.06);
+    color: #75ffd1;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s;
+}
+#profileClose:hover,
+#closeEditProfile:hover {
+    background: #14ff91;
+    color: #001900;
+    box-shadow: 0 0 18px #14ff95;
+    transform: rotate(90deg);
+}
+/* =========================
+   3. PROFILE MAIN CONTAINER
+========================= */
+.profile-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 28px;
+    background:
+        linear-gradient(145deg, rgba(9,30,13,.98), rgba(2,12,5,.99));
+    border: 1px solid #39ff14;
+    border-radius: 16px;
+    box-shadow:
+        0 0 12px rgba(57,255,20,.3),
+        0 0 35px rgba(57,255,20,.12),
+        inset 0 0 25px rgba(57,255,20,.035);
+    scrollbar-width: thin;
+    scrollbar-color: #39ff14 #07130a;
+}
+.profile-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: #aaff99;
+    box-shadow: 0 0 15px #39ff14;
+}
+/* =========================
+   4. PLAYER IDENTITY
+========================= */
+.player-identity {
+    text-align: center;
+    padding: 12px 0 28px;
+}
+.profile-avatar,
+.edit-avatar-preview {
+    width: 125px;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    margin: 0 auto 18px;
+    border: 3px solid #65ff45;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #174c20, #061509);
+    color: #aaff99;
+    font-size: 52px;
+    box-shadow:
+        0 0 12px rgba(57,255,20,.6),
+        0 0 30px rgba(57,255,20,.25),
+        inset 0 0 15px rgba(57,255,20,.15);
+}
+.profile-avatar img,
+.edit-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.player-identity h2 {
+    margin: 12px 0;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(57,255,20,.4);
+}
+.player-tag {
+    color: #7dff66;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+.member-since {
+    margin: 18px 0;
+    color: #a5c9a5;
+    font-size: 13px;
+}
+.member-since i {
+    color: #7dff66;
+    margin-right: 5px;
+}
+/* =========================
+   5. EDIT PROFILE BUTTON
+========================= */
+#editProfileBtn {
+    padding: 13px 27px;
+    border: 1px solid #39ff14;
+    border-radius: 7px;
+    background: rgba(57,255,20,.07);
+    color: #9dff8b;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+#editProfileBtn:hover {
+    background: #39ff14;
+    color: #001900;
+    box-shadow:
+        0 0 12px #39ff14,
+        0 0 28px rgba(57,255,20,.5);
+    transform: translateY(-3px);
+}
+/* =========================
+   6. BIO SECTION
+========================= */
+.profile-bio-section,
+.streak-section,
+.achievement-section {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid rgba(57,255,20,.32);
+    border-radius: 10px;
+    background: rgba(9,35,14,.65);
+    box-shadow:
+        inset 0 0 15px rgba(57,255,20,.035);
+}
+.profile-bio-section h3,
+.streak-section h3,
+.achievement-section h3 {
+    margin: 0 0 13px;
+    color: #8dff75;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 9px rgba(57,255,20,.4);
+}
+#profileBioDisplay {
+    margin-bottom: 0;
+    color: #c4dfc4;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+/* =========================
+   7. PROFILE STAT CARDS
+========================= */
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 13px;
+    margin-top: 20px;
+}
+.stat-card {
+    min-width: 0;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    text-align: center;
+    border: 1px solid rgba(57,255,20,.38);
+    border-radius: 10px;
+    background:
+        linear-gradient(145deg, #0d2511, #061009);
+    transition: .3s;
+}
+.stat-card:hover {
+    border-color: #39ff14;
+    box-shadow: 0 0 17px rgba(57,255,20,.25);
+    transform: translateY(-4px);
+}
+.stat-card i {
+    color: #8dff75;
+    font-size: 27px;
+    filter: drop-shadow(0 0 7px rgba(57,255,20,.7));
+}
+.stat-card span {
+    color: #a5c9a5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.stat-card strong {
+    color: #ffffff;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+/* =========================
+   8. DAILY STREAK
+========================= */
+.streak-section {
+    text-align: center;
+}
+.streak-section h3 i {
+    color: #8dff75;
+}
+#streakCount {
+    display: block;
+    margin: 17px 0;
+    color: #8dff75;
+    font-size: 34px;
+    font-weight: 900;
+    text-shadow:
+        0 0 10px rgba(57,255,20,.8),
+        0 0 25px rgba(57,255,20,.3);
+}
+.streak-section p {
+    color: #b5d5b5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+/* =========================
+   9. ACHIEVEMENTS
+========================= */
+.achievement-section h3 i {
+    margin-right: 7px;
+    color: #aaff75;
+}
+#achievementList {
+    display: grid;
+    gap: 10px;
+}
+#achievementList p {
+    color: #a5c9a5;
+    font-size: 13px;
+}
+.achievement-card {
+    padding: 14px;
+    border: 1px solid rgba(57,255,20,.4);
+    border-radius: 8px;
+    background: rgba(57,255,20,.06);
+    color: #eaffea;
+}
+/* =========================
+   10. RESET PROFILE BUTTON
+========================= */
+#resetProfileBtn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: 1px solid #ff526b;
+    border-radius: 8px;
+    background: rgba(255,50,80,.06);
+    color: #ff7185;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+#resetProfileBtn:hover {
+    background: #ff365c;
+    color: white;
+    box-shadow: 0 0 18px rgba(255,54,92,.45);
+}
+/* =====================================================
+   11. EDIT PROFILE MODAL
+===================================================== */
+#editProfileModal,
+#achievementPopup,
+#resetConfirmPopup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(0,5,2,.88);
+    backdrop-filter: blur(12px);
+}
+#editProfileModal.show,
+#achievementPopup.show,
+#resetConfirmPopup.show {
+    display: flex;
+}
+/* =========================
+   12. EDIT PROFILE BOX
+========================= */
+.edit-profile-box,
+.achievement-popup-box,
+.reset-confirm-box {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 27px;
+    border: 1px solid #39ff14;
+    border-radius: 14px;
+    background:
+        linear-gradient(145deg, #0b1c0e, #020a04);
+    color: #eaffea;
+    box-shadow:
+        0 0 15px rgba(57,255,20,.3),
+        0 0 40px rgba(57,255,20,.12);
+    animation: cyberPopup .3s ease;
+}
+@keyframes cyberPopup {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* =========================
+   13. EDIT PROFILE HEADER
+========================= */
+.edit-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.edit-profile-header h2 {
+    margin: 0;
+    color: #8dff75;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(57,255,20,.5);
+}
+/* =========================
+   14. FORM LABELS
+========================= */
+.edit-profile-box label {
+    display: block;
+    margin: 19px 0 9px;
+    color: #aaff99;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+/* =========================
+   15. INPUTS, SELECT, TEXTAREA
+========================= */
+.edit-profile-box input,
+.edit-profile-box select,
+.edit-profile-box textarea {
+    width: 100%;
+    padding: 13px 14px;
+    box-sizing: border-box;
+    border: 1px solid #285b32;
+    border-radius: 7px;
+    outline: none;
+    background: #030c05;
+    color: #eaffea;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .25s;
+}
+.edit-profile-box input::placeholder,
+.edit-profile-box textarea::placeholder {
+    color: #66806a;
+}
+.edit-profile-box input:focus,
+.edit-profile-box select:focus,
+.edit-profile-box textarea:focus {
+    border-color: #39ff14;
+    box-shadow:
+        0 0 8px rgba(57,255,20,.3),
+        inset 0 0 8px rgba(57,255,20,.04);
+}
+.edit-profile-box textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+}
+/* File input */
+#profileAvatarInput {
+    padding: 10px;
+    cursor: pointer;
+}
+/* =========================
+   16. AVATAR PREVIEW
+========================= */
+.edit-avatar-preview {
+    width: 100px;
+    height: 100px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    font-size: 40px;
+}
+/* =========================
+   17. PRESET AVATAR OPTIONS
+========================= */
+.avatar-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+.avatar-option {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #285b32;
+    border-radius: 9px;
+    background: #07150a;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: .25s;
+}
+.avatar-option:hover,
+.avatar-option.selected {
+    border-color: #39ff14;
+    background: rgba(57,255,20,.13);
+    box-shadow:
+        0 0 10px rgba(57,255,20,.4);
+    transform: translateY(-3px);
+}
+/* =========================
+   18. BIO WORD COUNTER
+========================= */
+#bioWordCount {
+    margin: 8px 0 0;
+    color: #8dff75;
+    text-align: right;
+    font-size: 12px;
+}
+/* =========================
+   19. SAVE PROFILE BUTTON
+========================= */
+#saveProfile {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #08751b, #39ff14);
+    color: #001900;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+#saveProfile:hover {
+    box-shadow:
+        0 0 12px #39ff14,
+        0 0 25px rgba(57,255,20,.45);
+
+    transform: translateY(-3px);
+}
+/* =====================================================
+   20. ACHIEVEMENT UNLOCK POPUP
+===================================================== */
+.achievement-popup-box {
+    text-align: center;
+}
+.achievement-popup-box > i {
+    display: block;
+    margin-bottom: 20px;
+    color: #aaff75;
+    font-size: 58px;
+    filter: drop-shadow(0 0 12px #39ff14);
+}
+.achievement-popup-box h2 {
+    color: #8dff75;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+.achievement-popup-box h3 {
+    color: white;
+    font-size: 19px;
+}
+.achievement-popup-box p {
+    color: #b5d5b5;
+    line-height: 1.6;
+}
+#closeAchievementPopup {
+    margin-top: 17px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #39ff14;
+    color: #001900;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+#closeAchievementPopup:hover {
+    box-shadow: 0 0 18px #39ff14;
+}
+/* =====================================================
+   21. RESET CONFIRMATION POPUP
+===================================================== */
+.reset-confirm-box {
+    text-align: center;
+}
+.reset-confirm-box h2 {
+    color: #ff7185;
+    letter-spacing: 2px;
+}
+.reset-confirm-box p {
+    color: #c4d8c4;
+    line-height: 1.6;
+}
+#confirmResetProfile,
+#cancelResetProfile {
+    margin: 9px 5px 0;
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+}
+#confirmResetProfile {
+    border: none;
+    background: #ff365c;
+    color: white;
+}
+#confirmResetProfile:hover {
+    box-shadow: 0 0 15px rgba(255,54,92,.5);
+}
+#cancelResetProfile {
+    border: 1px solid #39ff14;
+    background: transparent;
+    color: #8dff75;
+}
+#cancelResetProfile:hover {
+    background: #39ff14;
+    color: #001900;
+}
+/* =====================================================
+   22. SCROLLBAR
+===================================================== */
+#profilePanel::-webkit-scrollbar,
+.profile-content::-webkit-scrollbar,
+.edit-profile-box::-webkit-scrollbar {
+    width: 6px;
+}
+#profilePanel::-webkit-scrollbar-track,
+.profile-content::-webkit-scrollbar-track,
+.edit-profile-box::-webkit-scrollbar-track {
+    background: #061009;
+}
+#profilePanel::-webkit-scrollbar-thumb,
+.profile-content::-webkit-scrollbar-thumb,
+.edit-profile-box::-webkit-scrollbar-thumb {
+    background: #39ff14;
+    border-radius: 10px;
+}
+/* =====================================================
+   23. RESPONSIVE DESIGN - TABLET
+===================================================== */
+@media (max-width: 768px) {
+    #profilePanel {
+        padding: 22px 13px;
+    }
+    .profile-content {
+        padding: 23px;
+    }
+    .profile-header h2 {
+        font-size: 19px;
+    }
+}
+/* =====================================================
+   24. RESPONSIVE DESIGN - MOBILE
+===================================================== */
+@media (max-width: 500px) {
+#profilePanel {
+        padding: 15px 10px;
+        gap: 12px;
+    }
+    .profile-content {
+        max-height: none;
+        padding: 18px;
+    }
+    .profile-header h2 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+    .profile-avatar {
+        width: 105px;
+        height: 105px;
+        font-size: 43px;
+    }
+    .player-identity h2 {
+        font-size: 25px;
+    }
+    .player-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+    .profile-stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 9px;
+    }
+    .stat-card {
+        padding: 16px 7px;
+    }
+    .stat-card span {
+        font-size: 9px;
+    }
+    .stat-card strong {
+        font-size: 15px;
+    }
+    .profile-bio-section,
+    .streak-section,
+    .achievement-section {
+        padding: 15px;
+    }
+    .edit-profile-box,
+    .achievement-popup-box,
+    .reset-confirm-box {
+        padding: 20px;
+    }
+    .avatar-option {
+        width: 45px;
+        height: 45px;
+    }
+}
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    #ai-chat *,
+    #ai-toggle {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+               </style>
+
+      </head>
+
+<body>
+
+<!-- GAME X ANIME - CYBERPUNK LOADER -->
+<div id="cyberLoader">
+    <div class="cyber-grid"></div>
+<div class="particle-container" id="particleContainer"></div>
+    <div class="loader-content">
+        <div class="hud-top"> <span class="live-dot"></span>SYSTEM BOOT // GXA-2026</div>
+        <div class="loader-ring">
+            <div class="ring-inner">
+                <span>GXA</span>
+            </div>
+        </div>
+        <h1 class="glitch-title" data-text="GAME X ANIME">
+            GAME X ANIME
+        </h1>
+        <p class="loader-subtitle">
+            ENTERING THE CYBER WORLD
+        </p>
+        <div class="loading-bar">
+            <div id="loadingProgress"></div>
+        </div>
+        <div class="loading-info">
+            <span id="loadingText">INITIALIZING SYSTEM...</span>
+            <span id="loadingPercent">0%</span>
+        </div>
+        <div class="hud-status">
+            <span> <span class="live-dot"></span> SYSTEM ONLINE</span>
+            <span> <span class="live-dot"></span> NEURAL LINK READY</span>
+        </div>
+    </div>
+    <div class="loader-bottom">
+        GAME X ANIME <span>///</span> BEYOND REALITY
+    </div>
+</div>
+
+    <h1 class="gxa-header">
+     <span class="gxa-logo">👾</span> GAME <span class="gxa">X</span> ANIME
+    </h1>
+   
+<nav>
+    <div class="nav-menu">
+        <span class="nav-glider"></span>
+        <a href="#home" class="active" onclick="setActive(this)">
+           <i class="fa-solid fa-house"></i>  </a>
+        <a href="#animeCollection" onclick="setActive(this)">
+            <i class="fa-solid fa-tv"></i> </a>
+        <a href="#gameLibrary" onclick="setActive(this)">
+           <i class="fa-solid fa-gamepad"></i>  </a>
+        <a href="#profilePanel"
+   id="profileToggle"
+   onclick="openProfilePanel(event); setActive(this)">
+    <i class="fa-solid fa-user-astronaut"></i></a>
+    </div>
+</nav>
+
+    <section id="home">
+        <div class="home-content">
+            <h2 class="hero-tag">
+            <span class="live-dot"></span>
+            WELCOME TO THE DIGITAL UNIVERSE
+            </h2>
+            <img
+                id="home-image"
+                src="home3.jpg"
+                alt="Game and Anime">
+        <h1 class="cyber-title">
+            ENTER THE
+            <span><strong>GAME</strong>VERSE</span>
+            &
+            <span><strong>ANIME</strong>VERSE</span>
+        </h1>
+            <p>
+               Where Gaming Meets Anime. Explore new worlds, 
+               discover epic adventures and experience your ultimate digital universe.
+            </p>
+            <a href="#gameLibrary"><i class="fa-solid fa-gamepad"></i>
+                 EXPLORE GAMES</a>
+           <a href="#animeCollection" class="prime-btn"> <i class="fa-solid fa-torii-gate"></i>
+             DISCOVER ANIME</a>
+        </div>
+    </section>
+
+    <!-- ANIME COLLECTION -->
+    <main class="anime-section" id="animeCollection">
+        <div class="section-heading">
+            <span class="section-tag">YOUR NEXT ADVENTURE</span>
+            <h2>ANIME <span class="span-head">ZONE</span></h2>
+            <p>Discover amazing anime worlds, legendary characters and unforgettable adventures.</p>
+        </div>
+        <!-- SEARCH -->
+        <div class="anime-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="animeSearch"
+                placeholder="Search anime...">
+        </div>
+        <!-- GENRE FILTERS -->
+        <div class="genre-filters">
+            <button class="genre-btn active" data-filter="all">All</button>
+            <button class="genre-btn" data-filter="action">Action</button>
+            <button class="genre-btn" data-filter="adventure">Adventure</button>
+            <button class="genre-btn" data-filter="fantasy">Fantasy</button>
+            <button class="genre-btn" data-filter="comedy">Comedy</button>
+            <button class="genre-btn" data-filter="drama">Drama</button>
+        </div>
+        <!-- ANIME GRID -->
+        <div class="anime-grid" id="animeGrid">
+            <article class="anime-card"
+                data-name="naruto"
+                data-genre="action adventure comedy">
+                <div class="anime-cover cover-one">
+                    <img src="home3.jpg" alt="Naruto Poster">
+                    <span class="anime-number">01</span>
+                    <i class="fa-solid fa-user-ninja"></i>
+                    <h3>NARUTO</h3>
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">ACTION / ADVENTURE</span>
+                    <h3>Naruto</h3>
+                    <p>A journey of friendship, courage and determination.</p>
+                    <button class="anime-details"
+                        data-title="Naruto"
+                        data-description="Naruto follows a young ninja who dreams of becoming the leader of his village.
+                         The story explores friendship, perseverance and adventure."
+                        data-genre="Action, Adventure, Comedy">
+                        VIEW DETAILS
+                    </button>
+                    <button class="watch-video-btn"
+        onclick="openAnimePlayer(0)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+            <article class="anime-card"
+                data-name="one piece"
+                data-genre="action adventure comedy fantasy">
+                <div class="anime-cover cover-two">
+                    <img src="home2.jpg" alt="One Piece Poster">
+                    <span class="anime-number">02</span>
+                    <i class="fa-solid fa-skull-crossbones"></i>
+                    <h3>ONE PIECE</h3>
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">ADVENTURE / FANTASY</span>
+                    <h3>One Piece</h3>
+                    <p>A grand adventure across mysterious oceans.</p>
+                    <button class="anime-details"
+                        data-title="One Piece"
+                        data-description="One Piece follows Monkey D. Luffy and his crew as they travel across 
+                        the seas in search of the legendary treasure."
+                        data-genre="Action, Adventure, Comedy, Fantasy">
+                        VIEW DETAILS
+                    </button>
+                    <button class="watch-video-btn"
+        onclick="openAnimePlayer(1)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+            <article class="anime-card"
+                data-name="demon slayer"
+                data-genre="action fantasy drama">
+                <div class="anime-cover cover-three">
+                    <img src="demon slayer.jpg" alt="Demon Slayer Poster">
+                    <span class="anime-number">03</span>
+                    <i class="fa-solid fa-fire"></i>
+                    <h3>DEMON SLAYER</h3>
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">ACTION / FANTASY</span>
+                    <h3>Demon Slayer</h3>
+                    <p>A powerful story of family, bravery and hope.</p>
+                    <button class="anime-details"
+                        data-title="Demon Slayer"
+                        data-description="Demon Slayer follows Tanjiro Kamado on a difficult journey 
+                        to protect his loved ones and face dangerous demons."
+                        data-genre="Action, Fantasy, Drama">
+                        VIEW DETAILS
+                    </button>
+                    <button class="watch-video-btn"
+        onclick="openAnimePlayer(2)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+            <article class="anime-card"
+                data-name="death note"
+                data-genre="drama fantasy">
+                <div class="anime-cover cover-four">
+                    <img src="note.jpg" alt="Death Note Poster">
+                    <span class="anime-number">04</span>
+                    <i class="fa-solid fa-book-dead"></i>
+                    <h3>DEATH NOTE</h3>
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">MYSTERY / DRAMA</span>
+                    <h3>Death Note</h3>
+                    <p>A suspenseful story filled with mystery and strategy.</p>
+                    <button class="anime-details"
+                        data-title="Death Note"
+                        data-description="Death Note is a supernatural mystery about a student who discovers
+                         a notebook with extraordinary powers."
+                        data-genre="Mystery, Drama, Fantasy">
+                        VIEW DETAILS
+                    </button>
+                    <button class="watch-video-btn"
+        onclick="openAnimePlayer(3)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+            <article class="anime-card"
+                data-name="jujutsu kaisen"
+                data-genre="action  comedy fantasy">
+                <div class="anime-cover cover-five">
+                    <span class="anime-number">05</span>
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>JUJUTSU KAISEN</h3>
+                    <img src="home.jpg" alt="JJK Poster">
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">ACTION / FANTASY</span>
+                    <h3>Jujutsu Kaisen</h3>
+                    <p>A teen swallows a cursed finger and fights monsters to save people.</p>
+                    <button class="anime-details"
+                        data-title="Jujutsu Kaisen"
+                        data-description="Jujutsu Kiasen follows Yuji Itadori who became a curse after consuming a cursed finger
+                         of Ryomen Sukuna and he is searching for a good death. "
+                        data-genre="Action, Adventure, Comedy">
+                        VIEW DETAILS
+                    </button>
+                    <button class="watch-video-btn"
+        onclick="openAnimePlayer(4)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+            <article class="anime-card"
+                data-name="attack on titan"
+                data-genre="action adventure fantasy">
+                <div class="anime-cover cover-six">
+                    <img src="aot.jpg" alt="AOT Poster">
+                    <span class="anime-number">06</span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>ATTACK ON TITAN</h3>
+                </div>
+                <div class="anime-info">
+                    <span class="anime-category">ACTION / DARK FANTASY</span>
+                    <h3>Attack on Titan</h3>
+                    <p>Humanity hides behind giant walls to survive man-eating titans.</p>
+
+                    <button class="anime-details"
+                        data-title="Attack On Titan"
+                        data-description="After giant Titans destroy his home,
+                         Eren Yeager gains the power to become a Titan to fight back,
+                          only to learn the real enemy is an outside world that hates his people.
+                           To protect his friends, Eren triggers a world-ending attack, 
+                           forcing his closest allies to kill him to save humanity."
+                        data-genre="Action, Dark Fantasy, Drama">
+                        VIEW DETAILS
+                    </button>
+                   <button class="watch-video-btn"
+        onclick="openAnimePlayer(5)">
+    <i class="fa-solid fa-circle-play"></i>
+    <span>WATCH ANIME</span>
+    <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+</button>
+                </div>
+            </article>
+        </div>
+        <p class="no-anime" id="noAnime">
+            <i class="fa-solid fa-face-sad-tear"></i>
+            No anime found!
+        </p>
+
+    </main>
+
+    <!-- DETAILS MODAL -->
+    <div class="anime-modal" id="animeModal">
+        <div class="anime-modal-box">
+            <button class="modal-close" id="modalClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="section-tag">ANIME DETAILS</span>
+            <h2 id="modalTitle">Anime Name</h2>
+            <p id="modalDescription"></p>
+            <div class="modal-genre">
+                <strong>Genres:</strong>
+                <span id="modalGenre"></span>
+            </div>
+            <button class="primary-btn" id="modalDone">
+                CLOSE
+            </button>
+        </div>
+    </div>
+   
+  <!-- GAME LIBRARY -->
+<section class="section" id="gameLibrary">
+
+    <div class="section-heading">
+        <span class="section-tag">YOUR NEXT ADVENTURE</span>
+        <h2>GAMING <span>ZONE</span></h2>
+        <p>Discover exciting games, explore new adventures and enter the world of gaming.</p>
+    </div>
+    <!-- FILTERS -->
+    <div class="game-filters">
+        <button class="filter-btn active" data-filter="all">ALL GAMES</button>
+        <button class="filter-btn" data-filter="arcade">ARCADE</button>
+        <button class="filter-btn" data-filter="action">ACTION</button>
+        <button class="filter-btn" data-filter="adventure">ADVENTURE</button>
+    </div>
+    <!-- GAME CARDS -->
+    <div class="games-grid" id="gamesGrid">
+        <!-- BIRD HUNT -->
+        <article class="game-item"
+            data-name="bird hunt"
+            data-category="arcade action">
+            <div class="game-cover bird-cover">
+                                      <span class="game-emoji">🐦</i></span>
+                                       <span class="game-status available">
+                                               AVAILABLE
+                                       </span>
+                <span class="game-type">ARCADE</span>
+    </div>
+            <div class="game-details">
+                                <span class="game-category">ARCADE / ACTION</span>
+                <h3>Bird Hunt</h3>
+                <p>
+                    Test your aim in an exciting arcade adventure.
+                </p>
+               <a href="Bird Hunt.html"  target="_blank" rel="noopener" class="game-btn"> PLAY NOW
+<i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <!-- SPACE EXPLORER -->
+        <article class="game-item"
+            data-name="space explorer"
+            data-category="adventure">
+            <div class="game-cover space-cover">
+                <span class="game-emoji">🚀</span>
+                <span class="game-status available">
+                    AVAILABLE
+                </span>
+                <span class="game-type">ADVENTURE</span>
+            </div>
+            <div class="game-details">
+                <span class="game-category">SPACE / ADVENTURE</span>
+                <h3>Space Explorer</h3>
+                <p>
+                    Explore mysterious worlds and distant galaxies.
+                </p>
+                <a href="Space Explorer.html"  target="_blank" rel="noopener" class="game-btn">
+    PLAY NOW
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+            </div>
+        </article>
+
+        <!-- CYBER WORLD -->
+        <article class="game-item"
+            data-name="cyber world"
+            data-category="action adventure">
+            <div class="game-cover cyber-cover">
+                <span class="game-emoji">🤖</span>
+                <span class="game-status available">
+                    AVAILABLE
+                </span>
+                <span class="game-type">SCI-FI</span>
+            </div>
+            <div class="game-details">
+                <span class="game-category">SCI-FI / ACTION</span>
+                <h3>Cyber World</h3>
+                <p>
+                    Discover a futuristic world full of technology.
+                </p>
+                <a href="Cyber World.html"  target="_blank" rel="noopener" class="game-btn">
+    PLAY NOW
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+     </div>
+           </article>
+                    </div>
+</section>
+
+
+    <footer>
+        <p><span>👾</span> <a href="#gameLibrary">GAME</a> <b>X</b> <a href="#animeCollection">ANIME</a></p>
+       <div class="footer-line"></div>
+       <small>SK's 👾 GAME X ANIME. © All Rights Reserved.</small>
+            </footer>
+
+
+    <!-- AI Assistant Button -->
+<button id="ai-toggle" aria-label="Open AI Assistant">👾
+</button>
+<!-- AI Chat Window -->
+<div id="ai-chat">
+<div class="ai-header">
+    <span>👾 GXA CHATBOT</span>
+    <div class="ai-header-tabs">
+        <span class="ai-header-circle"></span>
+        <button type="button" id="ai-sound" class="ai-header-tab" title="Toggle Sound">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button type="button" id="ai-speak" class="ai-header-tab" title="Voice Reply">
+            <i class="fa-solid fa-headphones"></i>
+        </button>
+        <button type="button" id="ai-clear" class="ai-header-tab" title="Clear Chat">
+            <i class="fa-solid fa-trash"></i>
+        </button>
+        <button type="button" id="ai-export" class="ai-header-tab" title="Download Chat">
+            <i class="fa-solid fa-download"></i>
+        </button>
+        <button type="button" id="ai-close" class="ai-header-tab" title="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+</div>
+    <div id="ai-messages">
+        <div class="ai-message bot">
+            Hello! 👋 Welcome to Game X Anime.
+            Ask me anything about this website!
+        </div>
+    </div>
+<div id="ai-suggestions">
+    <p>💡 Suggested Questions</p>
+    <button type="button" class="ai-suggestion">
+        Available Games
+    </button>
+    <button type="button" class="ai-suggestion">
+         Bird Hunter
+    </button>
+    <button type="button" class="ai-suggestion">
+        Anime List
+    </button>
+    <button type="button" class="ai-suggestion">
+        Creator
+    </button>
+</div>
+    <div class="ai-input-area">
+        <input
+            type="text"
+            id="ai-input"
+            placeholder="Ask something..."
+            maxlength="1000" >
+        <button type="button" id="ai-voice" title="Voice Input">
+    <i class="fa-solid fa-microphone"></i>
+</button>
+        <button type="button" id="ai-send">➤</button>
+    </div>
+</div>
+
+<!-- =========================================
+     GAME X ANIME - NEW PLAYER PROFILE
+======================================== -->
+<section id="profilePanel">
+    <!-- PROFILE MAIN CONTENT -->
+    <div class="profile-content">
+         <!-- PROFILE HEADER -->
+    <div class="profile-header">
+        <h2>PLAYER PROFILE</h2>
+        <button type="button" id="profileClose" aria-label="Close profile">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+        <!-- PLAYER IDENTITY -->
+        <div class="player-identity">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <h2 id="profileDisplayName">Player</h2>
+            <p class="player-tag">GAME X ANIME PLAYER</p>
+            <p class="member-since">
+                <i class="fa-solid fa-calendar"></i>
+                Member Since:
+                <span id="memberSince">--</span>
+            </p>
+            <button type="button" id="editProfileBtn">
+                <i class="fa-solid fa-pen"></i>
+                EDIT PROFILE
+            </button>
+        </div>
+        <!-- PLAYER BIO -->
+        <div class="profile-bio-section">
+            <h3>ABOUT PLAYER</h3>
+            <p id="profileBioDisplay">No bio added yet.</p>
+        </div>
+        <!-- GAMING STATS -->
+        <div class="profile-stats">
+            <div class="stat-card">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>GAMES PLAYED</span>
+                <strong id="gamesPlayed">0</strong>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-tv"></i>
+                <span>ANIME WATCHED</span>
+                <strong id="animeWatched">0</strong>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-heart"></i>
+                <span>FAVOURITE GAME</span>
+                <strong id="favoriteGameDisplay">Not selected</strong>
+            </div>
+            <div class="stat-card">
+    <i class="fa-solid fa-clock"></i>
+    <span>PLAY TIME</span>
+    <strong id="profilePlayTime">0m</strong>
+</div>
+        </div>
+        <!-- DAILY STREAK -->
+        <div class="streak-section">
+            <h3><i class="fa-solid fa-fire"></i> DAILY STREAK</h3>
+            <strong id="streakCount">0 Days</strong>
+            <p>Play a game or watch anime for 10 minutes daily.</p>
+            <p id="streakMessage">Start your daily activity!</p>
+        </div>
+        <!-- ACHIEVEMENTS -->
+        <div class="achievement-section">
+            <h3>
+                <i class="fa-solid fa-trophy"></i>
+                ACHIEVEMENTS
+            </h3>
+            <div id="achievementList">
+                <p>No achievements unlocked yet.</p>
+            </div>
+        </div>
+        <!-- RESET PROFILE -->
+        <button type="button" id="resetProfileBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            RESET PROFILE
+        </button>
+    </div>
+</section>
+
+<!-- =========================================
+     EDIT PROFILE POPUP
+========================================= -->
+<div id="editProfileModal">
+    <div class="edit-profile-box">
+        <!-- EDIT HEADER -->
+        <div class="edit-profile-header">
+            <h2>EDIT PROFILE</h2>
+            <button type="button" id="closeEditProfile">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- USERNAME -->
+        <label for="profileName">USERNAME</label>
+        <input
+            type="text"
+            id="profileName"
+            maxlength="30"
+            placeholder="Enter your username">
+        <!-- AVATAR PREVIEW -->
+        <div class="edit-avatar-preview" id="editAvatarPreview">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+        <!-- PRESET AVATARS -->
+        <label>CHOOSE AVATAR</label>
+        <div class="avatar-options">
+            <button type="button" class="avatar-option" data-avatar="🧑‍🚀">🧑‍🚀</button>
+            <button type="button" class="avatar-option" data-avatar="🤖">🤖</button>
+            <button type="button" class="avatar-option" data-avatar="👻">👻</button>
+            <button type="button" class="avatar-option" data-avatar="🐉">🐉</button>
+            <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+            <button type="button" class="avatar-option" data-avatar="👑">👑</button>
+            <button type="button" class="avatar-option" data-avatar="⚡">⚡</button>
+            <button type="button" class="avatar-option" data-avatar="👾">👾</button>
+        </div>
+        <!-- CUSTOM AVATAR -->
+        <label for="profileAvatarInput">CUSTOM AVATAR</label>
+        <input
+            type="file"
+            id="profileAvatarInput"
+            accept="image/*">
+        <!-- FAVOURITE GAME -->
+        <label for="favoriteGame">FAVOURITE GAME</label>
+        <select id="favoriteGame">
+            <option value="">Select your favourite game</option>
+            <option value="Bird Hunt">Bird Hunt</option>
+            <option value="Space Explorer">Space Explorer</option>
+            <option value="Cyber World">Cyber World</option>
+        </select>
+        <!-- BIO -->
+        <label for="profileBio">PLAYER BIO (MAX 50 WORDS)</label>
+        <textarea
+            id="profileBio"
+            rows="4"
+            placeholder="Write something about yourself..."
+        ></textarea>
+        <p id="bioWordCount">0 / 50 words</p>
+        <!-- SAVE -->
+        <button type="button" id="saveProfile">
+            <i class="fa-solid fa-floppy-disk"></i>
+            SAVE PROFILE
+        </button>
+    </div>
+</div>
+<!-- ACHIEVEMENT CONGRATULATION POPUP -->
+<div id="achievementPopup">
+    <div class="achievement-popup-box">
+        <i class="fa-solid fa-trophy"></i>
+        <h2>ACHIEVEMENT UNLOCKED!</h2>
+        <h3 id="unlockedAchievementName">New Achievement</h3>
+        <p id="unlockedAchievementMessage">
+            Congratulations! Keep playing!
+        </p>
+        <button type="button" id="closeAchievementPopup">
+            AWESOME!
+        </button>
+    </div>
+</div>
+
+<!-- RESET CONFIRMATION POPUP -->
+<div id="resetConfirmPopup">
+    <div class="reset-confirm-box">
+        <h2>RESET PROFILE?</h2>
+        <p>Are you sure you want to reset your profile and progress?</p>
+        <button type="button" id="confirmResetProfile">YES, RESET</button>
+        <button type="button" id="cancelResetProfile">CANCEL</button>
+    </div>
+</div>
+
+    <script>
+
+       //Sliding Glider
+function setActive(element) {
+    const navMenu = document.querySelector(".nav-menu");
+    const links = navMenu.querySelectorAll("a");
+    const glider = navMenu.querySelector(".nav-glider");
+    const linkRect = element.getBoundingClientRect();
+    const menuRect = navMenu.getBoundingClientRect();
+    // Calculate actual position
+    const position = linkRect.left - menuRect.left;
+    // Match glider width with active link
+    glider.style.width = `${linkRect.width}px`;
+    // Move glider
+    glider.style.transform = `translateX(${position}px)`;
+    // Update active link
+    links.forEach(link => {
+        link.classList.remove("active");
+    });
+    element.classList.add("active");
+}
+// Recalculate position after resizing
+window.addEventListener("resize", () => {
+    const activeLink = document.querySelector(".nav-menu a.active");
+
+    if (activeLink) {
+        setActive(activeLink);
+    }
+});
+// INITIALIZE GLIDER ON PAGE LOAD
+window.addEventListener("load", () => {
+    const activeLink = document.querySelector(
+        ".nav-menu a.active"
+    );
+    if (activeLink) {
+        setActive(activeLink);
+    }
+});
+
+//SLIDER IMAGE
+ let images = [ "home3.jpg","home2.jpg","demon slayer.jpg","note.jpg","home.jpg","home6.jpg"];
+        let currentImage = 0;
+        function changeImage() {
+            currentImage++;
+            if (
+                currentImage >= images.length) {
+                currentImage = 0; }
+            let image =
+                document.getElementById("home-image");
+            image.style.opacity = "0";
+            setTimeout(function() {
+                image.src =
+                    images[currentImage];
+                image.style.opacity = "1";
+            }, 250);
+        }
+        setInterval(
+            changeImage,
+            5000
+        );
+
+        //CHAT BOT GAME X ANIME//
+const aiToggle = document.getElementById("ai-toggle");
+const aiChat = document.getElementById("ai-chat");
+const aiClose = document.getElementById("ai-close");
+const aiInput = document.getElementById("ai-input");
+const aiSend = document.getElementById("ai-send");
+// VOICE INPUT FEATURE
+const aiVoice = document.getElementById("ai-voice");
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    aiVoice.addEventListener("click", () => {
+        try {
+            recognition.start();
+        } catch (error) {
+            console.log("Voice recognition is already running.");
+        }
+    });
+    recognition.onstart = () => {
+        aiVoice.classList.add("listening");
+        aiVoice.title = "Listening...";
+    };
+    recognition.onresult = (event) => {
+        const transcript =
+            event.results[0][0].transcript;
+        aiInput.value = transcript;
+        aiInput.focus();
+    };
+    recognition.onend = () => {
+        aiVoice.classList.remove("listening");
+        aiVoice.title = "Voice Input";
+    };
+    recognition.onerror = (event) => {
+        console.log("Voice Error:", event.error);
+        aiVoice.classList.remove("listening");
+        aiVoice.title = "Voice Input";
+    };
+} else {
+    aiVoice.disabled = true;
+    aiVoice.title = "Voice input is not supported in this browser.";
+}
+const aiMessages = document.getElementById("ai-messages");
+aiToggle.addEventListener("click", () => {
+    aiChat.classList.add("open");
+    aiInput.focus();
+});
+aiClose.addEventListener("click", () => {
+    aiChat.classList.remove("open");
+});
+function saveChatHistory() {
+    const messages = [...aiMessages.querySelectorAll(".ai-message")];
+    const history = messages.map(message => ({
+        text: message.textContent,
+        sender: message.classList.contains("user") ? "user" : "bot"
+    }));
+    localStorage.setItem("gameAnimeChatHistory", JSON.stringify(history));
+}
+function addAIMessage(message, sender) {
+    const div = document.createElement("div");
+    div.className = "ai-message " + sender;
+    div.textContent = message;
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    saveChatHistory();
+    return div;
+}
+function showTypingIndicator() {
+    const typing = document.createElement("div");
+    typing.className = "ai-message bot ai-typing";
+    typing.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+    `;
+    aiMessages.appendChild(typing);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return typing;
+}
+function getFAQReply(question) {
+    const q = question.toLowerCase().trim();
+    // GREETINGS
+    if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(q)) {
+        return `Hello, ${userName}! Welcome to Game X Anime. How can I help you today?`;
+    }
+    if (/\b(thank you|thanks|thx)\b/.test(q)) {
+        return "You're welcome! I'm always here to help you explore Game X Anime.";
+    }
+    if (/\b(bye|goodbye|see you)\b/.test(q)) {
+        return "Goodbye! Thanks for visiting Game X Anime. Have a great day!";
+    }
+    // WEBSITE INFORMATION
+    if (q.includes("website name") || q.includes("what is this website") || q.includes("about this website")) {
+        return "Game X Anime (GXA) is a gaming and anime-themed website that brings browser games, anime content, interactive features, and a personalized gaming experience together in one place.";
+    }
+    if (q.includes("who created") || q.includes("creator") || q.includes("developer")) {
+        return "Game X Anime was created by Soham K. Behra for people who enjoy gaming and anime.";
+    }
+    if (q.includes("purpose") || q.includes("why was this website created")) {
+        return "The purpose of Game X Anime is to provide a fun place where visitors can explore games, discover anime, enjoy interactive tools, and manage their personal gaming profiles.";
+    }
+    // HOME
+    if (q.includes("home page") || q.includes("homepage")) {
+        return "The Home section is the main landing area of Game X Anime. It introduces the website and provides access to its major sections and features.";
+    }
+    if (q.includes("image slider") || q.includes("slideshow") || q.includes("changing images")) {
+        return "The Home page includes an automatic image slider. It changes the displayed background or banner image periodically to keep the homepage visually interesting.";
+    }
+    // GAMES
+    if (q.includes("games") || q.includes("game library") || q.includes("available games")) {
+        return "Game X Anime currently features three games: Bird Hunt, Cyber World, and Space Explorer. Open the Games section to explore them.";
+    }
+    if (q.includes("bird hunt") || q.includes("bird hunter")) {
+        return "Bird Hunt is a bird-themed target-shooting game. Players aim at targets, earn points, and try to improve their scores.";
+    }
+    if (q.includes("cyber world")) {
+        return "Cyber World is one of the browser games available on Game X Anime. Open it from the Games section to explore its gameplay.";
+    }
+    if (q.includes("space explorer") || q.includes("space game")) {
+        return "Space Explorer is a space-themed browser game where players explore a space environment and encounter challenges such as meteors.";
+    }
+    if (q.includes("game filter") || q.includes("filter games") || q.includes("game categories")) {
+        return "The Games section includes category filters. You can select a category to display matching games, or choose All to view the complete game library.";
+    }
+    if (q.includes("game score") || q.includes("high score") || q.includes("best score")) {
+        return "Some games track scores and progress. Your game results may be saved locally in your browser, depending on the game's features.";
+    }
+    // ANIME ZONE
+    if (q.includes("anime zone") || q.includes("anime section")) {
+        return "Anime Zone is the section where you can explore the anime available on Game X Anime. You can search for titles, filter by genre, and view anime details.";
+    }
+     if (q.includes("anime list") || q.includes("available anime")) {
+        return "In Anime Zone you can watch Naruto, One Piece, Demon Slayer, Death Note, Jujutsu Kaisen and Attack On Titan"
+     }
+    if (q.includes("anime search") || q.includes("search anime")) {
+        return "Use the Anime Search field to find an anime by its title. The list updates according to your search.";
+    }
+    if (q.includes("anime genre") || q.includes("filter anime") || q.includes("anime categories")) {
+        return "Anime Zone provides genre filters. Select a genre to find anime belonging to that category, or select All to display every available anime.";
+    }
+    if (q.includes("anime details") || q.includes("anime description")) {
+        return "Select the Details option on an anime card to open its information window. It displays the anime title, description, and genre.";
+    }
+    if (q.includes("anime player") || q.includes("watch anime")) {
+        return "Select an available anime and use its player option to open the Anime Player page. Available content depends on the anime entries configured on this website.";
+    }
+    // PROFILE
+    if (q.includes("profile") || q.includes("player profile")) {
+        return "Your Profile panel lets you manage your username, biography, favorite game, and avatar. It also displays your activity statistics, play time, streak, and achievements.";
+    }
+    if (q.includes("change name") || q.includes("change username") || q.includes("edit username")) {
+        return "To change your username, open Profile, select Edit Profile, enter your new username, and click Save Profile.";
+    }
+    if (q.includes("bio") || q.includes("biography")) {
+        return "Your profile biography describes you as a player. You can edit it through the Edit Profile window. The biography supports up to 50 words.";
+    }
+    if (q.includes("favorite game")) {
+        return "You can choose your favorite game in the Edit Profile window. Your selected game is displayed on your profile.";
+    }
+    if (q.includes("avatar") || q.includes("profile picture")) {
+        return "You can change your profile avatar by selecting one of the available preset avatars or uploading your own image through Edit Profile.";
+    }
+    if (q.includes("member since") || q.includes("joining date")) {
+        return "Member Since displays the date your profile was first initialized on this browser.";
+    }
+    // ACTIVITY AND ACHIEVEMENTS
+    if (q.includes("play time") || q.includes("total time") || q.includes("activity time")) {
+        return "Profile Play Time displays your combined activity time across supported games and anime pages.";
+    }
+    if (q.includes("games played")) {
+        return "Games Played displays the number of unique games in which you have recorded at least 10 minutes of activity.";
+    }
+    if (q.includes("anime watched")) {
+        return "Anime Watched displays the number of unique anime entries in which you have recorded at least 10 minutes of activity.";
+    }
+    if (q.includes("streak") || q.includes("daily goal")) {
+        return "Your Daily Streak tracks consecutive days with at least 10 minutes of recorded activity. Playing supported games or watching supported anime contributes to your daily activity.";
+    }
+    if (q.includes("achievement") || q.includes("trophy")) {
+        return "Achievements reward your activity on Game X Anime. Available achievements include First Game, Anime Fan, One Hour Player, and 3 Day Streak.";
+    }
+    if (q.includes("first game")) {
+        return "First Game is unlocked after you complete at least 10 minutes of activity in a supported game.";
+    }
+    if (q.includes("anime fan")) {
+        return "Anime Fan is unlocked after you record at least 10 minutes of activity in an anime.";
+    }
+    if (q.includes("one hour player")) {
+        return "One Hour Player is unlocked after your combined recorded game and anime activity reaches one hour.";
+    }
+    if (q.includes("three day") || q.includes("3 day")) {
+        return "3 Day Streak is unlocked after maintaining a three-day activity streak.";
+    }
+    // CHATBOT
+    if (q.includes("chatbot") || q.includes("ai assistant")) {
+        return "The GXA AI Assistant answers questions about the website and its features. You can type messages, use voice input where supported, enable or disable sound, and export or clear your chat history.";
+    }
+    if (q.includes("voice input") || q.includes("microphone")) {
+        return "Use the microphone button to speak your question. Voice input depends on browser support and microphone permissions.";
+    }
+    if (q.includes("voice reply") || q.includes("speech")) {
+        return "The Voice Reply option allows the assistant to read its responses aloud. You can turn this feature on or off using the voice settings button.";
+    }
+    if (q.includes("chat history") || q.includes("save chat")) {
+        return "Your chatbot conversation history is saved in your browser's local storage. It can be cleared using the trash button.";
+    }
+    if (q.includes("download chat") || q.includes("export chat")) {
+        return "Use the Download or Export button in the chatbot to save your conversation as a text file.";
+    }
+    if (q.includes("sound") || q.includes("chat sound")) {
+        return "The chatbot sound button lets you enable or disable its interface sound effects.";
+    }
+    // NAVIGATION
+    if (q.includes("navigation") || q.includes("menu")) {
+        return "Use the navigation menu to move between the main sections of Game X Anime. The sliding indicator highlights the currently selected navigation link.";
+    }
+    if (q.includes("profile close") || q.includes("close profile")) {
+        return "Use the Close button on the Profile panel to close it and return to your previously selected navigation section.";
+    }
+    // LOADING SCREEN
+    if (q.includes("loader") || q.includes("loading screen")) {
+        return "Game X Anime features a cyberpunk-style loading screen with animated visual effects and a progress indicator while important page resources load.";
+    }
+    // LOCAL STORAGE AND DATA
+    if (q.includes("local storage") || q.includes("where is my data saved")) {
+        return "Profile information, chatbot history, and supported activity statistics are stored locally in your browser. Clearing browser data may remove this information.";
+    }
+    if (q.includes("reset profile") || q.includes("delete profile")) {
+        return "The Reset Profile option clears saved profile information, avatar data, activity statistics, and unlocked achievements after confirmation. This action cannot be undone.";
+    }
+    // HELP
+    if (q.includes("help") || q.includes("what can you do")) {
+        return "I can help you with Home, Games, Bird Hunt, Cyber World, Space Explorer, Anime Zone, Anime Player, Profile, Avatars, Achievements, Daily Streak, Play Time, Chatbot settings, and website navigation. Ask me about any of these features!";
+    }
+    // DEFAULT RESPONSE
+    return "I'm sorry, I don't have an answer for that question yet. Try asking about Games, Anime Zone, Profile, Avatar, Achievements, Daily Streak, Play Time, or any other Game X Anime feature.";
+}
+
+const aiSoundButton = document.getElementById("ai-sound");
+let soundEnabled = true;
+const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+const audioContextAI = AudioContextClass
+    ? new AudioContextClass()
+    : null;
+function playAISound(frequency, duration = 0.12) {
+
+    if (!soundEnabled) return;
+
+    if (audioContextAI.state === "suspended") {
+        audioContextAI.resume();
+    }
+    const oscillator = audioContextAI.createOscillator();
+    const gainNode = audioContextAI.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    gainNode.gain.setValueAtTime(
+        0.08,
+        audioContextAI.currentTime
+    );
+    gainNode.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContextAI.currentTime + duration
+    );
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContextAI.destination);
+    oscillator.start();
+    oscillator.stop(audioContextAI.currentTime + duration);
+}
+aiSoundButton.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    aiSoundButton.innerHTML = soundEnabled
+        ? '<i class="fa-solid fa-volume-high"></i>'
+        : '<i class="fa-solid fa-volume-xmark"></i>';
+    aiSoundButton.title = soundEnabled
+        ? "Turn Sound Off"
+        : "Turn Sound On";
+    if (soundEnabled) {
+        playAISound(600);
+    }
+});
+function sendAIMessage() {
+    const message = aiInput.value.trim();
+    if (!message || aiSend.disabled) return;
+    // Cheat code check
+    if (message.toLowerCase() === "cheatcodes") {
+        aiInput.value = "";
+        openCheatBox();
+        return;
+    }
+    // Display user message
+    addAIMessage(message, "user");
+    aiInput.value = "";
+    aiSend.disabled = true;
+    // Play message sound
+    playAISound(500);
+    // Show typing indicator
+    const typing = showTypingIndicator();
+    setTimeout(() => {
+        typing.remove();
+        const reply = getFAQReply(message);
+        addAIMessage(reply, "bot");
+        // Voice reply
+        speakAIReply(reply);
+
+        aiSend.disabled = false;
+    }, 1500);
+}
+aiSend.addEventListener("click", sendAIMessage);
+
+aiInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendAIMessage();
+    }
+});
+document.querySelectorAll(".ai-suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+        aiInput.value = button.textContent.trim();
+        sendAIMessage();
+    });
+});
+// Voice Reply Settings
+const aiSpeakButton = document.getElementById("ai-speak");
+let voiceReplyEnabled = true;
+// Speak AI message
+function speakAIReply(message) {
+    if (!voiceReplyEnabled) return;
+    // Stop previous speech
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(message);
+    // Voice settings
+    speech.lang = "en-IN";
+    speech.rate = 1;
+    speech.pitch = 1;
+    speech.volume = 1;
+    // Add active effect
+    aiSpeakButton.classList.add("active");
+    // When speech ends
+    speech.onend = () => {
+        aiSpeakButton.classList.remove("active");
+    };
+    // If speech has an error
+    speech.onerror = () => {
+        aiSpeakButton.classList.remove("active");
+    };
+    // Speak the message
+    window.speechSynthesis.speak(speech);
+}
+// Toggle Voice Reply
+aiSpeakButton.addEventListener("click", () => {
+    voiceReplyEnabled = !voiceReplyEnabled;
+    if (!voiceReplyEnabled) {
+        window.speechSynthesis.cancel();
+        aiSpeakButton.classList.remove("active");
+        aiSpeakButton.title = "Turn Voice Reply On";
+    } else {
+        aiSpeakButton.title = "Turn Voice Reply Off";
+    }
+});
+// =============================================
+// DEFAULT USER NAME
+// =============================================
+let isGuestMode = localStorage.getItem("gxaGuestMode") === "true";
+let userName = isGuestMode
+    ? "Guest"
+    : localStorage.getItem("gxaPlayerName") || "Player";
+function getWelcomeMessage() {
+    return `Hello, ${userName}! 👋 Welcome to Game X Anime. Ask me anything about this website!`;
+}
+function loadChatHistory() {
+    const savedHistory = localStorage.getItem("gameAnimeChatHistory");
+    // Remove the default HTML welcome message
+    aiMessages.innerHTML = "";
+    if (savedHistory) {
+        try {
+            const history = JSON.parse(savedHistory);
+            if (!Array.isArray(history)) {
+                throw new Error("Invalid chat history");
+            }
+            history.forEach(message => {
+                if (
+                    typeof message.text === "string" &&
+                    ["user", "bot"].includes(message.sender)
+                ) {
+                    const div = document.createElement("div");
+
+                    div.className = "ai-message " + message.sender;
+                    div.textContent = message.text;
+
+                    aiMessages.appendChild(div);
+                }
+            });
+        } catch (error) {
+            localStorage.removeItem("gameAnimeChatHistory");
+        }
+    }
+    // Show personalized welcome message if chat is empty
+    if (!aiMessages.children.length) {
+        addAIMessage(getWelcomeMessage(), "bot");
+    }
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+// ANIMATED AI HEADER TABS
+const headerTabs = document.querySelectorAll(".ai-header-tab");
+const headerCircle = document.querySelector(".ai-header-circle");
+function moveHeaderCircle(tab) {
+    const firstTab = headerTabs[0];
+    const moveDistance =
+        tab.offsetLeft - firstTab.offsetLeft;
+    headerCircle.style.transform =
+        `translateX(${moveDistance}px)`;
+}
+// Restore last selected tab
+const savedTabIndex = Number(
+    localStorage.getItem("aiActiveHeaderTab") ?? 0
+);
+const validIndex = Math.min(
+    Math.max(savedTabIndex, 0),
+    headerTabs.length - 1
+);
+if (headerTabs.length > 0) {
+    moveHeaderCircle(headerTabs[validIndex]);
+};
+// Save selected tab
+headerTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+        moveHeaderCircle(tab);
+        localStorage.setItem(
+            "aiActiveHeaderTab",
+            index
+        );
+    });
+});
+// CLOSE PANELS WITH ESC KEY
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+
+        aiChat.classList.remove("open");
+    }
+});
+// A + I GLOBAL CHATBOT SHORTCUT
+let pressedKeys = new Set();
+let shortcutUsed = false;
+document.addEventListener("keydown", function(event) {
+    const key = event.key.toLowerCase();
+
+    if (key !== "[" && key !== "]") return;
+    // Prevent A and I from being typed anywhere
+    event.preventDefault();
+    pressedKeys.add(key);
+    // Open or close chatbot only once per key combination
+    if (pressedKeys.has("[") && pressedKeys.has("]") && !shortcutUsed) {
+        shortcutUsed = true;
+        aiChat.classList.toggle("open");
+        if (aiChat.classList.contains("open")) {
+            aiInput.focus();
+        }
+    }
+}, true);
+document.addEventListener("keyup", function(event) {
+    const key = event.key.toLowerCase();
+    pressedKeys.delete(key);
+    if (pressedKeys.size === 0) {
+        shortcutUsed = false;
+    }
+}, true);
+// Reset if browser loses focus
+window.addEventListener("blur", function() {
+    pressedKeys.clear();
+    shortcutUsed = false;
+});
+// TRASH BUTTON - CLEAR CHAT
+const aiClear = document.getElementById("ai-clear");
+aiClear.addEventListener("click", () => {
+    // Remove all chat messages
+    aiMessages.innerHTML = "";
+    // Remove saved chat history
+    localStorage.removeItem("gameAnimeChatHistory");
+    // Show welcome message again
+    addAIMessage(getWelcomeMessage(), "bot");
+    // Stop any ongoing voice
+    window.speechSynthesis.cancel();
+    // Reset send button
+    aiSend.disabled = false;
+});
+// DOWNLOAD BUTTON - EXPORT CHAT
+const aiExport = document.getElementById("ai-export");
+aiExport.addEventListener("click", () => {
+    const messages = aiMessages.querySelectorAll(".ai-message");
+    if (messages.length === 0) {
+        alert("No chat messages to download!");
+        return;
+    }
+    let chatText = "GAME X ANIME - CHAT HISTORY\n";
+    chatText += "============================\n\n";
+    messages.forEach(message => {
+        const sender = message.classList.contains("user")
+            ? "You"
+            : "AI Assistant";
+        chatText += sender + ": " + message.textContent + "\n\n";
+    });
+    const blob = new Blob([chatText], {
+        type: "text/plain;charset=utf-8"
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Game-X-Anime-Chat.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+});
+
+/*====================================
+==============ANIME ZONE=============
+====================================*/
+const animeSearch = document.getElementById("animeSearch");
+const animeCards = document.querySelectorAll(".anime-card");
+const genreButtons = document.querySelectorAll(".genre-btn");
+const noAnime = document.getElementById("noAnime");
+let selectedGenre = "all";
+// SEARCH AND FILTER
+function filterAnime() {
+    const searchValue = animeSearch.value.toLowerCase().trim();
+    let visibleCount = 0;
+    animeCards.forEach(card => {
+        const animeName = card.dataset.name;
+        const animeGenres = card.dataset.genre.split(" ");
+        const matchesSearch = animeName.includes(searchValue);
+        const matchesGenre =
+            selectedGenre === "all" ||
+            animeGenres.includes(selectedGenre);
+        if (matchesSearch && matchesGenre) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+    noAnime.style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+// SEARCH INPUT
+animeSearch.addEventListener("input", filterAnime);
+// GENRE FILTER BUTTONS
+genreButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        genreButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+        button.classList.add("active");
+        selectedGenre = button.dataset.filter;
+        filterAnime();
+    });
+});
+// ANIME DETAILS MODAL
+const animeModal = document.getElementById("animeModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalGenre = document.getElementById("modalGenre");
+const detailsButtons = document.querySelectorAll(".anime-details");
+detailsButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        modalTitle.textContent = button.dataset.title;
+        modalDescription.textContent =
+            button.dataset.description;
+        modalGenre.textContent = button.dataset.genre;
+        animeModal.classList.add("active");
+    });
+});
+// CLOSE MODAL
+function closeAnimeModal() {
+    animeModal.classList.remove("active");
+}
+document.getElementById("modalClose")
+    .addEventListener("click", closeAnimeModal);
+document.getElementById("modalDone")
+    .addEventListener("click", closeAnimeModal);
+// CLICK OUTSIDE MODAL
+animeModal.addEventListener("click", event => {
+    if (event.target === animeModal) {
+        closeAnimeModal();
+    }
+});
+// ESCAPE KEY
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeAnimeModal();
+    }
+});
+function openAnimePlayer(index) {
+    window.location.href = "anime-player.html?anime=" + index;
+}
+
+/* ==========================================
+   GAME X ANIME - ADVANCED RESOURCE LOADER
+========================================== */
+const cyberLoader = document.getElementById("cyberLoader");
+const loadingProgress = document.getElementById("loadingProgress");
+const loadingPercent = document.getElementById("loadingPercent");
+const loadingText = document.getElementById("loadingText");
+const loaderAlreadyShown =
+    sessionStorage.getItem("gxaLoaderShown");
+if (loaderAlreadyShown) {
+    cyberLoader.classList.add("hide");
+} else {
+    sessionStorage.setItem("gxaLoaderShown", "yes");
+    let completed = 0;
+    let total = 0;
+    let pageLoaded = false;
+    let fontsLoaded = false;
+    const resourceTasks = [];
+    // Add a resource task
+    function addTask(promise) {
+        total++;
+        resourceTasks.push(
+            promise.then(() => {
+                completed++;
+                updateProgress();
+            })
+        );
+    }
+    // Track image elements
+    document.querySelectorAll("img").forEach(img => {
+        // Ignore unloaded lazy images
+        if (img.loading === "lazy" && !img.complete) {
+            return;
+        }
+        addTask(new Promise(resolve => {
+            if (img.complete) {
+                resolve();
+                return;
+            }
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+        }));
+    });
+    // Track CSS stylesheets
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+        addTask(new Promise(resolve => {
+            if (link.sheet) {
+                resolve();
+                return;
+            }
+            link.addEventListener("load", resolve, { once: true });
+            link.addEventListener("error", resolve, { once: true });
+        }));
+    });
+    // Track CSS background images
+    const backgroundURLs = new Set();
+    document.querySelectorAll("*").forEach(element => {
+        const background = getComputedStyle(element).backgroundImage;
+        const matches = background.matchAll(
+            /url\(["']?(.*?)["']?\)/g
+        );
+        for (const match of matches) {
+            const url = match[1];
+            if (
+                url &&
+                !url.startsWith("data:") &&
+                !backgroundURLs.has(url)
+            ) {
+                backgroundURLs.add(url);
+                addTask(new Promise(resolve => {
+                    const image = new Image();
+                    image.onload = resolve;
+                    image.onerror = resolve;
+                    image.src = url;
+                    if (image.complete) {
+                        resolve();
+                    }
+                }));
+            }
+        }
+    });
+    // Track web fonts
+    total++;
+    document.fonts.ready.then(() => {
+        fontsLoaded = true;
+        completed++;
+        updateProgress();
+    });
+    // Update actual resource completion percentage
+    function updateProgress() {
+        let percentage = total === 0
+            ? 90
+            : Math.floor((completed / total) * 90);
+        // Keep 100% until the complete page-load event
+        if (percentage >= 90 && !pageLoaded) {
+            percentage = 90;
+        }
+        if (pageLoaded && fontsLoaded) {
+            percentage = 100;
+        }
+        loadingProgress.style.width = percentage + "%";
+        loadingPercent.textContent = percentage + "%";
+        if (percentage < 25) {
+            loadingText.textContent = "LOADING VISUAL ASSETS...";
+        } else if (percentage < 50) {
+            loadingText.textContent = "LOADING BACKGROUND SYSTEM...";
+        } else if (percentage < 75) {
+            loadingText.textContent = "INITIALIZING NEURAL NETWORK...";
+        } else if (percentage < 100) {
+            loadingText.textContent = "FINALIZING SYSTEM...";
+        } else {
+            loadingText.textContent = "SYSTEM READY...";
+        }
+        if (percentage === 100) {
+            finishLoader();
+        }
+    }
+    // Hide loader after everything is ready
+    let loaderFinished = false;
+    function finishLoader() {
+        if (loaderFinished) return;
+        loaderFinished = true;
+        loadingText.textContent = "SYSTEM READY...";
+        setTimeout(() => {
+            cyberLoader.classList.add("hide");
+        }, 700);
+    }
+    // Wait for complete page loading
+    function onPageLoaded() {
+        pageLoaded = true;
+        updateProgress();
+    }
+    if (document.readyState === "complete") {
+        onPageLoaded();
+    } else {
+        window.addEventListener("load", onPageLoaded, {
+            once: true
+        });
+    }
+    // Safety fallback for resources that never respond
+    setTimeout(() => {
+        if (!loaderFinished && pageLoaded) {
+            fontsLoaded = true;
+            completed = total;
+            updateProgress();
+        }
+    }, 10000);
+}
+const particleContainer = document.getElementById("particleContainer");
+for (let i = 0; i < 45; i++) {
+    const particle = document.createElement("span");
+    particle.classList.add("cyber-particle");
+    // Random red or green particle
+    particle.classList.add(
+        Math.random() > 0.5 ? "red" : "green"
+    );
+    // Random horizontal position
+    particle.style.left = Math.random() * 100 + "%";
+    // Random animation duration
+    particle.style.animationDuration =
+    (2 + Math.random() * 3) + "s";
+    // Random animation delay
+    particle.style.animationDelay =
+        (Math.random() * 8) + "s";
+    // Random particle size
+    const size = 2 + Math.random() * 4;
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+    particleContainer.appendChild(particle);
+}
+
+// =============================================
+// GAME LIBRARY - FILTER SYSTEM
+// =============================================
+const gameFilterButtons = document.querySelectorAll(".filter-btn");
+const gameItems = document.querySelectorAll(".game-item");
+const gamesGrid = document.getElementById("gamesGrid");
+// =============================================
+// FILTER GAMES
+// =============================================
+function filterGames(category) {
+    let visibleGames = 0;
+    gameItems.forEach((game) => {
+        const gameCategories = game.dataset.category
+            .toLowerCase()
+            .split(" ");
+        const shouldShow =
+            category === "all" ||
+            gameCategories.includes(category);
+        if (shouldShow) {
+            game.style.display = "block";
+            visibleGames++;
+        } else {
+            game.style.display = "none";
+        }
+    });
+}
+// =============================================
+// FILTER BUTTON EVENTS
+// =============================================
+gameFilterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        // Remove active class from all buttons
+        gameFilterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+        // Activate clicked button
+        button.classList.add("active");
+        // Get selected category
+        const selectedCategory = button.dataset.filter;
+        // Filter games
+        filterGames(selectedCategory);
+    });
+});
+// =============================================
+// INITIALIZE GAME LIBRARY
+// =============================================
+filterGames("all");
+// =============================================
+// GAME X ANIME - PROFILE PANEL CONTROLS
+// =============================================
+
+const profilePanel = document.getElementById("profilePanel");
+const profileClose = document.getElementById("profileClose");
+
+const editProfileBtn = document.getElementById("editProfileBtn");
+const editProfileModal = document.getElementById("editProfileModal");
+const closeEditProfile = document.getElementById("closeEditProfile");
+
+
+// Remember the previously active navigation link
+let previousNavLink = null;
+
+// OPEN PROFILE PANEL
+function openProfilePanel(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+    const activeLink = document.querySelector(".nav-menu a.active");
+    // Save the active link before Profile becomes active
+    if (activeLink && activeLink.id !== "profileToggle") {
+        previousNavLink = activeLink;
+    }
+    profilePanel.classList.add("open");
+}
+
+// CLOSE PROFILE AND RESTORE PREVIOUS NAVIGATION
+profileClose.addEventListener("click", () => {
+
+    profilePanel.classList.remove("open");
+
+    // Restore the previously active navigation link
+    if (previousNavLink) {
+        setActive(previousNavLink);
+    }
+});
+
+// OPEN EDIT PROFILE POPUP
+editProfileBtn.addEventListener("click", () => {
+
+    editProfileModal.classList.add("show");
+});
+
+// CLOSE EDIT PROFILE POPUP
+closeEditProfile.addEventListener("click", () => {
+
+    editProfileModal.classList.remove("show");
+});
+// CLOSE EDIT POPUP BY CLICKING OUTSIDE
+editProfileModal.addEventListener("click", (event) => {
+
+    if (event.target === editProfileModal) {
+        editProfileModal.classList.remove("show");
+    }
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        editProfileModal.classList.remove("show");
+        if (profilePanel.classList.contains("open")) {
+            profilePanel.classList.remove("open");
+            if (previousNavLink) setActive(previousNavLink);
+        }
+    }
+});
+
+// =============================================
+// PLAYER PROFILE - SAVE & LOAD
+// =============================================
+const profileNameInput = document.getElementById("profileName");
+const profileBio = document.getElementById("profileBio");
+const profileBioDisplay = document.getElementById("profileBioDisplay");
+const bioWordCount = document.getElementById("bioWordCount");
+const profileDisplayName = document.getElementById("profileDisplayName");
+const memberSinceElement = document.getElementById("memberSince");
+const favoriteGame = document.getElementById("favoriteGame");
+const saveProfileBtn = document.getElementById("saveProfile");
+// MEMBER SINCE
+let memberSince = localStorage.getItem("gxaMemberSince");
+
+if (!memberSince) {
+    memberSince = new Date().toISOString();
+    localStorage.setItem("gxaMemberSince", memberSince);
+}
+// COUNT BIO WORDS
+function countBioWords(text) {
+    return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+// ==========================================
+// GAME X ANIME - PROFILE PLAY TIME TRACKER
+// ==========================================
+// Read shared activity data
+function getGxaActivityData() {
+    try {
+        return JSON.parse(
+            localStorage.getItem("gxaActivityData")
+        ) || {};
+    } catch (error) {
+        return {};
+    }
+}
+// Calculate total play time
+function updateProfilePlayTime() {
+    const activity = getGxaActivityData();
+    const gameTime = Object.values(
+        activity.gameSeconds || {}
+    ).reduce((total, seconds) => total + Number(seconds || 0), 0);
+    const animeTime = Object.values(
+        activity.animeSeconds || {}
+    ).reduce((total, seconds) => total + Number(seconds || 0), 0);
+    const totalSeconds = gameTime + animeTime;
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    let displayTime = "";
+    if (hours > 0) {
+        displayTime = hours + "h " + minutes + "m";
+    } else {
+        displayTime = minutes + "m";
+    }
+    const playTimeElement =
+        document.getElementById("profilePlayTime");
+    if (playTimeElement) {
+        playTimeElement.textContent = displayTime;
+    }
+}
+function updateProfileActivityStats() {
+    const activity = getGxaActivityData();
+    const gamesPlayedElement =
+        document.getElementById("gamesPlayed");
+    const animeWatchedElement =
+        document.getElementById("animeWatched");
+    if (gamesPlayedElement) {
+        gamesPlayedElement.textContent =
+            (activity.gamesPlayed || []).length;
+    }
+    if (animeWatchedElement) {
+        animeWatchedElement.textContent =
+            (activity.animeWatched || []).length;
+    }
+}
+// BIO WORD COUNTER
+profileBio.addEventListener("input", () => {
+    const words = profileBio.value.trim()
+        ? profileBio.value.trim().split(/\s+/)
+        : [];
+    if (words.length > 50) {
+        profileBio.value = words.slice(0, 50).join(" ");
+    }
+    bioWordCount.textContent =
+        countBioWords(profileBio.value) + " / 50 words";
+});
+// LOAD SAVED PROFILE
+function loadPlayerProfile() {
+    const savedName = localStorage.getItem("gxaPlayerName") || "Player";
+    const savedBio = localStorage.getItem("gxaPlayerBio") || "";
+    const savedGame = localStorage.getItem("gxaFavoriteGame") || "";
+    profileDisplayName.textContent = savedName;
+    profileNameInput.value = savedName;
+    profileBio.value = savedBio;
+    profileBioDisplay.textContent = savedBio || "No bio added yet.";
+    favoriteGame.value = savedGame;
+document.getElementById("favoriteGameDisplay").textContent =
+    savedGame || "Not selected";
+    memberSinceElement.textContent =
+        new Date(memberSince).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    bioWordCount.textContent =
+        countBioWords(savedBio) + " / 50 words";
+        updateProfilePlayTime();
+        updateProfileStreak();
+updateProfileAchievements();
+updateProfileActivityStats();
+}
+// SAVE PROFILE
+saveProfileBtn.addEventListener("click", () => {
+    const newName = profileNameInput.value.trim();
+    const newBio = profileBio.value.trim();
+    const newGame = favoriteGame.value;
+    if (!newName) {
+        alert("Please enter your username.");
+        return;
+    }
+    if (countBioWords(newBio) > 50) {
+        alert("Bio cannot exceed 50 words.");
+        return;
+    }
+    localStorage.setItem("gxaPlayerName", newName);
+    localStorage.setItem("gxaPlayerBio", newBio);
+    localStorage.setItem("gxaFavoriteGame", newGame);
+    userName = newName;
+    loadPlayerProfile();
+    editProfileModal.classList.remove("show");
+    alert("Profile saved successfully!");
+});
+let achievementPopupQueue = [];
+// INITIAL LOAD
+loadPlayerProfile();
+// ==========================================
+// PROFILE AVATAR - PRESET + CUSTOM UPLOAD
+// ==========================================
+const profileAvatar = document.getElementById("profileAvatar");
+const editAvatarPreview = document.getElementById("editAvatarPreview");
+const avatarOptions = document.querySelectorAll(".avatar-option");
+const profileAvatarInput = document.getElementById("profileAvatarInput");
+let selectedAvatar = localStorage.getItem("gxaPlayerAvatar") || "";
+let customAvatar = localStorage.getItem("gxaCustomAvatar") || "";
+// Show avatar in both profile and edit popup
+function displayAvatar(container) {
+    if (customAvatar) {
+        container.innerHTML = `<img src="${customAvatar}" alt="Player Avatar">`;
+    }
+    else if (selectedAvatar) {
+        container.textContent = selectedAvatar;
+    }
+    else {
+        container.innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
+    }
+}
+// Update selected preset button
+function updateAvatarSelection() {
+    avatarOptions.forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.avatar === selectedAvatar && !customAvatar
+        );
+    });
+}
+// Choose a preset avatar
+avatarOptions.forEach(button => {
+    button.addEventListener("click", () => {
+        selectedAvatar = button.dataset.avatar;
+        customAvatar = "";
+        localStorage.setItem("gxaPlayerAvatar", selectedAvatar);
+        localStorage.removeItem("gxaCustomAvatar");
+        profileAvatarInput.value = "";
+        displayAvatar(profileAvatar);
+        displayAvatar(editAvatarPreview);
+        updateAvatarSelection();
+    });
+});
+// Upload a custom avatar
+profileAvatarInput.addEventListener("change", () => {
+    const file = profileAvatarInput.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        profileAvatarInput.value = "";
+        return;
+    }
+    // Maximum file size: 1 MB
+    if (file.size > 1024 * 1024) {
+        alert("Please choose an image smaller than 1 MB.");
+        profileAvatarInput.value = "";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            customAvatar = reader.result;
+            selectedAvatar = "";
+            localStorage.setItem("gxaCustomAvatar", customAvatar);
+            localStorage.removeItem("gxaPlayerAvatar");
+            displayAvatar(profileAvatar);
+            displayAvatar(editAvatarPreview);
+            updateAvatarSelection();
+        }
+        catch (error) {
+            customAvatar = "";
+            alert("Unable to save this image. Try a smaller image.");
+        }
+    };
+    reader.onerror = () => {
+        alert("Unable to read this image.");
+    };
+    reader.readAsDataURL(file);
+});
+// Load saved avatar when page opens
+displayAvatar(profileAvatar);
+displayAvatar(editAvatarPreview);
+updateAvatarSelection();
+
+// ==========================================
+// REFRESH PROFILE ACTIVITY
+// ==========================================
+// Refresh when another page updates activity
+window.addEventListener("storage", event => {
+    if (event.key === "gxaActivityData") {
+        updateProfilePlayTime();
+        updateProfileActivityStats();
+        updateProfileStreak();
+        updateProfileAchievements();
+    }
+});
+// Refresh when returning to homepage
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        updateProfilePlayTime();
+        updateProfileActivityStats();
+        updateProfileStreak();
+        updateProfileAchievements();
+    }
+});
+// ==========================================
+// GAME X ANIME - DAILY STREAK
+// ==========================================
+function updateProfileStreak() {
+    const activity = getGxaActivityData();
+    const streak = Number(activity.streak || 0);
+    const streakElement =
+        document.getElementById("streakCount");
+    const messageElement =
+        document.getElementById("streakMessage");
+    if (streakElement) {
+        streakElement.textContent =
+            streak + (streak === 1 ? " Day" : " Days");
+    }
+    // Get today's date
+    const now = new Date();
+    const today =
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+    // Get today's activity time
+    const todaySeconds = Number(
+        (activity.dailySeconds || {})[today] || 0
+    );
+    const remainingSeconds = Math.max(
+        0,
+        600 - todaySeconds
+    );
+    if (messageElement) {
+        if (todaySeconds >= 600) {
+            messageElement.textContent =
+                "Today's 10-minute goal completed!";
+        } else {
+            const remainingMinutes =
+                Math.ceil(remainingSeconds / 60);
+            messageElement.textContent =
+                "Play or watch anime for " +
+                remainingMinutes +
+                " more minute(s) to complete today's goal.";
+        }
+    }
+}
+// ==========================================
+// GAME X ANIME - ACHIEVEMENTS SYSTEM
+// ==========================================
+
+function updateProfileAchievements() {
+    const activity = getGxaActivityData();
+    const gamesPlayed = activity.gamesPlayed || [];
+    const animeWatched = activity.animeWatched || [];
+    const gameSeconds = Object.values(
+        activity.gameSeconds || {}
+    ).reduce((total, value) => total + Number(value || 0), 0);
+    const animeSeconds = Object.values(
+        activity.animeSeconds || {}
+    ).reduce((total, value) => total + Number(value || 0), 0);
+    const totalSeconds = gameSeconds + animeSeconds;
+    const streak = Number(activity.streak || 0);
+    const achievements = [
+        {
+            id: "first-game",
+            name: "FIRST GAME",
+            description: "Play a game for 10 minutes.",
+            icon: "fa-gamepad",
+            unlocked: gamesPlayed.length >= 1
+        },
+        {
+            id: "anime-fan",
+            name: "ANIME FAN",
+            description: "Watch anime for 10 minutes.",
+            icon: "fa-tv",
+            unlocked: animeWatched.length >= 1
+        },
+        {
+            id: "one-hour-player",
+            name: "ONE HOUR PLAYER",
+            description: "Complete one hour of total activity.",
+            icon: "fa-clock",
+            unlocked: totalSeconds >= 3600
+        },
+        {
+            id: "three-day-streak",
+            name: "3 DAY STREAK",
+            description: "Maintain a 3-day activity streak.",
+            icon: "fa-fire",
+            unlocked: streak >= 3
+        }
+    ];
+   let savedAchievements = [];
+try {
+    savedAchievements = JSON.parse(
+        localStorage.getItem("gxaUnlockedAchievements") || "[]"
+    );
+    if (!Array.isArray(savedAchievements)) {
+        savedAchievements = [];
+    }
+} catch (error) {
+    savedAchievements = [];
+}
+    const unlockedIds = new Set(savedAchievements);
+    const newlyUnlocked = achievements.filter(
+    achievement =>
+        achievement.unlocked &&
+        !unlockedIds.has(achievement.id)
+);
+    achievements.forEach(achievement => {
+        if (achievement.unlocked) {
+            unlockedIds.add(achievement.id);
+        }
+    });
+    localStorage.setItem(
+        "gxaUnlockedAchievements",
+        JSON.stringify([...unlockedIds])
+    );
+    const achievementList =
+        document.getElementById("achievementList");
+    if (!achievementList) return;
+    achievementList.innerHTML = achievements.map(achievement => {
+        const unlocked = unlockedIds.has(achievement.id);
+        return `
+            <div class="achievement-item ${unlocked ? "unlocked" : "locked"}">
+                <i class="fa-solid ${achievement.icon}"></i>
+                <div>
+                    <strong>${achievement.name}</strong>
+                    <p>${achievement.description}</p>
+                </div>
+                <span>${unlocked ? "UNLOCKED" : "LOCKED"}</span>
+            </div>
+        `;
+    }).join("");
+    queueAchievementPopups(newlyUnlocked);
+}
+// ACHIEVEMENT POPUP SYSTEM
+function showNextAchievementPopup() {
+    if (achievementPopupQueue.length === 0) return;
+    const achievement = achievementPopupQueue.shift();
+    document.getElementById("unlockedAchievementName").textContent =
+        achievement.name;
+    document.getElementById("unlockedAchievementMessage").textContent =
+        achievement.description;
+    document.getElementById("achievementPopup").style.display = "flex";
+}
+function queueAchievementPopups(achievements) {
+    achievementPopupQueue.push(...achievements);
+    showNextAchievementPopup();
+}
+document.getElementById("closeAchievementPopup").addEventListener("click", function () {
+    document.getElementById("achievementPopup").style.display = "none";
+    showNextAchievementPopup();
+});
+
+// RESET PROFILE SYSTEM
+const resetProfileBtn =
+    document.getElementById("resetProfileBtn");
+const resetConfirmPopup =
+    document.getElementById("resetConfirmPopup");
+const confirmResetProfile =
+    document.getElementById("confirmResetProfile");
+const cancelResetProfile =
+    document.getElementById("cancelResetProfile");
+// Open confirmation popup
+if (resetProfileBtn) {
+    resetProfileBtn.addEventListener("click", function () {
+        resetConfirmPopup.style.display = "flex";
+    });
+}
+// Cancel reset
+if (cancelResetProfile) {
+    cancelResetProfile.addEventListener("click", function () {
+        resetConfirmPopup.style.display = "none";
+    });
+}
+// Confirm reset
+if (confirmResetProfile) {
+    confirmResetProfile.addEventListener("click", function () {
+        const keysToReset = [
+            "gxaPlayerName",
+            "gxaPlayerBio",
+            "gxaFavoriteGame",
+            "gxaMemberSince",
+            "gxaPlayerAvatar",
+            "gxaCustomAvatar",
+            "gxaActivityData",
+            "gxaUnlockedAchievements"
+        ];
+        keysToReset.forEach(key => {
+            localStorage.removeItem(key);
+        });
+        resetConfirmPopup.style.display = "none";
+        // Reload profile with fresh default data
+        location.reload();
+    });
+}
+                                    </script>
+            </body>
+</html>
